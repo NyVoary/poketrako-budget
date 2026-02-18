@@ -10,4 +10,4 @@ bootstrap/cache/*
 .env
 .env.example
 *.log
-docker
+docker/nginx.conf
