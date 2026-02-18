@@ -12,15 +12,13 @@ RUN apk add --no-cache \
     libxml2-dev
 
 # Install PHP extensions
+# Note: ctype, tokenizer, pdo are already bundled in php:8.4-fpm-alpine
 RUN docker-php-ext-install \
-    pdo \
     pdo_pgsql \
     pgsql \
     bcmath \
     mbstring \
-    xml \
-    ctype \
-    tokenizer
+    xml
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
