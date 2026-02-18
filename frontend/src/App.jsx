@@ -1,16 +1,21 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { useAuth } from './hooks/useAuth';
+import CategoriesPage from './pages/CategoriesPage';
 import LoginPage from './pages/LoginPage';
 
 function HomePage() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <div style={{ padding: '2rem' }}>
       <h1>Pokétrako</h1>
       <p>Bienvenue, {user?.name} !</p>
-      <button onClick={logout}>Se déconnecter</button>
+      <nav style={{ display: 'flex', gap: '0.5rem' }}>
+        <button onClick={() => navigate('/categories')}>Catégories</button>
+        <button onClick={logout}>Se déconnecter</button>
+      </nav>
     </div>
   );
 }
@@ -21,7 +26,8 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/"            element={<HomePage />} />
+          <Route path="/categories"  element={<CategoriesPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
