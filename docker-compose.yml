@@ -1,0 +1,82 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: poketrako-postgres
+    environment:
+      POSTGRES_DB: ${DB_DATABASE:-poketrako_db}
+      POSTGRES_USER: ${DB_USERNAME:-poketrako}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-poketrako}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - poketrako-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-poketrako}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: poketrako-backend
+    volumes:
+      - ./backend:/var/www/html
+    environment:
+      APP_NAME: Poketrako
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE:-poketrako_db}
+      DB_USERNAME: ${DB_USERNAME:-poketrako}
+      DB_PASSWORD: ${DB_PASSWORD:-poketrako}
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+    networks:
+      - poketrako-network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:alpine
+    container_name: poketrako-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./backend:/var/www/html
+      - ./backend/docker/nginx.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - poketrako-network
+    depends_on:
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: poketrako-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    environment:
+      VITE_API_URL: http://localhost:8000
+    networks:
+      - poketrako-network
+
+volumes:
+  postgres_data:
+  frontend_node_modules:
+
+networks:
+  poketrako-network:
+    driver: bridge
