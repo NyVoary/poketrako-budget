@@ -32,8 +32,8 @@ export default function LoginPage() {
       <div className="login-card">
 
         <div className="login-logo">
-          <img src="/logo.png" alt="Pokétrako logo" />
-          <span>Pokétrako</span>
+          <img src="/logo.svg" alt="Poketrako logo" />
+          <span>Poketrako</span>
         </div>
 
         <h1 className="login-title">Connexion</h1>
