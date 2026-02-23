@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Month extends Model
 {
@@ -28,5 +29,19 @@ class Month extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function recalculateBalance(): void
+    {
+        $incomes  = $this->transactions()->where('type', 'income')->sum('amount');
+        $expenses = $this->transactions()->where('type', 'expense')->sum('amount');
+
+        $this->balance = $this->revenue + $incomes - $expenses;
+        $this->save();
     }
 }
