@@ -9,7 +9,6 @@ class FixedCharge extends Model
 {
     protected $fillable = [
         'category_id',
-        'name',
         'amount',
         'is_active',
     ];

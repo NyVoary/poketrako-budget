@@ -12,7 +12,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
             $table->decimal('amount', 10, 2);
             $table->boolean('is_active')->default(true);
             $table->timestamps();
