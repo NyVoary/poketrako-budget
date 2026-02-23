@@ -10,7 +10,7 @@ function HomePage() {
 
   return (
     <div style={{ padding: '2rem' }}>
-      <h1>Pokétrako</h1>
+      <h1>Poketrako</h1>
       <p>Bienvenue, {user?.name} !</p>
       <nav style={{ display: 'flex', gap: '0.5rem' }}>
         <button onClick={() => navigate('/categories')}>Catégories</button>
