@@ -18,4 +18,5 @@ Route::prefix('auth')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('categories', CategoryController::class)->except(['show']);
+    Route::apiResource('months', MonthController::class);
 });
