@@ -23,6 +23,16 @@
       "key": "month_id",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "transaction_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "fixed_charge_id",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -402,6 +412,211 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"year\": 2026,\n  \"month\": 1,\n  \"revenue\": 1000000\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Lister les transactions d'un mois",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions"
+          }
+        },
+        {
+          "name": "Créer une dépense",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('transaction_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 75000,\n  \"category_id\": {{category_id}},\n  \"description\": \"Courses au marché\",\n  \"date\": \"2026-02-23\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Créer un revenu",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"income\",\n  \"amount\": 200000,\n  \"description\": \"Freelance\",\n  \"date\": \"2026-02-23\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier une transaction",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions/{{transaction_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 80000,\n  \"category_id\": {{category_id}},\n  \"description\": \"Courses (modifié)\",\n  \"date\": \"2026-02-23\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer une transaction",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions/{{transaction_id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Charges fixes",
+      "item": [
+        {
+          "name": "Lister les charges fixes",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/fixed-charges"
+          }
+        },
+        {
+          "name": "Créer — Loyer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('fixed_charge_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/fixed-charges",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Loyer\",\n  \"amount\": 300000,\n  \"category_id\": {{category_id}}\n}"
+            }
+          }
+        },
+        {
+          "name": "Créer — Abonnement Internet",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/fixed-charges",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Abonnement Internet\",\n  \"amount\": 50000,\n  \"category_id\": {{category_id}}\n}"
+            }
+          }
+        },
+        {
+          "name": "Modifier une charge fixe",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/fixed-charges/{{fixed_charge_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Loyer (augmenté)\",\n  \"amount\": 350000,\n  \"category_id\": {{category_id}},\n  \"is_active\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer une charge fixe",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/fixed-charges/{{fixed_charge_id}}"
+          }
+        },
+        {
+          "name": "Créer un mois (vérifie auto-apply charges fixes)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('month_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 4,\n  \"revenue\": 2000000\n}"
             }
           }
         }
