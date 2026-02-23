@@ -1,0 +1,1079 @@
+{
+  "info": {
+    "_postman_id": "fe4244e4-a149-4506-885a-718bee6ab604",
+    "name": "Poketrako API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "id": "6d33b6f4-3b81-4d8e-88c3-1f481f4f0aa4",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "c4d25aa9-ec5f-468d-9e98-5ed97c7a7a49"
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Ash)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('auth_token', json.token);",
+                  "  console.log('Token saved:', json.token);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "id": "f735e614-5ced-4454-87b2-a3b9c3c508c2"
+              }
+            }
+          ],
+          "id": "2bc96af8-370b-4091-aa6e-f2b4ae37086f",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ash@poketrako.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login (Misty)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.token) {",
+                  "  pm.collectionVariables.set('auth_token', json.token);",
+                  "  console.log('Token saved:', json.token);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "id": "5e8c8481-f32c-4e1f-9a80-6ab177b7650b"
+              }
+            }
+          ],
+          "id": "2ed7ab8d-49ad-4af2-928b-e012f8c1e91a",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"misty@poketrako.com\",\n  \"password\": \"password\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login — identifiants invalides",
+          "id": "953feba2-ba8e-4cb5-9c35-21cc9659a040",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ash@poketrako.com\",\n  \"password\": \"mauvais_mdp\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me (utilisateur connecté)",
+          "id": "5d13bbf3-51dd-435f-a15f-30bb3cac6ccb",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 204) {",
+                  "  pm.collectionVariables.set('auth_token', '');",
+                  "  console.log('Token cleared');",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "id": "a1b3da81-91b9-4d8e-bd6f-7a085a6ace0d"
+              }
+            }
+          ],
+          "id": "8d0166d7-6c1b-4fb8-b6e1-4f6893bff852",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me sans token (401 attendu)",
+          "id": "cd812a31-f75a-46af-bf29-68e5f421cae8",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "dc5a772c-f28a-412c-856c-6a0a9a57e642"
+    },
+    {
+      "name": "Catégories",
+      "item": [
+        {
+          "name": "Lister les catégories",
+          "id": "5a98c972-993d-4d81-ba5e-9de14f443230",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer — Alimentation (variable)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('category_id', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "id": "a10b1505-dd6d-4f23-88f2-47915aa994e5"
+              }
+            }
+          ],
+          "id": "001aaa80-e279-40d7-b3cb-9fc8384253b9",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alimentation\",\n  \"type\": \"variable\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer — Loyer (fixe)",
+          "id": "4c8c0b0d-68b9-4834-b47a-ff36377c39c4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Loyer\",\n  \"type\": \"fixe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier une catégorie",
+          "id": "feebfcdf-2ebd-4fcd-8366-8550d21c4e96",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alimentation (modifié)\",\n  \"type\": \"variable\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories/{{category_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "{{category_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une catégorie",
+          "id": "d9d11e20-0d2a-4421-b78b-7802e0647854",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/categories/{{category_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "categories",
+                "{{category_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer sans token (401 attendu)",
+          "id": "b043df7a-cfc4-46ca-a724-552ad28c66d5",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test\",\n  \"type\": \"fixe\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "4bc55988-9aa3-4cfb-9bb6-fc054e1f94e1"
+    },
+    {
+      "name": "Mois",
+      "item": [
+        {
+          "name": "Lister les mois",
+          "id": "748b2650-b4c1-48f3-b832-26eb28e3020c",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/months",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer — Février 2026",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('month_id', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "id": "c51312fa-fee8-40ee-a9bd-bd236d4d8604"
+              }
+            }
+          ],
+          "id": "0a9223ab-04df-44d9-8f43-c4f42626cafb",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 2,\n  \"revenue\": 1500000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer — Mars 2026 (ferme le précédent)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('month_id', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "id": "9d12ea89-222b-4ba2-b17a-3e2a8a7182ca"
+              }
+            }
+          ],
+          "id": "646e3e71-9833-4515-9c3a-ee65d06f3d60",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 3,\n  \"revenue\": 1800000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Voir un mois",
+          "id": "00780298-0760-4186-96ad-128119e6e685",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier le revenu",
+          "id": "037e2827-eea2-4cad-810b-07f4d687535a",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revenue\": 2000000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer un mois",
+          "id": "a1bd49a3-6b37-4067-8261-b2c7c82ff19f",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un doublon (422 attendu)",
+          "id": "726f6d58-97f6-4942-8193-bf8981433fbf",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 3,\n  \"revenue\": 1500000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer sans token (401 attendu)",
+          "id": "572f593d-a4c5-4007-948c-c37b1db129dd",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 1,\n  \"revenue\": 1000000\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "9783df74-d714-4f5a-9904-f6acc975d721"
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Lister les transactions d'un mois",
+          "id": "120bb44b-7d59-4230-a1d0-7fc168cdfc50",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}/transactions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer une dépense (Alimentation)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('transaction_id', json.data.id);",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "id": "f079039f-b82f-4ff1-83f5-daef867db574"
+              }
+            }
+          ],
+          "id": "b4a4990a-efed-42b9-8ffb-93fdc3d3735e",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 75000,\n  \"category_id\": {{category_id}},\n  \"description\": \"Courses au marché\",\n  \"date\": \"2026-02-23\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}/transactions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer un revenu",
+          "id": "46cd6d5d-2970-4615-90fb-c0e83f585654",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"income\",\n  \"amount\": 200000,\n  \"description\": \"Freelance\",\n  \"date\": \"2026-02-23\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}/transactions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier une transaction",
+          "id": "fc316804-8717-4fec-a1a8-3353de4cbac7",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 80000,\n  \"category_id\": {{category_id}},\n  \"description\": \"Courses au marché (modifié)\",\n  \"date\": \"2026-02-23\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}/transactions/{{transaction_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}",
+                "transactions",
+                "{{transaction_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Supprimer une transaction",
+          "id": "7b346f1f-94e4-4d94-95ea-9b6fecf22575",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}/transactions/{{transaction_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}",
+                "transactions",
+                "{{transaction_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Vérifier le solde du mois après transactions",
+          "id": "a239b957-c6bc-40c4-a572-418fc5031bb2",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Créer sans token (401 attendu)",
+          "id": "781526eb-0322-4858-ba39-dbc00a1432b6",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 10000,\n  \"description\": \"Test\",\n  \"date\": \"2026-02-23\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/months/{{month_id}}/transactions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "months",
+                "{{month_id}}",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "id": "9ce5dd0d-dfae-4707-9476-899dedf5bac4"
+    }
+  ],
+  "variable": [
+    {
+      "id": "5b692320-7f37-403a-ad80-954b343e347b",
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "id": "8b14c16e-e88e-48fc-894b-5b96da3e9b05",
+      "key": "auth_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "id": "f7ae8aa5-8e21-4e6a-8d03-fd6ab57a5ab5",
+      "key": "category_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "id": "ce070ce7-4e0c-4024-bd08-8c644af2daa9",
+      "key": "month_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "id": "a19870ec-bdd6-40db-932c-88acbdb9731c",
+      "key": "transaction_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
