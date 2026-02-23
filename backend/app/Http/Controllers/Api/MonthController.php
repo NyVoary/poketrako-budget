@@ -36,6 +36,7 @@ class MonthController extends Controller
 
         // Appliquer les charges fixes actives comme transactions
         $fixedCharges = $request->user()->fixedCharges()
+            ->with('category')
             ->where('is_active', true)
             ->get();
 
@@ -44,7 +45,7 @@ class MonthController extends Controller
                 'category_id' => $charge->category_id,
                 'type'        => 'expense',
                 'amount'      => $charge->amount,
-                'description' => $charge->name . ' (charge fixe)',
+                'description' => $charge->category->name . ' (charge fixe)',
                 'date'        => now()->format('Y-m-d'),
             ]);
         }
