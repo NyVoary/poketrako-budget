@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import TransactionForm from '../components/transactions/TransactionForm';
+import TransactionList from '../components/transactions/TransactionList';
 import { useAuth } from '../hooks/useAuth';
 import { monthsService } from '../services/months';
+import { transactionsService } from '../services/transactions';
 import './MonthDetailPage.css';
 
 const MONTH_NAMES = [
@@ -18,32 +21,94 @@ export default function MonthDetailPage() {
   const navigate = useNavigate();
   const { logout } = useAuth();
 
-  const [month,      setMonth]      = useState(null);
-  const [isEditing,  setIsEditing]  = useState(false);
-  const [newRevenue, setNewRevenue] = useState('');
-  const [error,      setError]      = useState('');
+  const [month,        setMonth]        = useState(null);
+  const [transactions, setTransactions] = useState([]);
+  const [editing,      setEditing]      = useState(null);
+  const [isEditingRev, setIsEditingRev] = useState(false);
+  const [newRevenue,   setNewRevenue]   = useState('');
+  const [isSaving,     setIsSaving]     = useState(false);
+  const [error,        setError]        = useState('');
 
   useEffect(() => {
+    loadMonth();
+    loadTransactions();
+  }, [id]);
+
+  function loadMonth() {
     monthsService.show(id)
       .then(data => {
         setMonth(data.data);
         setNewRevenue(data.data.revenue);
       })
       .catch(() => setError('Impossible de charger ce mois.'));
-  }, [id]);
+  }
+
+  function loadTransactions() {
+    transactionsService.list(id)
+      .then(data => setTransactions(data.data))
+      .catch(() => {});
+  }
 
   async function handleUpdateRevenue(e) {
     e.preventDefault();
     try {
       const res = await monthsService.update(id, { revenue: Number(newRevenue) });
       setMonth(res.data);
-      setIsEditing(false);
+      setIsEditingRev(false);
     } catch {
-      setError('Erreur lors de la mise à jour.');
+      setError('Erreur lors de la mise à jour du revenu.');
     }
   }
 
-  if (error) {
+  async function handleCreateTransaction(data) {
+    setIsSaving(true);
+    setError('');
+    try {
+      const res = await transactionsService.create(id, data);
+      setTransactions(prev => [res.data, ...prev]);
+      loadMonth();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de l\'ajout.');
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function handleUpdateTransaction(data) {
+    if (!editing) return;
+    setIsSaving(true);
+    setError('');
+    try {
+      const res = await transactionsService.update(id, editing.id, data);
+      setTransactions(prev => prev.map(t => t.id === editing.id ? res.data : t));
+      setEditing(null);
+      loadMonth();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de la modification.');
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function handleDeleteTransaction(transactionId) {
+    if (!confirm('Supprimer cette transaction ?')) return;
+    try {
+      await transactionsService.delete(id, transactionId);
+      setTransactions(prev => prev.filter(t => t.id !== transactionId));
+      loadMonth();
+    } catch {
+      setError('Erreur lors de la suppression.');
+    }
+  }
+
+  const totalExpenses = transactions
+    .filter(t => t.type === 'expense')
+    .reduce((sum, t) => sum + Number(t.amount), 0);
+  const totalIncomes = transactions
+    .filter(t => t.type === 'income')
+    .reduce((sum, t) => sum + Number(t.amount), 0);
+
+  if (error && !month) {
     return (
       <div className="month-detail-page">
         <p className="error-message">{error}</p>
@@ -73,10 +138,12 @@ export default function MonthDetailPage() {
         </span>
       </div>
 
+      {error && <p className="error-message">{error}</p>}
+
       <div className="month-detail-stats">
         <div className="stat-card">
           <span className="stat-label">Revenu</span>
-          {isEditing ? (
+          {isEditingRev ? (
             <form onSubmit={handleUpdateRevenue} className="inline-edit">
               <input
                 type="number"
@@ -87,14 +154,24 @@ export default function MonthDetailPage() {
                 required
               />
               <button type="submit" className="btn btn-sm btn-primary">OK</button>
-              <button type="button" className="btn btn-sm" onClick={() => setIsEditing(false)}>Annuler</button>
+              <button type="button" className="btn btn-sm" onClick={() => setIsEditingRev(false)}>Annuler</button>
             </form>
           ) : (
             <span className="stat-value">
               {formatMoney(month.revenue)} Ar
-              <button className="btn btn-sm" onClick={() => setIsEditing(true)}>Modifier</button>
+              <button className="btn btn-sm" onClick={() => setIsEditingRev(true)}>Modifier</button>
             </span>
           )}
+        </div>
+
+        <div className="stat-card">
+          <span className="stat-label">Dépenses</span>
+          <span className="stat-value expense">{formatMoney(totalExpenses)} Ar</span>
+        </div>
+
+        <div className="stat-card">
+          <span className="stat-label">Revenus additionnels</span>
+          <span className="stat-value income">{formatMoney(totalIncomes)} Ar</span>
         </div>
 
         <div className="stat-card">
@@ -106,8 +183,22 @@ export default function MonthDetailPage() {
       </div>
 
       <section className="month-detail-transactions">
-        <h2>Transactions</h2>
-        <p className="empty-message">Les transactions seront disponibles au Sprint 4.</p>
+        <h2>{editing ? 'Modifier la transaction' : 'Nouvelle transaction'}</h2>
+        <TransactionForm
+          onSave={editing ? handleUpdateTransaction : handleCreateTransaction}
+          isLoading={isSaving}
+          editing={editing}
+          onCancelEdit={() => setEditing(null)}
+        />
+      </section>
+
+      <section className="month-detail-transactions">
+        <h2>Transactions ({transactions.length})</h2>
+        <TransactionList
+          transactions={transactions}
+          onEdit={setEditing}
+          onDelete={handleDeleteTransaction}
+        />
       </section>
     </div>
   );
