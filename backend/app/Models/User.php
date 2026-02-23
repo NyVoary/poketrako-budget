@@ -57,4 +57,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Month::class);
     }
+
+    public function fixedCharges(): HasMany
+    {
+        return $this->hasMany(FixedCharge::class);
+    }
 }
