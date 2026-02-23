@@ -18,6 +18,11 @@
       "key": "category_id",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "month_id",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -254,6 +259,149 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Test\",\n  \"type\": \"fixe\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mois",
+      "item": [
+        {
+          "name": "Lister les mois",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months"
+          }
+        },
+        {
+          "name": "Créer — Février 2026",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('month_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 2,\n  \"revenue\": 1500000\n}"
+            }
+          }
+        },
+        {
+          "name": "Créer — Mars 2026 (ferme le précédent)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('month_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 3,\n  \"revenue\": 1800000\n}"
+            }
+          }
+        },
+        {
+          "name": "Voir un mois",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}"
+          }
+        },
+        {
+          "name": "Modifier le revenu",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"revenue\": 2000000\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer un mois",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}"
+          }
+        },
+        {
+          "name": "Créer un doublon (422 attendu)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 3,\n  \"revenue\": 1500000\n}"
+            }
+          }
+        },
+        {
+          "name": "Créer sans token (401 attendu)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"year\": 2026,\n  \"month\": 1,\n  \"revenue\": 1000000\n}"
             }
           }
         }
