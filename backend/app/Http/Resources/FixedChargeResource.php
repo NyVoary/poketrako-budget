@@ -11,6 +11,7 @@ class FixedChargeResource extends JsonResource
     {
         return [
             'id'         => $this->id,
+            'name'       => $this->name,
             'amount'     => $this->amount,
             'is_active'  => $this->is_active,
             'category'   => new CategoryResource($this->whenLoaded('category')),

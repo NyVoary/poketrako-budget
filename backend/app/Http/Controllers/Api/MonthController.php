@@ -45,7 +45,7 @@ class MonthController extends Controller
                 'category_id' => $charge->category_id,
                 'type'        => 'expense',
                 'amount'      => $charge->amount,
-                'description' => $charge->category->name . ' (charge fixe)',
+                'description' => $charge->name . ' (charge fixe)',
                 'date'        => now()->format('Y-m-d'),
             ]);
         }

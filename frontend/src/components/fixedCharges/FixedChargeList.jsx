@@ -12,7 +12,10 @@ export default function FixedChargeList({ charges, onEdit, onDelete }) {
       {charges.map(c => (
         <li key={c.id} className={`fixed-charge-item ${!c.is_active ? 'inactive' : ''}`}>
           <div className="fixed-charge-info">
-            <span className="fixed-charge-name">{c.category?.name || 'Sans catégorie'}</span>
+            <span className="fixed-charge-name">{c.name}</span>
+            {c.category && (
+              <span className="fixed-charge-category">{c.category.name}</span>
+            )}
             {!c.is_active && <span className="badge badge-closed">Inactive</span>}
           </div>
           <div className="fixed-charge-right">
