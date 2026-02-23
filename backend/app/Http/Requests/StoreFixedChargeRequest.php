@@ -16,7 +16,6 @@ class StoreFixedChargeRequest extends FormRequest
     {
         return [
             'category_id' => 'required|exists:categories,id',
-            'name'        => 'required|string|max:255',
             'amount'      => 'required|numeric|gt:0',
             'is_active'   => 'boolean',
         ];
