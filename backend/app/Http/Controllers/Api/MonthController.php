@@ -34,6 +34,25 @@ class MonthController extends Controller
             'balance' => $request->revenue,
         ]);
 
+        // Appliquer les charges fixes actives comme transactions
+        $fixedCharges = $request->user()->fixedCharges()
+            ->where('is_active', true)
+            ->get();
+
+        foreach ($fixedCharges as $charge) {
+            $month->transactions()->create([
+                'category_id' => $charge->category_id,
+                'type'        => 'expense',
+                'amount'      => $charge->amount,
+                'description' => $charge->name . ' (charge fixe)',
+                'date'        => now()->format('Y-m-d'),
+            ]);
+        }
+
+        if ($fixedCharges->isNotEmpty()) {
+            $month->recalculateBalance();
+        }
+
         return new MonthResource($month);
     }
 
