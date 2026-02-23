@@ -1,0 +1,80 @@
+/* ── Month Detail Page ──────────────────────────────────────── */
+.month-detail-page {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.month-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+.month-detail-header h1 {
+  font-size: 1.5rem;
+  color: var(--color-dark);
+  margin-bottom: 0.25rem;
+}
+
+/* ── Stats ──────────────────────────────────────────────────── */
+.month-detail-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+.stat-value.negative {
+  color: var(--color-error);
+}
+
+/* ── Inline edit ────────────────────────────────────────────── */
+.inline-edit {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.inline-edit input {
+  width: 140px;
+  padding: 0.4rem 0.6rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  outline: none;
+}
+.inline-edit input:focus {
+  border-color: var(--color-primary);
+}
+
+/* ── Transactions section ──────────────────────────────────── */
+.month-detail-transactions {
+  margin-top: 1rem;
+}
+.month-detail-transactions h2 {
+  font-size: 1.1rem;
+  color: var(--color-dark);
+  margin-bottom: 0.75rem;
+}

@@ -1,0 +1,196 @@
+/* ── Months Page ────────────────────────────────────────────── */
+.months-page {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.months-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.months-header h1 {
+  font-size: 1.5rem;
+  color: var(--color-dark);
+}
+
+.months-new {
+  margin-bottom: 2rem;
+}
+.months-new h2 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-dark);
+}
+
+/* ── Error ──────────────────────────────────────────────────── */
+.error-message {
+  background: #FDF2F2;
+  color: var(--color-error);
+  border: 1px solid #FACACA;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Empty state ────────────────────────────────────────────── */
+.empty-message {
+  color: var(--color-muted);
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* ── Month Form ─────────────────────────────────────────────── */
+.month-form .month-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.month-form .form-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+
+.month-form .form-field input,
+.month-form .form-field select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.month-form .form-field input:focus,
+.month-form .form-field select:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  padding: 0.5rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn:hover { background: var(--color-bg); }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+.btn-primary:hover {
+  background: var(--color-primary-dk);
+  border-color: var(--color-primary-dk);
+}
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  color: var(--color-error);
+  border-color: var(--color-error);
+  background: transparent;
+}
+.btn-danger:hover {
+  background: #FDF2F2;
+}
+
+.btn-sm {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+/* ── Month List ─────────────────────────────────────────────── */
+.month-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.month-card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  transition: border-color 0.2s;
+}
+.month-card:hover {
+  border-color: var(--color-primary);
+}
+.month-active {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+.month-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.month-name {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-dark);
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+.badge-active {
+  background: #D5F5E3;
+  color: #1E8449;
+}
+.badge-closed {
+  background: #EBF0F5;
+  color: var(--color-muted);
+}
+
+.month-card-body {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.month-stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+.month-stat-value {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.month-stat-value.negative {
+  color: var(--color-error);
+}
+
+.month-card-actions {
+  display: flex;
+  justify-content: flex-end;
+}
