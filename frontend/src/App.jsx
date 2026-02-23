@@ -1,0 +1,41 @@
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import ProtectedRoute from './components/common/ProtectedRoute';
+import { useAuth } from './hooks/useAuth';
+import CategoriesPage from './pages/CategoriesPage';
+import LoginPage from './pages/LoginPage';
+import MonthDetailPage from './pages/MonthDetailPage';
+import MonthsPage from './pages/MonthsPage';
+
+function HomePage() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  return (
+    <div style={{ padding: '2rem' }}>
+      <h1>Poketrako</h1>
+      <p>Bienvenue, {user?.name} !</p>
+      <nav style={{ display: 'flex', gap: '0.5rem' }}>
+        <button onClick={() => navigate('/months')}>Mois</button>
+        <button onClick={() => navigate('/categories')}>Catégories</button>
+        <button onClick={logout}>Se déconnecter</button>
+      </nav>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="/"            element={<HomePage />} />
+          <Route path="/categories"  element={<CategoriesPage />} />
+          <Route path="/months"      element={<MonthsPage />} />
+          <Route path="/months/:id"  element={<MonthDetailPage />} />
+        </Route>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

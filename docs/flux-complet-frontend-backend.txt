@@ -1,0 +1,1102 @@
+================================================================================
+  POKETRAKO — FLUX COMPLET FRONTEND → BACKEND
+  Guide d'apprentissage : comment chaque fichier appelle le suivant
+================================================================================
+
+
+================================================================================
+  0. LE DÉMARRAGE DE L'APPLICATION
+================================================================================
+
+Avant même que tu cliques sur quoi que ce soit, React s'initialise dans cet
+ordre :
+
+  index.html
+    └── charge main.jsx
+          └── monte <AuthProvider>        (contexts/AuthContext.jsx)
+                └── monte <App />         (App.jsx)
+                      └── monte <BrowserRouter>
+                            └── lit l'URL et affiche le bon composant
+
+
+FICHIER : index.html
+  Le seul vrai fichier HTML. Il contient juste :
+    <div id="root"></div>
+    <script src="/src/main.jsx"></script>
+  Tout le reste est du JavaScript qui s'injecte dans ce div.
+
+
+FICHIER : main.jsx
+  Le point d'entrée React. Il dit : "prends le div#root, et mets-y ça" :
+    <AuthProvider>     ← enrobe TOUT avec le contexte d'auth
+      <App />
+    </AuthProvider>
+
+
+FICHIER : AuthContext.jsx
+  Au montage, il fait immédiatement :
+    const token = localStorage.getItem('auth_token')
+    // Si token trouvé   → appelle GET /api/auth/me pour restaurer le user
+    // Si pas de token    → isLoading = false, user = null
+
+  Cela permet de rester connecté après un refresh de page (US2).
+
+
+FICHIER : App.jsx
+  Lit l'URL et décide quoi afficher :
+    /login      → <LoginPage />
+    /           → <ProtectedRoute> → <HomePage />
+    /categories → <ProtectedRoute> → <CategoriesPage />
+
+
+FICHIER : ProtectedRoute.jsx
+  Garde-barrière :
+    isLoading ?   → affiche rien (on attend la vérif du token)
+    pas de user?  → redirige vers /login
+    user OK?      → laisse passer, affiche la page demandée
+
+
+================================================================================
+  1. LE LOGIN — FLUX COMPLET
+================================================================================
+
+---- CÔTÉ FRONTEND ----
+
+  [L'utilisateur tape email + password et clique "Se connecter"]
+           │
+           ▼
+  LoginPage.jsx  →  handleSubmit()
+           │        appelle : auth.login(email, password)
+           │
+           ▼
+  AuthContext.jsx  →  login()
+           │          appelle : api.post('/auth/login', {email, password})
+           │
+           ▼
+  services/api.js  →  request('/auth/login', {method:'POST', body:...})
+           │          construit la requête fetch :
+           │          - URL : http://localhost:8000/api/auth/login
+           │          - Header : Content-Type: application/json
+           │          - Body : {"email":"ash@...", "password":"password"}
+           │
+           ▼
+         fetch()  →  part sur le réseau
+
+
+---- LE RÉSEAU ----
+
+  Browser (localhost:5173)
+      │
+      │  HTTP POST http://localhost:8000/api/auth/login
+      ▼
+  Docker : Nginx (port 8000)
+      │   nginx reçoit la requête HTTP
+      │   il voit que c'est du PHP (URL sans extension statique)
+      │   il la transmet via FastCGI vers...
+      ▼
+  Docker : PHP-FPM (port 9000, interne)
+      │   exécute le code Laravel
+      ▼
+
+
+---- CÔTÉ BACKEND (LARAVEL) ----
+
+  public/index.php          ← porte d'entrée unique de Laravel
+      │  charge le framework, démarre l'application
+      ▼
+  bootstrap/app.php         ← configure Laravel
+      │  enregistre les routes, les middlewares, etc.
+      ▼
+  routes/api.php            ← cherche la route qui correspond
+      │  trouve : POST /api/auth/login → AuthController::login
+      │  pas de middleware ici (login est public)
+      ▼
+  LoginRequest.php          ← valide les données AVANT le controller
+      │  email : présent ? format valide ?
+      │  password : présent ?
+      │  ✗ non → retourne 422 immédiatement, controller jamais appelé
+      │  ✓ oui → passe au controller
+      ▼
+  AuthController::login()
+      │
+      ├── Auth::attempt({email, password})
+      │       cherche dans la table users WHERE email = '...'
+      │       compare password avec le hash stocké (bcrypt)
+      │       ✗ → return response()->json(['message' => '...'], 401)
+      │       ✓ → continue
+      │
+      ├── Auth::user()         ← récupère le User model
+      │
+      ├── $user->createToken('auth-token')
+      │       ← possible grâce au trait HasApiTokens dans User.php
+      │       écrit dans la table personal_access_tokens :
+      │       { user_id: 1, token: hash(...), name: 'auth-token' }
+      │       retourne le token en clair UNE SEULE FOIS
+      │
+      └── return response()->json(['token' => '...', 'user' => {...}], 200)
+
+
+---- RETOUR VERS LE FRONTEND ----
+
+  services/api.js           ← reçoit la réponse JSON
+      │  response.ok ? → retourne response.json()
+      │  sinon → throw Error avec le message du serveur
+      ▼
+  AuthContext.jsx  →  login()
+      │  stocke : localStorage.setItem('auth_token', token)
+      │  stocke : setUser(loggedUser)   ← React re-render déclenché
+      ▼
+  LoginPage.jsx  →  handleSubmit()
+      │  navigate('/')                  ← redirige vers la page d'accueil
+      ▼
+  App.jsx         ← ProtectedRoute voit que user != null → laisse passer
+      ▼
+  HomePage.jsx    ← s'affiche avec user.name disponible
+
+
+================================================================================
+  2. LA LISTE DES CATÉGORIES — FLUX COMPLET
+================================================================================
+
+---- FRONTEND ----
+
+  [L'utilisateur navigue vers /categories]
+           │
+           ▼
+  App.jsx  →  ProtectedRoute vérifie user → OK
+           │
+           ▼
+  CategoriesPage.jsx  →  useEffect() au montage
+           │              appelle : categoriesService.list()
+           ▼
+  services/categories.js  →  list()
+           │                  appelle : api.get('/categories')
+           ▼
+  services/api.js  →  request('/categories', {method:'GET'})
+           │          lit localStorage.getItem('auth_token')
+           │          construit :
+           │          - URL : http://localhost:8000/api/categories
+           │          - Header : Authorization: Bearer 1|abc123...
+           │          - Header : Accept: application/json
+           ▼
+         fetch()  →  réseau
+
+
+---- BACKEND ----
+
+  Nginx → PHP-FPM → public/index.php → bootstrap/app.php
+           │
+           ▼
+  routes/api.php
+      │  trouve : GET /api/categories → CategoryController::index
+      │  middleware : auth:sanctum    ← doit valider le token
+      ▼
+  Middleware auth:sanctum
+      │  lit le header : Authorization: Bearer 1|abc123...
+      │  cherche dans personal_access_tokens WHERE token = hash(abc123)
+      │  ✗ pas trouvé → 401 Unauthorized, controller jamais appelé
+      │  ✓ trouvé → injecte le User dans $request->user()
+      ▼
+  CategoryController::index()
+      │
+      ├── $request->user()              ← le User injecté par Sanctum
+      │
+      ├── ->categories()                ← relation définie dans User.php
+      │       construit : SELECT * FROM categories WHERE user_id = 1
+      │
+      ├── ->orderBy('name')->get()      ← exécute la requête SQL
+      │       retourne une Collection de Category models
+      │
+      └── CategoryResource::collection($categories)
+                 ▼
+          pour chaque Category, appelle toArray() :
+          { id, name, type, created_at }
+          (user_id n'est pas exposé)
+           │
+           └── return JSON 200 :
+               { "data": [ {id:1, name:"Loyer", type:"fixe"}, ... ] }
+
+
+---- RETOUR FRONTEND ----
+
+  services/api.js           ← reçoit { data: [...] }
+           │                   retourne data
+           ▼
+  services/categories.js    ← retourne le résultat brut
+           ▼
+  CategoriesPage.jsx  →  .then(data => setCategories(data.data))
+           │              ← React re-render avec les catégories
+           ▼
+  CategoryList.jsx          ← reçoit categories en props, affiche la liste
+
+
+================================================================================
+  3. LA CRÉATION D'UNE CATÉGORIE
+================================================================================
+
+  [L'utilisateur remplit le formulaire et soumet]
+           │
+           ▼
+  CategoryForm.jsx  →  handleSubmit()  →  onSave({name, type})
+           ▼
+  CategoriesPage.jsx  →  handleCreate({name, type})
+           │              appelle : categoriesService.create(data)
+           ▼
+  services/categories.js  →  api.post('/categories', data)
+           ▼
+  services/api.js         →  Authorization: Bearer token + body JSON
+           │
+           ▼  (réseau)
+           │
+  routes/api.php          →  POST /categories → CategoryController::store
+           │                  middleware auth:sanctum → valide token
+           ▼
+  StoreCategoryRequest    →  valide name (requis, max 255) + type (fixe|variable)
+           ▼
+  CategoryController::store()
+      │
+      ├── $request->user()->categories()->create($request->validated())
+      │       INSERT INTO categories (user_id, name, type)
+      │       VALUES (1, 'Alimentation', 'variable')
+      │
+      └── return new CategoryResource($category)   →  201 Created
+           │
+           ▼  (retour réseau)
+           │
+  CategoriesPage.jsx  →  setCategories(prev => [...prev, res.data])
+           ▼
+  CategoryList.jsx    ← re-render, la nouvelle catégorie apparaît
+
+
+================================================================================
+  4. LA MODIFICATION D'UNE CATÉGORIE
+================================================================================
+
+  CategoryList.jsx  →  clic sur "Modifier"  →  onEdit(cat.id)
+           ▼
+  CategoriesPage.jsx  →  setEditingId(cat.id)
+           │              re-render : CategoryList affiche CategoryForm
+           │              à la place de la catégorie éditée
+           ▼
+  CategoryForm.jsx  →  l'utilisateur modifie, soumet  →  onSave(data)
+           ▼
+  CategoriesPage.jsx  →  handleUpdate(id, data)
+           │              appelle : categoriesService.update(id, data)
+           ▼
+  services/categories.js  →  api.put('/categories/5', data)
+           ▼
+  services/api.js  →  PUT + Authorization: Bearer token + body JSON
+           │
+           ▼  (réseau)
+           │
+  routes/api.php  →  PUT /categories/5 → CategoryController::update
+           ▼
+  UpdateCategoryRequest  →  valide name + type
+           ▼
+  CategoryController::update()
+      │
+      ├── $request->user()->categories()->findOrFail(5)
+      │       SELECT * FROM categories WHERE id = 5 AND user_id = 1
+      │       → pas trouvé ? → 404 (sécurité : pas de fuite d'info)
+      │       → trouvé ? → continue
+      │
+      ├── $category->update($request->validated())
+      │       UPDATE categories SET name = '...', type = '...' WHERE id = 5
+      │
+      └── return new CategoryResource($category)  →  200
+           │
+           ▼  (retour réseau)
+           │
+  CategoriesPage.jsx  →  setCategories(prev => prev.map(c => ...))
+           │              setEditingId(null) → sort du mode édition
+           ▼
+  CategoryList.jsx  ← re-render, catégorie mise à jour visible
+
+
+================================================================================
+  5. LA SUPPRESSION D'UNE CATÉGORIE
+================================================================================
+
+  CategoryList.jsx  →  clic sur "Supprimer"  →  onDelete(cat.id)
+           ▼
+  CategoriesPage.jsx  →  handleDelete(id)
+           │              confirm('Supprimer ?') → si non, stop
+           │              appelle : categoriesService.delete(id)
+           ▼
+  services/categories.js  →  api.delete('/categories/5')
+           ▼
+  services/api.js  →  DELETE + Authorization: Bearer token
+           │
+           ▼  (réseau)
+           │
+  CategoryController::destroy()
+      │
+      ├── $request->user()->categories()->findOrFail(5)  → sécurité
+      ├── ->delete()
+      │       DELETE FROM categories WHERE id = 5
+      │
+      └── return 204 (no content)
+           │
+           ▼  (retour réseau)
+           │
+  CategoriesPage.jsx  →  setCategories(prev => prev.filter(c => c.id !== id))
+           ▼
+  CategoryList.jsx  ← re-render, catégorie disparaît de la liste
+
+
+================================================================================
+  6. LE LOGOUT
+================================================================================
+
+  HomePage.jsx ou CategoriesPage.jsx  →  clic "Déconnexion"  →  logout()
+           ▼
+  AuthContext.jsx  →  logout()
+           │          appelle : api.post('/auth/logout')
+           ▼
+  services/api.js  →  POST + Authorization: Bearer token
+           │
+           ▼  (réseau)
+           │
+  AuthController::logout()
+      │
+      ├── $request->user()->currentAccessToken()->delete()
+      │       DELETE FROM personal_access_tokens WHERE id = <token_id>
+      │
+      └── return 204
+           │
+           ▼  (retour réseau)
+           │
+  AuthContext.jsx
+      │  localStorage.removeItem('auth_token')   ← token effacé
+      │  setUser(null)                            ← re-render déclenché
+      ▼
+  App.jsx → ProtectedRoute → user est null → Navigate to="/login"
+      ▼
+  LoginPage.jsx ← l'utilisateur est déconnecté
+
+
+================================================================================
+  7. LA RESTAURATION DE SESSION (refresh de page)
+================================================================================
+
+  [L'utilisateur rafraîchit la page ou revient le lendemain]
+           │
+           ▼
+  main.jsx → monte <AuthProvider>
+           ▼
+  AuthContext.jsx  →  useEffect() au montage
+      │
+      ├── const token = localStorage.getItem('auth_token')
+      │   → si null : setIsLoading(false), user reste null → redirect /login
+      │   → si token existe : continue
+      │
+      ├── api.get('/auth/me')    ← envoie le token stocké
+      │       ▼  (réseau)
+      │   auth:sanctum vérifie le token
+      │       → valide : retourne le user → setUser(user) → accès autorisé
+      │       → invalide (expiré, supprimé) : 401
+      │              ▼
+      │         localStorage.removeItem('auth_token')
+      │         setIsLoading(false), user reste null → redirect /login
+
+
+================================================================================
+  8. VUE D'ENSEMBLE : QUI CONNAÎT QUI
+================================================================================
+
+  FRONTEND                          BACKEND
+  ─────────────────────────────     ──────────────────────────────────────
+  main.jsx
+    └─ AuthContext.jsx ──────────── GET /api/auth/me (restauration session)
+         └─ services/api.js
+
+  App.jsx
+    ├─ ProtectedRoute.jsx (lit AuthContext)
+    ├─ LoginPage.jsx ────────────── POST /api/auth/login
+    │     └─ AuthContext.login()         └─ AuthController::login()
+    │          └─ services/api.js               └─ User::createToken()
+    │
+    └─ CategoriesPage.jsx
+          ├─ services/categories.js ─── GET    /api/categories
+          │    └─ services/api.js    ─── POST   /api/categories
+          │                          ─── PUT    /api/categories/{id}
+          │                          ─── DELETE /api/categories/{id}
+          │                                └─ CategoryController
+          │                                      ├─ StoreCategoryRequest
+          │                                      ├─ UpdateCategoryRequest
+          │                                      ├─ Category (Model)
+          │                                      └─ CategoryResource
+          │
+          ├─ CategoryList.jsx (affichage)
+          └─ CategoryForm.jsx (saisie)
+
+  services/api.js  ← couche basse : TOUS les appels HTTP passent ici
+    - ajoute le token depuis localStorage
+    - gère les erreurs HTTP
+    - retourne le JSON parsé
+
+
+================================================================================
+  RÈGLE À RETENIR
+================================================================================
+
+  Le frontend ne parle jamais directement à la base de données.
+  Il parle uniquement à api.js, qui parle au backend, qui parle à la base.
+
+  Chaque couche a un rôle :
+    api.js             → transporte (HTTP)
+    routes/api.php     → dirige (routage)
+    middleware         → protège (authentification)
+    FormRequest        → valide (données)
+    Controller         → orchestre (logique)
+    Model              → accède (base de données)
+    Resource           → filtre (réponse JSON)
+
+
+================================================================================
+================================================================================
+==                                                                            ==
+==   PRÉDICTIONS : CE QUE TU DEVRAS CRÉER POUR LES SPRINTS 3 À 10           ==
+==                                                                            ==
+================================================================================
+================================================================================
+
+Pour chaque sprint, le pattern sera toujours le même que ce qu'on a fait
+pour les catégories. Voici exactement les fichiers à créer, les relations
+entre eux, et les pièges à prévoir.
+
+
+================================================================================
+  SPRINT 3 : GESTION DES MOIS
+================================================================================
+
+---- FICHIERS BACKEND À CRÉER ----
+
+  database/migrations/xxxx_create_months_table.php
+      Table : months
+      Colonnes :
+        id
+        user_id       (FK → users)
+        year          (integer, ex: 2026)
+        month         (integer, 1-12)
+        revenue       (decimal 10,2 — le revenu du mois)
+        balance       (decimal 10,2 — le solde calculé)
+        status        (enum: 'active', 'closed' — pour Sprint 10)
+        timestamps
+      Contrainte unique : (user_id, year, month)
+        → un utilisateur ne peut pas avoir deux fois "février 2026"
+
+  app/Models/Month.php
+      Relations :
+        belongsTo(User)
+        hasMany(Transaction)       ← Sprint 4
+      Accesseurs utiles :
+        getBalanceAttribute()      ← revenu - total dépenses
+
+  app/Http/Requests/StoreMonthRequest.php
+      Règles :
+        year     → required, integer, min:2020, max:2100
+        month    → required, integer, min:1, max:12
+        revenue  → required, numeric, min:0
+      Règle custom : unique (year+month) pour ce user
+
+  app/Http/Requests/UpdateMonthRequest.php
+      Même chose mais pour la modification du revenu
+
+  app/Http/Resources/MonthResource.php
+      Expose : id, year, month, revenue, balance, status, created_at
+
+  app/Http/Controllers/Api/MonthController.php
+      index()   → $user->months()->orderByDesc('year')->orderByDesc('month')
+      store()   → créer le mois + appliquer les charges fixes (Sprint 5)
+      show()    → détail d'un mois avec son solde
+      update()  → modifier le revenu
+      destroy() → supprimer (seulement si pas de transactions ?)
+
+  routes/api.php
+      Route::apiResource('months', MonthController::class);
+
+  User.php
+      Ajouter : hasMany(Month::class)
+
+
+---- FICHIERS FRONTEND À CRÉER ----
+
+  services/months.js
+      list(), create(data), show(id), update(id, data), delete(id)
+
+  pages/MonthsPage.jsx
+      Liste des mois existants, bouton "Nouveau mois"
+
+  pages/MonthDetailPage.jsx
+      Dashboard du mois : revenu, dépenses, solde restant
+      (sera enrichi aux Sprints 4, 5, 6, 7)
+
+  pages/NewMonthPage.jsx  OU  components/months/MonthForm.jsx
+      Formulaire : sélecteur mois/année + revenu
+
+  App.jsx
+      Ajouter :
+        /months          → MonthsPage
+        /months/new      → NewMonthPage
+        /months/:id      → MonthDetailPage
+
+
+---- RÈGLE MÉTIER IMPORTANTE ----
+
+  "Un seul mois actif à la fois"
+  → Dans MonthController::store(), avant de créer :
+      $user->months()->where('status', 'active')->update(['status' => 'closed']);
+  → Ou bien : validation qui rejette si un mois actif existe déjà
+
+
+---- FLUX PRÉVU ----
+
+  NewMonthPage → MonthForm → months.create({year, month, revenue})
+       ▼
+  api.js → POST /api/months
+       ▼
+  StoreMonthRequest valide year+month+revenue + unicité
+       ▼
+  MonthController::store()
+       ferme le mois actif précédent
+       crée le nouveau mois
+       (Sprint 5: applique les charges fixes automatiquement)
+       ▼
+  MonthResource → retourne le mois créé
+       ▼
+  navigate('/months/' + id) → MonthDetailPage
+
+
+================================================================================
+  SPRINT 4 : TRANSACTIONS
+================================================================================
+
+---- FICHIERS BACKEND À CRÉER ----
+
+  database/migrations/xxxx_create_transactions_table.php
+      Table : transactions
+      Colonnes :
+        id
+        month_id      (FK → months)
+        category_id   (FK → categories, nullable pour revenus)
+        type          (enum: 'expense', 'income')
+        amount        (decimal 10,2 — TOUJOURS positif)
+        description   (string, nullable)
+        date          (date — jour de la transaction)
+        timestamps
+      Pas de user_id ici : la sécurité passe par month → user
+
+  app/Models/Transaction.php
+      Relations :
+        belongsTo(Month)
+        belongsTo(Category)
+
+  app/Models/Month.php
+      Ajouter :
+        hasMany(Transaction::class)
+        méthode calculateBalance() :
+          revenue
+          + sum(transactions WHERE type = 'income')
+          - sum(transactions WHERE type = 'expense')
+
+  app/Http/Requests/StoreTransactionRequest.php
+      amount      → required, numeric, gt:0   (strictement positif)
+      type        → required, in:expense,income
+      category_id → required_if:type,expense, exists:categories,id
+      description → nullable, string, max:255
+      date        → required, date
+
+  app/Http/Resources/TransactionResource.php
+      Expose : id, type, amount, description, date, category (nested)
+
+  app/Http/Controllers/Api/TransactionController.php
+      ⚠ Routes imbriquées : /api/months/{month}/transactions
+      index()   → filtre par type, catégorie
+      store()   → crée + recalcule balance du mois
+      update()  → modifie + recalcule balance
+      destroy() → supprime + recalcule balance
+
+  routes/api.php
+      Route::apiResource('months.transactions', TransactionController::class)
+          ->except(['show']);
+      Cela génère :
+        GET    /api/months/5/transactions
+        POST   /api/months/5/transactions
+        PUT    /api/months/5/transactions/12
+        DELETE /api/months/5/transactions/12
+
+
+---- FICHIERS FRONTEND À CRÉER ----
+
+  services/transactions.js
+      list(monthId), create(monthId, data), update(monthId, id, data),
+      delete(monthId, id)
+      ⚠ Les URLs incluent le monthId : api.get(`/months/${monthId}/transactions`)
+
+  components/transactions/TransactionForm.jsx
+      Champs : type (dépense/revenu), montant, catégorie, description, date
+      Le sélecteur de catégorie charge les catégories depuis l'API
+
+  components/transactions/TransactionList.jsx
+      Liste filtrable par type et catégorie
+      Boutons modifier/supprimer
+
+  pages/MonthDetailPage.jsx
+      Enrichir avec :
+        - résumé en haut (revenu, total dépenses, solde)
+        - TransactionForm pour ajouter
+        - TransactionList en dessous
+
+
+---- PIÈGE À PRÉVOIR ----
+
+  Sécurité : TransactionController doit vérifier que le month appartient
+  au user connecté AVANT de toucher aux transactions :
+
+    $month = $request->user()->months()->findOrFail($monthId);
+    $transaction = $month->transactions()->findOrFail($transactionId);
+
+  Double scope : user → month → transaction
+
+
+================================================================================
+  SPRINT 5 : CHARGES FIXES
+================================================================================
+
+---- FICHIERS BACKEND À CRÉER ----
+
+  database/migrations/xxxx_create_fixed_charges_table.php
+      Table : fixed_charges
+      Colonnes :
+        id
+        user_id       (FK → users)
+        category_id   (FK → categories)
+        name          (string — ex: "Loyer", "Abonnement Netflix")
+        amount        (decimal 10,2)
+        is_active     (boolean, default true)
+        timestamps
+      Contrainte : un seul charge active par catégorie par user
+
+  app/Models/FixedCharge.php
+      Relations :
+        belongsTo(User)
+        belongsTo(Category)
+
+  app/Http/Controllers/Api/FixedChargeController.php
+      CRUD standard
+
+  routes/api.php
+      Route::apiResource('fixed-charges', FixedChargeController::class);
+
+
+---- IMPACT SUR LE SPRINT 3 (MonthController::store) ----
+
+  Quand on crée un nouveau mois, il faut automatiquement :
+    1. Lire toutes les charges fixes actives du user
+    2. Créer une transaction de type 'expense' pour chacune
+    3. Recalculer le balance du mois
+
+  MonthController::store() :
+    $month = $user->months()->create($data);
+
+    $fixedCharges = $user->fixedCharges()->where('is_active', true)->get();
+    foreach ($fixedCharges as $charge) {
+        $month->transactions()->create([
+            'category_id' => $charge->category_id,
+            'type'        => 'expense',
+            'amount'      => $charge->amount,
+            'description' => $charge->name . ' (charge fixe)',
+            'date'        => now(),
+        ]);
+    }
+
+  → C'est là que les sprints se connectent entre eux
+
+
+---- FICHIERS FRONTEND ----
+
+  services/fixedCharges.js
+  pages/FixedChargesPage.jsx
+  components/fixedCharges/FixedChargeForm.jsx
+  components/fixedCharges/FixedChargeList.jsx
+
+  NewMonthPage.jsx :
+      Enrichir : après création, afficher "Charges fixes appliquées : ..."
+
+
+================================================================================
+  SPRINT 6 : OBJECTIFS D'ÉPARGNE
+================================================================================
+
+---- FICHIERS BACKEND ----
+
+  database/migrations/xxxx_create_goals_table.php
+      Table : goals
+      Colonnes :
+        id
+        user_id        (FK → users)
+        name           (string — ex: "Voyage Japon")
+        target_amount  (decimal 10,2 — montant cible)
+        current_amount (decimal 10,2, default 0)
+        deadline       (date, nullable)
+        status         (enum: 'active', 'completed')
+        timestamps
+
+  app/Models/Goal.php
+      Relations :
+        belongsTo(User)
+      Accesseurs :
+        getProgressAttribute()
+            → (current_amount / target_amount) * 100
+        getMonthlyRecommendationAttribute()
+            → (target_amount - current_amount) / mois restants avant deadline
+
+  app/Http/Controllers/Api/GoalController.php
+      CRUD + addFunds(goalId, amount)
+      addFunds() doit :
+        1. Augmenter current_amount du goal
+        2. Créer une transaction 'expense' dans le mois actif
+        3. Si current_amount >= target_amount → status = 'completed'
+
+  routes/api.php
+      Route::apiResource('goals', GoalController::class);
+      Route::post('goals/{goal}/fund', [GoalController::class, 'addFunds']);
+
+
+---- FICHIERS FRONTEND ----
+
+  services/goals.js
+      list(), create(), update(), delete(), addFunds(id, amount)
+
+  pages/GoalsPage.jsx
+      Liste des objectifs avec barres de progression
+      Formulaire d'ajout de fonds
+
+  components/goals/GoalCard.jsx
+      Nom, montant actuel/cible, barre de progression, recommandation
+
+  components/goals/GoalForm.jsx
+  components/goals/FundGoalForm.jsx
+
+
+---- PIÈGE À PRÉVOIR ----
+
+  addFunds() touche DEUX tables : goals ET transactions
+  → Utiliser une transaction DB (DB::transaction) pour garantir l'atomicité :
+    si la création de la transaction échoue, le goal n'est pas modifié
+
+  DB::transaction(function () use ($goal, $amount, $month) {
+      $goal->increment('current_amount', $amount);
+      $month->transactions()->create([...]);
+  });
+
+
+================================================================================
+  SPRINT 7 : IMPRÉVUS
+================================================================================
+
+---- PAS DE NOUVELLE TABLE — modification de transactions ----
+
+  database/migrations/xxxx_add_unexpected_fields_to_transactions.php
+      Ajouter à la table transactions :
+        is_unexpected      (boolean, default false)
+        is_settled         (boolean, default true)
+        remaining_amount   (decimal 10,2, default 0)
+
+  ⚠ C'est une migration de MODIFICATION, pas de création :
+      Schema::table('transactions', function (Blueprint $table) {
+          $table->boolean('is_unexpected')->default(false);
+          $table->boolean('is_settled')->default(true);
+          $table->decimal('remaining_amount', 10, 2)->default(0);
+      });
+
+
+---- IMPACT SUR MonthController::store() ----
+
+  À la création d'un nouveau mois, en plus des charges fixes :
+    1. Chercher les transactions non réglées du mois précédent
+    2. Les reporter comme nouvelles transactions dans le nouveau mois
+
+  $previousMonth = $user->months()->where('status', 'closed')
+      ->latest()->first();
+
+  if ($previousMonth) {
+      $debts = $previousMonth->transactions()
+          ->where('is_unexpected', true)
+          ->where('is_settled', false)
+          ->get();
+
+      foreach ($debts as $debt) {
+          $month->transactions()->create([
+              'type'             => 'expense',
+              'amount'           => $debt->remaining_amount,
+              'description'      => 'Report : ' . $debt->description,
+              'is_unexpected'    => true,
+              'is_settled'       => false,
+              'remaining_amount' => $debt->remaining_amount,
+              ...
+          ]);
+      }
+  }
+
+
+---- FRONTEND ----
+
+  TransactionForm.jsx : ajouter checkbox "Imprévu"
+  TransactionList.jsx : badge "imprévu" + bouton "Régler partiellement"
+  components/transactions/SettleForm.jsx :
+      Formulaire de règlement partiel (montant à régler)
+
+
+================================================================================
+  SPRINT 8 : ÉVÉNEMENTS
+================================================================================
+
+---- FICHIERS BACKEND ----
+
+  database/migrations/xxxx_create_events_table.php
+      Table : events
+      Colonnes :
+        id
+        user_id       (FK → users)
+        goal_id       (FK → goals, nullable)
+        category_id   (FK → categories, nullable)
+        name          (string)
+        description   (text, nullable)
+        budget        (decimal 10,2, nullable)
+        start_date    (date)
+        end_date      (date, nullable)
+        timestamps
+
+  app/Models/Event.php
+      Relations :
+        belongsTo(User)
+        belongsTo(Goal)       ← lien optionnel avec l'épargne
+        belongsTo(Category)
+
+  app/Http/Controllers/Api/EventController.php
+      CRUD standard
+
+  routes/api.php
+      Route::apiResource('events', EventController::class);
+
+
+---- FRONTEND ----
+
+  npm install react-big-calendar    ← dans le container
+      (ou une alternative : @fullcalendar/react)
+
+  services/events.js
+  pages/EventsPage.jsx
+      Vue calendrier + liste
+  components/events/EventForm.jsx
+  components/events/EventCalendar.jsx
+      Intégration react-big-calendar
+
+
+================================================================================
+  SPRINT 9 : DASHBOARD & STATISTIQUES
+================================================================================
+
+---- FICHIERS BACKEND ----
+
+  app/Http/Controllers/Api/DashboardController.php
+      ⚠ Pas de model ici — c'est un controller d'AGRÉGATION
+
+      currentMonth()
+          → revenu, total dépenses, total revenus extra, solde
+          → dépenses par catégorie (GROUP BY category_id)
+          → charges fixes vs variables
+
+      multiMonth(Request $request)  — query params: ?from=2026-01&to=2026-06
+          → évolution du solde mois par mois
+          → comparaison revenu vs dépenses par mois
+
+      forecastMonth()
+          → prévu (charges fixes) vs réel (transactions)
+          → écart par catégorie
+
+  routes/api.php
+      Route::prefix('dashboard')->middleware('auth:sanctum')->group(function () {
+          Route::get('/current',   [DashboardController::class, 'currentMonth']);
+          Route::get('/history',   [DashboardController::class, 'multiMonth']);
+          Route::get('/forecast',  [DashboardController::class, 'forecastMonth']);
+      });
+
+
+---- REQUÊTES SQL TYPIQUES ----
+
+  Dépenses par catégorie :
+      $month->transactions()
+          ->where('type', 'expense')
+          ->select('category_id', DB::raw('SUM(amount) as total'))
+          ->groupBy('category_id')
+          ->with('category:id,name')
+          ->get();
+
+  Évolution multi-mois :
+      $user->months()
+          ->whereBetween(...)
+          ->select('year', 'month', 'revenue', 'balance')
+          ->orderBy('year')->orderBy('month')
+          ->get();
+
+
+---- FRONTEND ----
+
+  npm install recharts     ← dans le container
+
+  services/dashboard.js
+      current(), history(from, to), forecast()
+
+  pages/DashboardPage.jsx
+      Le tableau de bord principal
+
+  components/dashboard/SummaryCards.jsx
+      Cartes : Revenu | Dépenses | Solde | Épargne
+
+  components/dashboard/ExpensesByCategory.jsx
+      Graphique en camembert (PieChart de Recharts)
+
+  components/dashboard/MonthlyTrend.jsx
+      Graphique en barres/lignes (BarChart/LineChart)
+
+  components/dashboard/ForecastTable.jsx
+      Tableau prévu vs réel par catégorie
+
+
+================================================================================
+  SPRINT 10 : RÈGLES MÉTIER AVANCÉES & OPTIMISATIONS
+================================================================================
+
+---- PAS DE NOUVEAUX FICHIERS — modification des existants ----
+
+  MonthController :
+      close($id) → passe status à 'closed', vérifie qu'il n'y a pas
+      de dettes non reportées
+
+  Middleware custom (optionnel) :
+      app/Http/Middleware/EnsureMonthIsOpen.php
+      Vérifie qu'un mois n'est pas clôturé avant de modifier ses transactions
+      Appliqué sur les routes de transactions
+
+  Optimisation des requêtes :
+      Ajouter ->with('category') dans les index (eager loading)
+      Ajouter des index SQL sur les colonnes de recherche fréquentes
+
+  Tests :
+      tests/Feature/MonthTest.php
+      tests/Feature/TransactionTest.php
+      tests/Feature/FixedChargeTest.php
+      tests/Feature/GoalTest.php
+
+  database/migrations/xxxx_add_indexes.php
+      $table->index(['user_id', 'year', 'month']);
+      $table->index(['month_id', 'type']);
+      $table->index(['month_id', 'category_id']);
+
+
+================================================================================
+  RÉSUMÉ : SCHÉMA DES RELATIONS EN BASE DE DONNÉES
+================================================================================
+
+  users
+    │
+    ├── hasMany → categories
+    ├── hasMany → months
+    │                 │
+    │                 └── hasMany → transactions
+    │                                  │
+    │                                  └── belongsTo → categories
+    │
+    ├── hasMany → fixed_charges
+    │                 │
+    │                 └── belongsTo → categories
+    │
+    ├── hasMany → goals
+    │
+    └── hasMany → events
+                      ├── belongsTo → goals (optionnel)
+                      └── belongsTo → categories (optionnel)
+
+
+================================================================================
+  RÉSUMÉ : FICHIERS PAR SPRINT
+================================================================================
+
+  Sprint 3 (Mois) :
+    Backend  : migration, Month, MonthController, StoreMonthRequest,
+               UpdateMonthRequest, MonthResource
+    Frontend : months.js, MonthsPage, MonthDetailPage, NewMonthPage
+    Total    : ~10 fichiers
+
+  Sprint 4 (Transactions) :
+    Backend  : migration, Transaction, TransactionController,
+               StoreTransactionRequest, TransactionResource
+    Frontend : transactions.js, TransactionForm, TransactionList
+    Total    : ~8 fichiers
+
+  Sprint 5 (Charges fixes) :
+    Backend  : migration, FixedCharge, FixedChargeController,
+               StoreFixedChargeRequest, FixedChargeResource
+    Frontend : fixedCharges.js, FixedChargesPage, FixedChargeForm,
+               FixedChargeList
+    Modifier : MonthController::store()
+    Total    : ~9 fichiers + 1 modifié
+
+  Sprint 6 (Objectifs) :
+    Backend  : migration, Goal, GoalController, StoreGoalRequest,
+               GoalResource
+    Frontend : goals.js, GoalsPage, GoalCard, GoalForm, FundGoalForm
+    Total    : ~10 fichiers
+
+  Sprint 7 (Imprévus) :
+    Backend  : migration (modification), modifier TransactionController
+    Frontend : modifier TransactionForm, TransactionList, SettleForm
+    Modifier : MonthController::store()
+    Total    : ~3 fichiers nouveaux + 4 modifiés
+
+  Sprint 8 (Événements) :
+    Backend  : migration, Event, EventController, StoreEventRequest,
+               EventResource
+    Frontend : events.js, EventsPage, EventForm, EventCalendar
+    Dépendance npm : react-big-calendar
+    Total    : ~9 fichiers
+
+  Sprint 9 (Dashboard) :
+    Backend  : DashboardController (pas de model)
+    Frontend : dashboard.js, DashboardPage, SummaryCards,
+               ExpensesByCategory, MonthlyTrend, ForecastTable
+    Dépendance npm : recharts
+    Total    : ~7 fichiers
+
+  Sprint 10 (Optimisations) :
+    Backend  : migration (index), middleware, tests
+    Modifier : MonthController, TransactionController
+    Total    : ~6 fichiers nouveaux + 2 modifiés
+
+
+================================================================================
+  PATTERN RÉPÉTITIF À RETENIR
+================================================================================
+
+  Pour chaque nouvelle feature, tu créeras TOUJOURS :
+
+  Backend :
+    1. Migration            → structure de la table
+    2. Model                → relations Eloquent
+    3. FormRequest(s)       → validation
+    4. Controller           → logique CRUD
+    5. Resource             → format JSON
+    6. Route dans api.php   → point d'entrée HTTP
+
+  Frontend :
+    1. Service (services/)  → appels API
+    2. Page (pages/)        → conteneur principal
+    3. Composants           → formulaires, listes, cartes
+    4. Route dans App.jsx   → navigation
+
+  Le seul sprint qui CASSE ce pattern est le Sprint 9 (Dashboard)
+  car il n'a pas de model — c'est un controller d'agrégation qui
+  lit les données des autres tables.

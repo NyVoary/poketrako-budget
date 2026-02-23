@@ -1,0 +1,33 @@
+/* ── Design tokens ─────────────────────────────────────────── */
+:root {
+  --color-primary:    #2ECC71;
+  --color-primary-dk: #27AE60;
+  --color-dark:       #1A2634;
+  --color-bg:         #F5F7FA;
+  --color-surface:    #FFFFFF;
+  --color-border:     #DDE3EC;
+  --color-text:       #1A2634;
+  --color-muted:      #7A8CA0;
+  --color-error:      #E74C3C;
+  --color-warning:    #F39C12;
+  --color-info:       #3498DB;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Reset ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body   { margin: 0; min-height: 100vh; }
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
+p      { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+input, select { font-family: inherit; font-size: 1rem; }
+ul     { list-style: none; padding: 0; margin: 0; }
