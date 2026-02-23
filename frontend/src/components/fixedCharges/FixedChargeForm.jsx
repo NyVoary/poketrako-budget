@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { categoriesService } from '../../services/categories';
 
 export default function FixedChargeForm({ onSave, isLoading, editing, onCancelEdit }) {
-  const [name, setName]             = useState('');
   const [amount, setAmount]         = useState('');
   const [categoryId, setCategoryId] = useState('');
   const [isActive, setIsActive]     = useState(true);
@@ -19,7 +18,6 @@ export default function FixedChargeForm({ onSave, isLoading, editing, onCancelEd
 
   useEffect(() => {
     if (editing) {
-      setName(editing.name);
       setAmount(editing.amount);
       setCategoryId(editing.category?.id || '');
       setIsActive(editing.is_active);
@@ -28,17 +26,15 @@ export default function FixedChargeForm({ onSave, isLoading, editing, onCancelEd
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!name || !amount || !categoryId) return;
+    if (!amount || !categoryId) return;
 
     onSave({
-      name,
       amount: Number(amount),
       category_id: Number(categoryId),
       is_active: isActive,
     });
 
     if (!editing) {
-      setName('');
       setAmount('');
       setCategoryId('');
       setIsActive(true);
@@ -46,7 +42,6 @@ export default function FixedChargeForm({ onSave, isLoading, editing, onCancelEd
   }
 
   function handleCancel() {
-    setName('');
     setAmount('');
     setCategoryId('');
     setIsActive(true);
@@ -57,15 +52,13 @@ export default function FixedChargeForm({ onSave, isLoading, editing, onCancelEd
     <form onSubmit={handleSubmit} className="fixed-charge-form">
       <div className="fixed-charge-form-row">
         <div className="form-field">
-          <label>Nom</label>
-          <input
-            type="text"
-            placeholder="Ex: Loyer, Netflix"
-            value={name}
-            onChange={e => setName(e.target.value)}
-            maxLength={255}
-            required
-          />
+          <label>Catégorie (fixe)</label>
+          <select value={categoryId} onChange={e => setCategoryId(e.target.value)} required>
+            <option value="">— Choisir —</option>
+            {categories.map(c => (
+              <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </select>
         </div>
 
         <div className="form-field">
@@ -79,16 +72,6 @@ export default function FixedChargeForm({ onSave, isLoading, editing, onCancelEd
             onChange={e => setAmount(e.target.value)}
             required
           />
-        </div>
-
-        <div className="form-field">
-          <label>Catégorie (fixe)</label>
-          <select value={categoryId} onChange={e => setCategoryId(e.target.value)} required>
-            <option value="">— Choisir —</option>
-            {categories.map(c => (
-              <option key={c.id} value={c.id}>{c.name}</option>
-            ))}
-          </select>
         </div>
       </div>
 

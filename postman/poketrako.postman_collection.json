@@ -544,7 +544,7 @@
             "url": "{{base_url}}/api/fixed-charges",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Loyer\",\n  \"amount\": 300000,\n  \"category_id\": {{category_id}}\n}"
+              "raw": "{\n  \"amount\": 300000,\n  \"category_id\": 1\n}"
             }
           }
         },
@@ -560,7 +560,7 @@
             "url": "{{base_url}}/api/fixed-charges",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Abonnement Internet\",\n  \"amount\": 50000,\n  \"category_id\": {{category_id}}\n}"
+              "raw": "{\n  \"amount\": 150000,\n  \"category_id\": 1\n}"
             }
           }
         },
@@ -576,7 +576,7 @@
             "url": "{{base_url}}/api/fixed-charges/{{fixed_charge_id}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Loyer (augmenté)\",\n  \"amount\": 350000,\n  \"category_id\": {{category_id}},\n  \"is_active\": true\n}"
+              "raw": "{\n  \"amount\": 350000,\n  \"category_id\": 1,\n  \"is_active\": true\n}"
             }
           }
         },
