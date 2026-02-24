@@ -13,13 +13,19 @@ class Transaction extends Model
         'amount',
         'description',
         'date',
+        'is_unexpected',
+        'is_settled',
+        'remaining_amount',
     ];
 
     protected function casts(): array
     {
         return [
-            'amount' => 'decimal:2',
-            'date'   => 'date',
+            'amount'           => 'decimal:2',
+            'date'             => 'date',
+            'is_unexpected'    => 'boolean',
+            'is_settled'       => 'boolean',
+            'remaining_amount' => 'decimal:2',
         ];
     }
 

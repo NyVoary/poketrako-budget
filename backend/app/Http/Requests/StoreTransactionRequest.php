@@ -17,8 +17,10 @@ class StoreTransactionRequest extends FormRequest
             'type'        => 'required|in:expense,income',
             'amount'      => 'required|numeric|gt:0',
             'category_id' => 'required_if:type,expense|nullable|exists:categories,id',
-            'description' => 'nullable|string|max:255',
-            'date'        => 'required|date',
+            'description'      => 'nullable|string|max:255',
+            'date'             => 'required|date',
+            'is_unexpected'    => 'boolean',
+            'remaining_amount' => 'nullable|numeric|gte:0',
         ];
     }
 }
