@@ -7,7 +7,7 @@ function formatDate(dateStr) {
   return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
 }
 
-export default function TransactionList({ transactions, onEdit, onDelete }) {
+export default function TransactionList({ transactions, onEdit, onDelete, onSettle }) {
   if (transactions.length === 0) {
     return <p className="empty-message">Aucune transaction pour ce mois.</p>;
   }
@@ -15,7 +15,7 @@ export default function TransactionList({ transactions, onEdit, onDelete }) {
   return (
     <ul className="transaction-list">
       {transactions.map(t => (
-        <li key={t.id} className="transaction-item">
+        <li key={t.id} className={`transaction-item ${t.is_unexpected ? 'unexpected' : ''}`}>
           <div className="transaction-info">
             <span className="transaction-date">{formatDate(t.date)}</span>
             <span className="transaction-desc">
@@ -24,12 +24,26 @@ export default function TransactionList({ transactions, onEdit, onDelete }) {
             {t.category && (
               <span className="transaction-category">{t.category.name}</span>
             )}
+            {t.is_unexpected && (
+              <span className="badge badge-unexpected">Imprévu</span>
+            )}
+            {t.is_unexpected && !t.is_settled && (
+              <span className="badge badge-unsettled">
+                Non réglé — reste {formatMoney(t.remaining_amount)} Ar
+              </span>
+            )}
+            {t.is_unexpected && t.is_settled && (
+              <span className="badge badge-active">Réglé</span>
+            )}
           </div>
           <div className="transaction-right">
             <span className={`transaction-amount ${t.type === 'expense' ? 'expense' : 'income'}`}>
               {t.type === 'expense' ? '-' : '+'}{formatMoney(t.amount)} Ar
             </span>
             <div className="transaction-actions">
+              {t.is_unexpected && !t.is_settled && onSettle && (
+                <button className="btn btn-sm btn-primary" onClick={() => onSettle(t)}>Régler</button>
+              )}
               <button className="btn btn-sm" onClick={() => onEdit(t)}>Modifier</button>
               <button className="btn btn-sm btn-danger" onClick={() => onDelete(t.id)}>Supprimer</button>
             </div>
