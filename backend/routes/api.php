@@ -28,4 +28,5 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('fixed-charges', FixedChargeController::class)->except(['show']);
     Route::apiResource('goals', GoalController::class);
     Route::post('goals/{goal}/fund', [GoalController::class, 'addFunds']);
+    Route::apiResource('events', EventController::class);
 });
