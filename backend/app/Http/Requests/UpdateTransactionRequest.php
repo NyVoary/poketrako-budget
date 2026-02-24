@@ -20,6 +20,7 @@ class UpdateTransactionRequest extends FormRequest
             'description'      => 'nullable|string|max:255',
             'date'             => 'required|date',
             'is_unexpected'    => 'boolean',
+            'is_settled'       => 'boolean',
             'remaining_amount' => 'nullable|numeric|gte:0',
         ];
     }
