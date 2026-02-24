@@ -62,4 +62,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(FixedCharge::class);
     }
+
+    public function goals(): HasMany
+    {
+        return $this->hasMany(Goal::class);
+    }
 }

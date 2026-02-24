@@ -1,0 +1,208 @@
+/* ── Goals Page ────────────────────────────────────────────── */
+.goals-page {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.goals-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.goals-header h1 {
+  font-size: 1.5rem;
+  color: var(--color-dark);
+}
+
+/* ── Summary ───────────────────────────────────────────────── */
+.goals-summary {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.goals-summary p {
+  margin-bottom: 0.25rem;
+}
+
+/* ── Sections ──────────────────────────────────────────────── */
+.goals-form-section,
+.goals-fund-section {
+  margin-bottom: 2rem;
+}
+.goals-form-section h2,
+.goals-list-section h2 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-dark);
+}
+.goals-list-section {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Goal Form ─────────────────────────────────────────────── */
+.goal-form .goal-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.goal-form .form-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+
+.goal-form .form-field input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.goal-form .form-field input:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+.goal-form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ── Fund Goal Form ────────────────────────────────────────── */
+.fund-goal-form {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-primary);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+.fund-goal-form h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.fund-goal-info {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-muted);
+}
+.fund-goal-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.fund-goal-row .form-field {
+  flex: 1;
+}
+.fund-goal-row .form-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+.fund-goal-row .form-field input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.fund-goal-row .form-field input:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+/* ── Goal Card ─────────────────────────────────────────────── */
+.goal-card {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  transition: border-color 0.2s;
+}
+.goal-card:hover {
+  border-color: var(--color-primary);
+}
+.goal-card.completed {
+  opacity: 0.7;
+}
+
+.goal-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+.goal-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.goal-deadline {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  display: block;
+}
+.goal-card-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.goal-card-amounts {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+.goal-card-amounts span:first-child {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+/* ── Progress bar ──────────────────────────────────────────── */
+.goal-progress-bar {
+  width: 100%;
+  height: 0.6rem;
+  background: var(--color-bg);
+  border-radius: 0.3rem;
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+}
+.goal-progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 0.3rem;
+  transition: width 0.3s ease;
+}
+.goal-card.completed .goal-progress-fill {
+  background: var(--color-success);
+}
+
+.goal-progress-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 0.25rem;
+}
+
+.goal-recommendation {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin: 0;
+  font-style: italic;
+}
