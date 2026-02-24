@@ -5,6 +5,7 @@ import CategoriesPage from './pages/CategoriesPage';
 import LoginPage from './pages/LoginPage';
 import MonthDetailPage from './pages/MonthDetailPage';
 import FixedChargesPage from './pages/FixedChargesPage';
+import GoalsPage from './pages/GoalsPage';
 import MonthsPage from './pages/MonthsPage';
 
 function HomePage() {
@@ -19,6 +20,7 @@ function HomePage() {
         <button onClick={() => navigate('/months')}>Mois</button>
         <button onClick={() => navigate('/categories')}>Catégories</button>
         <button onClick={() => navigate('/fixed-charges')}>Charges fixes</button>
+        <button onClick={() => navigate('/goals')}>Objectifs</button>
         <button onClick={logout}>Se déconnecter</button>
       </nav>
     </div>
@@ -36,6 +38,7 @@ export default function App() {
           <Route path="/months"      element={<MonthsPage />} />
           <Route path="/months/:id"  element={<MonthDetailPage />} />
           <Route path="/fixed-charges" element={<FixedChargesPage />} />
+          <Route path="/goals"         element={<GoalsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
