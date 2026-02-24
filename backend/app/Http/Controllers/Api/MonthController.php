@@ -50,7 +50,35 @@ class MonthController extends Controller
             ]);
         }
 
-        if ($fixedCharges->isNotEmpty()) {
+        // Reporter les imprévus non réglés du dernier mois clôturé
+        $previousMonth = $request->user()->months()
+            ->where('status', 'closed')
+            ->where('id', '!=', $month->id)
+            ->orderByDesc('year')
+            ->orderByDesc('month')
+            ->first();
+
+        if ($previousMonth) {
+            $debts = $previousMonth->transactions()
+                ->where('is_unexpected', true)
+                ->where('is_settled', false)
+                ->get();
+
+            foreach ($debts as $debt) {
+                $month->transactions()->create([
+                    'category_id'      => $debt->category_id,
+                    'type'             => 'expense',
+                    'amount'           => $debt->remaining_amount,
+                    'description'      => 'Report : ' . $debt->description,
+                    'date'             => now()->format('Y-m-d'),
+                    'is_unexpected'    => true,
+                    'is_settled'       => false,
+                    'remaining_amount' => $debt->remaining_amount,
+                ]);
+            }
+        }
+
+        if ($fixedCharges->isNotEmpty() || ($previousMonth && $previousMonth->transactions()->where('is_unexpected', true)->where('is_settled', false)->exists())) {
             $month->recalculateBalance();
         }
 
