@@ -498,6 +498,51 @@
           }
         },
         {
+          "name": "Créer une dépense imprévue",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('transaction_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 150000,\n  \"category_id\": {{category_id}},\n  \"description\": \"Réparation voiture\",\n  \"date\": \"2026-02-24\",\n  \"is_unexpected\": true,\n  \"is_settled\": false,\n  \"remaining_amount\": 150000\n}"
+            }
+          }
+        },
+        {
+          "name": "Régler partiellement un imprévu",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions/{{transaction_id}}/settle",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 50000\n}"
+            }
+          }
+        },
+        {
           "name": "Supprimer une transaction",
           "request": {
             "method": "DELETE",

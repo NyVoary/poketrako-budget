@@ -74,6 +74,15 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 - Passage automatique au statut `completed` quand le montant cible est atteint
 - Frontend : barres de progression, formulaire d'alimentation, separation actifs/atteints
 
+### Sprint 7 — Imprevus
+
+- Les depenses peuvent etre marquees comme "imprevues" (`is_unexpected`) et "non reglees" (`is_settled`)
+- Champs ajoutes aux transactions : `is_unexpected`, `is_settled`, `remaining_amount`
+- Reglement partiel via `POST /months/{id}/transactions/{tid}/settle` avec un montant
+- Passage automatique a `is_settled = true` quand `remaining_amount` atteint 0
+- A la creation d'un nouveau mois, les imprevus non regles du mois precedent sont automatiquement reportes
+- Frontend : checkbox "Imprevu" dans le formulaire de depense, badges visuels, formulaire de reglement
+
 ## API Endpoints
 
 Tous les endpoints (sauf `/api/health` et `/api/auth/login`) requierent un header `Authorization: Bearer {token}`.
@@ -97,6 +106,7 @@ Tous les endpoints (sauf `/api/health` et `/api/auth/login`) requierent un heade
 | POST    | `/api/months/{id}/transactions`   | Creer une transaction           |
 | PUT     | `/api/months/{id}/transactions/{tid}` | Modifier une transaction   |
 | DELETE  | `/api/months/{id}/transactions/{tid}` | Supprimer une transaction  |
+| POST    | `/api/months/{id}/transactions/{tid}/settle` | Regler un imprevu    |
 | GET     | `/api/fixed-charges`              | Lister les charges fixes        |
 | POST    | `/api/fixed-charges`              | Creer une charge fixe           |
 | PUT     | `/api/fixed-charges/{id}`         | Modifier une charge fixe        |

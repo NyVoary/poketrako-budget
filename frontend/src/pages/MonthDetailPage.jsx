@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import ExpenseForm from '../components/transactions/ExpenseForm';
 import IncomeForm from '../components/transactions/IncomeForm';
+import SettleForm from '../components/transactions/SettleForm';
 import TransactionList from '../components/transactions/TransactionList';
 import { useAuth } from '../hooks/useAuth';
 import { monthsService } from '../services/months';
@@ -27,6 +28,7 @@ export default function MonthDetailPage() {
   const [editing,      setEditing]      = useState(null);
   const [isEditingRev, setIsEditingRev] = useState(false);
   const [newRevenue,   setNewRevenue]   = useState('');
+  const [settling,     setSettling]     = useState(null);
   const [isSaving,     setIsSaving]     = useState(false);
   const [error,        setError]        = useState('');
 
@@ -99,6 +101,21 @@ export default function MonthDetailPage() {
       loadMonth();
     } catch {
       setError('Erreur lors de la suppression.');
+    }
+  }
+
+  async function handleSettle(transactionId, amount) {
+    setIsSaving(true);
+    setError('');
+    try {
+      const res = await transactionsService.settle(id, transactionId, amount);
+      setTransactions(prev => prev.map(t => t.id === transactionId ? res.data : t));
+      setSettling(null);
+      loadMonth();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors du règlement.');
+    } finally {
+      setIsSaving(false);
     }
   }
 
@@ -207,12 +224,24 @@ export default function MonthDetailPage() {
         />
       </section>
 
+      {settling && (
+        <section className="month-detail-transactions">
+          <SettleForm
+            transaction={settling}
+            onSettle={handleSettle}
+            onCancel={() => setSettling(null)}
+            isLoading={isSaving}
+          />
+        </section>
+      )}
+
       <section className="month-detail-transactions">
         <h2>Transactions ({transactions.length})</h2>
         <TransactionList
           transactions={transactions}
           onEdit={setEditing}
           onDelete={handleDeleteTransaction}
+          onSettle={setSettling}
         />
       </section>
     </div>

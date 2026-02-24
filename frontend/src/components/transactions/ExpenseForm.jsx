@@ -4,10 +4,11 @@ import { categoriesService } from '../../services/categories';
 export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }) {
   const today = new Date().toISOString().split('T')[0];
 
-  const [amount, setAmount]           = useState('');
+  const [amount, setAmount]             = useState('');
   const [categoryId, setCategoryId]   = useState('');
   const [description, setDescription] = useState('');
   const [date, setDate]               = useState(today);
+  const [isUnexpected, setIsUnexpected] = useState(false);
   const [categories, setCategories]   = useState([]);
 
   useEffect(() => {
@@ -22,6 +23,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
       setCategoryId(editing.category?.id || '');
       setDescription(editing.description || '');
       setDate(editing.date);
+      setIsUnexpected(editing.is_unexpected || false);
     }
   }, [editing]);
 
@@ -29,19 +31,28 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
     e.preventDefault();
     if (!amount || !categoryId) return;
 
-    onSave({
+    const data = {
       type: 'expense',
       amount: Number(amount),
       category_id: Number(categoryId),
       description: description || null,
       date,
-    });
+    };
+
+    if (isUnexpected) {
+      data.is_unexpected = true;
+      data.is_settled = false;
+      data.remaining_amount = Number(amount);
+    }
+
+    onSave(data);
 
     if (!editing) {
       setAmount('');
       setCategoryId('');
       setDescription('');
       setDate(today);
+      setIsUnexpected(false);
     }
   }
 
@@ -50,6 +61,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
     setCategoryId('');
     setDescription('');
     setDate(today);
+    setIsUnexpected(false);
     onCancelEdit?.();
   }
 
@@ -100,6 +112,19 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
             onChange={e => setDescription(e.target.value)}
             maxLength={255}
           />
+        </div>
+      </div>
+
+      <div className="transaction-form-row">
+        <div className="form-field">
+          <label>
+            <input
+              type="checkbox"
+              checked={isUnexpected}
+              onChange={e => setIsUnexpected(e.target.checked)}
+            />{' '}
+            Dépense imprévue (non réglée)
+          </label>
         </div>
       </div>
 

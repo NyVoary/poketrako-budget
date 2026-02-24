@@ -15,8 +15,11 @@ class TransactionResource extends JsonResource
             'amount'      => $this->amount,
             'description' => $this->description,
             'date'        => $this->date->format('Y-m-d'),
-            'category'    => new CategoryResource($this->whenLoaded('category')),
-            'created_at'  => $this->created_at,
+            'category'         => new CategoryResource($this->whenLoaded('category')),
+            'is_unexpected'    => $this->is_unexpected,
+            'is_settled'       => $this->is_settled,
+            'remaining_amount' => $this->remaining_amount,
+            'created_at'       => $this->created_at,
         ];
     }
 }

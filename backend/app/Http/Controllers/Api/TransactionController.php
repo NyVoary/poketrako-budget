@@ -57,4 +57,34 @@ class TransactionController extends Controller
 
         return response()->json(null, 204);
     }
+
+    public function settle(Request $request, int $monthId, int $id): TransactionResource|JsonResponse
+    {
+        $request->validate([
+            'amount' => 'required|numeric|gt:0',
+        ]);
+
+        $month = $request->user()->months()->findOrFail($monthId);
+        $transaction = $month->transactions()->findOrFail($id);
+
+        if (!$transaction->is_unexpected || $transaction->is_settled) {
+            return response()->json(['message' => 'Cette transaction ne peut pas être réglée.'], 422);
+        }
+
+        $amount = $request->input('amount');
+
+        $transaction->remaining_amount = max(0, $transaction->remaining_amount - $amount);
+
+        if ($transaction->remaining_amount <= 0) {
+            $transaction->is_settled = true;
+            $transaction->remaining_amount = 0;
+        }
+
+        $transaction->save();
+        $month->recalculateBalance();
+
+        $transaction->load('category');
+
+        return new TransactionResource($transaction);
+    }
 }
