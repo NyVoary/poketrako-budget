@@ -128,8 +128,7 @@
 
 .transaction-item {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
   background: var(--color-surface);
   border: 1.5px solid var(--color-border);
   border-radius: 0.5rem;
@@ -140,12 +139,27 @@
   border-color: var(--color-primary);
 }
 
+.transaction-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
 .transaction-info {
   display: flex;
   align-items: center;
   gap: 0.75rem;
   flex: 1;
   min-width: 0;
+}
+
+.transaction-badges {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
 }
 
 .transaction-date {
