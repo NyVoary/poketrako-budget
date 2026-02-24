@@ -23,6 +23,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('categories', CategoryController::class)->except(['show']);
     Route::apiResource('months', MonthController::class);
     Route::apiResource('months.transactions', TransactionController::class)->except(['show']);
+    Route::post('months/{month}/transactions/{transaction}/settle', [TransactionController::class, 'settle']);
     Route::apiResource('fixed-charges', FixedChargeController::class)->except(['show']);
     Route::apiResource('goals', GoalController::class);
     Route::post('goals/{goal}/fund', [GoalController::class, 'addFunds']);
