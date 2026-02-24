@@ -3,6 +3,8 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MonthController;
+use App\Http\Controllers\Api\FixedChargeController;
+use App\Http\Controllers\Api\TransactionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn() => response()->json(['status' => 'ok']));
@@ -19,4 +21,6 @@ Route::prefix('auth')->group(function () {
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('categories', CategoryController::class)->except(['show']);
     Route::apiResource('months', MonthController::class);
+    Route::apiResource('months.transactions', TransactionController::class)->except(['show']);
+    Route::apiResource('fixed-charges', FixedChargeController::class)->except(['show']);
 });

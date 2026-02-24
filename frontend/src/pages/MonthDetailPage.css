@@ -47,9 +47,9 @@
   font-weight: 700;
   color: var(--color-dark);
 }
-.stat-value.negative {
-  color: var(--color-error);
-}
+.stat-value.negative { color: var(--color-error); }
+.stat-value.expense  { color: var(--color-error); }
+.stat-value.income   { color: var(--color-primary); }
 
 /* ── Inline edit ────────────────────────────────────────────── */
 .inline-edit {
@@ -71,10 +71,121 @@
 
 /* ── Transactions section ──────────────────────────────────── */
 .month-detail-transactions {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 .month-detail-transactions h2 {
   font-size: 1.1rem;
   color: var(--color-dark);
   margin-bottom: 0.75rem;
+}
+
+/* ── Transaction Form ──────────────────────────────────────── */
+.transaction-form .transaction-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.transaction-form .form-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+
+.transaction-form .form-field input,
+.transaction-form .form-field select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.transaction-form .form-field input:focus,
+.transaction-form .form-field select:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+.transaction-form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Transaction List ──────────────────────────────────────── */
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.2s;
+}
+.transaction-item:hover {
+  border-color: var(--color-primary);
+}
+
+.transaction-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-date {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.transaction-desc {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.transaction-category {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  background: var(--color-bg);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+.transaction-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.transaction-amount.expense { color: var(--color-error); }
+.transaction-amount.income  { color: var(--color-primary); }
+
+.transaction-actions {
+  display: flex;
+  gap: 0.25rem;
 }
