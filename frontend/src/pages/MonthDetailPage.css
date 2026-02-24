@@ -189,3 +189,73 @@
   display: flex;
   gap: 0.25rem;
 }
+
+/* ── Unexpected badges ───────────────────────────────────────── */
+.transaction-item.unexpected {
+  border-left: 3px solid var(--color-warning, #f59e0b);
+}
+
+.badge-unexpected {
+  font-size: 0.7rem;
+  color: #fff;
+  background: var(--color-warning, #f59e0b);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+.badge-unsettled {
+  font-size: 0.7rem;
+  color: #fff;
+  background: var(--color-error);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.25rem;
+  white-space: nowrap;
+}
+
+/* ── Settle Form ─────────────────────────────────────────────── */
+.settle-form {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-warning, #f59e0b);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.settle-form h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.settle-info {
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-muted);
+}
+.settle-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.settle-form-row .form-field {
+  flex: 1;
+}
+.settle-form-row .form-field label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 0.3rem;
+}
+.settle-form-row .form-field input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.settle-form-row .form-field input:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
