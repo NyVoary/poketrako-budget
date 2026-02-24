@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Models\Category;
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateFixedChargeRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'category_id' => 'required|exists:categories,id',
+            'name'        => 'required|string|max:255',
+            'amount'      => 'required|numeric|gt:0',
+            'is_active'   => 'boolean',
+        ];
+    }
+
+    public function withValidator($validator): void
+    {
+        $validator->after(function ($validator) {
+            if ($this->category_id) {
+                $category = Category::find($this->category_id);
+                if ($category && $category->type !== 'fixe') {
+                    $validator->errors()->add('category_id', 'La catégorie doit être de type fixe.');
+                }
+            }
+        });
+    }
+}

@@ -47,15 +47,9 @@
   font-weight: 700;
   color: var(--color-dark);
 }
-.stat-value.negative {
-  color: var(--color-error);
-}
-.stat-value.expense {
-  color: var(--color-error);
-}
-.stat-value.income {
-  color: var(--color-primary);
-}
+.stat-value.negative { color: var(--color-error); }
+.stat-value.expense  { color: var(--color-error); }
+.stat-value.income   { color: var(--color-primary); }
 
 /* ── Inline edit ────────────────────────────────────────────── */
 .inline-edit {
@@ -188,12 +182,8 @@
   font-size: 0.95rem;
   white-space: nowrap;
 }
-.transaction-amount.expense {
-  color: var(--color-error);
-}
-.transaction-amount.income {
-  color: var(--color-primary);
-}
+.transaction-amount.expense { color: var(--color-error); }
+.transaction-amount.income  { color: var(--color-primary); }
 
 .transaction-actions {
   display: flex;

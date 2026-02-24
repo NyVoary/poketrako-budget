@@ -16,7 +16,7 @@ class UpdateTransactionRequest extends FormRequest
         return [
             'type'        => 'required|in:expense,income',
             'amount'      => 'required|numeric|gt:0',
-            'category_id' => 'nullable|exists:categories,id',
+            'category_id' => 'required_if:type,expense|nullable|exists:categories,id',
             'description' => 'nullable|string|max:255',
             'date'        => 'required|date',
         ];

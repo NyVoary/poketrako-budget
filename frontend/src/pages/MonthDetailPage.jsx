@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import TransactionForm from '../components/transactions/TransactionForm';
+import ExpenseForm from '../components/transactions/ExpenseForm';
+import IncomeForm from '../components/transactions/IncomeForm';
 import TransactionList from '../components/transactions/TransactionList';
 import { useAuth } from '../hooks/useAuth';
 import { monthsService } from '../services/months';
@@ -101,7 +102,6 @@ export default function MonthDetailPage() {
     }
   }
 
-  // Calcul des totaux depuis les transactions
   const totalExpenses = transactions
     .filter(t => t.type === 'expense')
     .reduce((sum, t) => sum + Number(t.amount), 0);
@@ -121,6 +121,10 @@ export default function MonthDetailPage() {
   if (!month) {
     return <div className="month-detail-page"><p>Chargement...</p></div>;
   }
+
+  // Quand on édite, on affiche le bon formulaire selon le type
+  const editingExpense = editing?.type === 'expense' ? editing : null;
+  const editingIncome  = editing?.type === 'income'  ? editing : null;
 
   return (
     <div className="month-detail-page">
@@ -184,11 +188,21 @@ export default function MonthDetailPage() {
       </div>
 
       <section className="month-detail-transactions">
-        <h2>{editing ? 'Modifier la transaction' : 'Nouvelle transaction'}</h2>
-        <TransactionForm
-          onSave={editing ? handleUpdateTransaction : handleCreateTransaction}
+        <h2>{editingExpense ? 'Modifier la dépense' : 'Ajouter une dépense'}</h2>
+        <ExpenseForm
+          onSave={editingExpense ? handleUpdateTransaction : handleCreateTransaction}
           isLoading={isSaving}
-          editing={editing}
+          editing={editingExpense}
+          onCancelEdit={() => setEditing(null)}
+        />
+      </section>
+
+      <section className="month-detail-transactions">
+        <h2>{editingIncome ? 'Modifier le revenu' : 'Ajouter un revenu'}</h2>
+        <IncomeForm
+          onSave={editingIncome ? handleUpdateTransaction : handleCreateTransaction}
+          isLoading={isSaving}
+          editing={editingIncome}
           onCancelEdit={() => setEditing(null)}
         />
       </section>
