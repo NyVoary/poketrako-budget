@@ -83,6 +83,15 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 - A la creation d'un nouveau mois, les imprevus non regles du mois precedent sont automatiquement reportes
 - Frontend : checkbox "Imprevu" dans le formulaire de depense, badges visuels, formulaire de reglement
 
+### Sprint 8 — Evenements
+
+- Evenements lies au budget : vacances, fetes, projets
+- Chaque evenement peut etre lie a un objectif d'epargne et/ou une categorie
+- Champs : `name`, `description`, `budget`, `start_date`, `end_date`, `goal_id`, `category_id`
+- Vue calendrier avec @fullcalendar/react (navigation mensuelle, clic pour editer)
+- Liste detaillee avec badges objectif/categorie et description
+- Frontend : calendrier + liste + formulaire de creation/edition avec selects objectifs et categories
+
 ## API Endpoints
 
 Tous les endpoints (sauf `/api/health` et `/api/auth/login`) requierent un header `Authorization: Bearer {token}`.
@@ -117,6 +126,11 @@ Tous les endpoints (sauf `/api/health` et `/api/auth/login`) requierent un heade
 | PUT     | `/api/goals/{id}`                 | Modifier un objectif            |
 | DELETE  | `/api/goals/{id}`                 | Supprimer un objectif           |
 | POST    | `/api/goals/{id}/fund`            | Alimenter un objectif           |
+| GET     | `/api/events`                     | Lister les evenements           |
+| POST    | `/api/events`                     | Creer un evenement              |
+| GET     | `/api/events/{id}`                | Voir un evenement               |
+| PUT     | `/api/events/{id}`                | Modifier un evenement           |
+| DELETE  | `/api/events/{id}`                | Supprimer un evenement          |
 
 ## Postman
 
