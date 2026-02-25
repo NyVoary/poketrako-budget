@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MonthController;
 use App\Http\Controllers\Api\FixedChargeController;
 use App\Http\Controllers\Api\GoalController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\TransactionController;
 use Illuminate\Support\Facades\Route;
