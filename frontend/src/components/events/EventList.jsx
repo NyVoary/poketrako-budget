@@ -8,7 +8,7 @@ function formatDate(dateStr) {
   return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
-export default function EventList({ events, onEdit, onDelete }) {
+export default function EventList({ events, onEdit, onDelete, onAddExpense, hasActiveMonth }) {
   if (events.length === 0) {
     return <p className="empty-message">Aucun événement.</p>;
   }
@@ -33,6 +33,14 @@ export default function EventList({ events, onEdit, onDelete }) {
               </div>
               <div className="event-right">
                 <div className="event-actions">
+                  <button
+                    className="btn btn-sm btn-primary"
+                    onClick={() => onAddExpense?.(evt)}
+                    disabled={!hasActiveMonth}
+                    title={!hasActiveMonth ? 'Aucun mois actif' : 'Ajouter une dépense'}
+                  >
+                    + Dépense
+                  </button>
                   <button className="btn btn-sm" onClick={() => onEdit(evt)}>Modifier</button>
                   <button className="btn btn-sm btn-danger" onClick={() => onDelete(evt.id)}>Supprimer</button>
                 </div>
