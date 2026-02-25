@@ -94,6 +94,15 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 - Vue calendrier avec @fullcalendar/react (navigation mensuelle, clic pour editer)
 - Frontend : calendrier + liste avec barres de progression + formulaire avec selects objectifs et categories
 
+### Sprint 9 — Dashboard & Statistiques
+
+- Dashboard global avec stats du mois actif : revenus, depenses, solde, nombre de transactions
+- Repartition des depenses par categorie (graphique en barres horizontales)
+- Comparaison prevu vs reel : charges fixes prevues vs depenses reelles par categorie (barres groupees)
+- Evolution multi-mois : graphique en lignes montrant revenus, depenses et solde sur 3/6/12 mois
+- Graphiques interactifs avec Recharts (tooltips, legende)
+- Frontend : page `/dashboard` accessible depuis l'accueil
+
 ## API Endpoints
 
 Tous les endpoints (sauf `/api/health` et `/api/auth/login`) requierent un header `Authorization: Bearer {token}`.
@@ -133,6 +142,9 @@ Tous les endpoints (sauf `/api/health` et `/api/auth/login`) requierent un heade
 | GET     | `/api/events/{id}`                           | Voir un evenement               |
 | PUT     | `/api/events/{id}`                           | Modifier un evenement           |
 | DELETE  | `/api/events/{id}`                           | Supprimer un evenement          |
+| GET     | `/api/dashboard/current-month`               | Stats du mois actif             |
+| GET     | `/api/dashboard/evolution?months=6`          | Evolution multi-mois            |
+| GET     | `/api/dashboard/comparison`                  | Prevu vs reel par categorie     |
 
 ## Postman
 
