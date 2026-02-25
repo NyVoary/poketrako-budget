@@ -532,6 +532,22 @@
           }
         },
         {
+          "name": "Créer une dépense liée à un événement",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 200000,\n  \"category_id\": {{category_id}},\n  \"description\": \"Billet d'avion\",\n  \"date\": \"2026-07-15\",\n  \"event_id\": {{event_id}}\n}"
+            }
+          }
+        },
+        {
           "name": "Régler partiellement un imprévu",
           "request": {
             "method": "POST",
@@ -846,7 +862,7 @@
             "url": "{{base_url}}/api/events",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Vacances à Nosy Be\",\n  \"description\": \"Séjour familial\",\n  \"budget\": 2000000,\n  \"start_date\": \"2026-07-15\",\n  \"end_date\": \"2026-07-22\",\n  \"goal_id\": {{goal_id}},\n  \"category_id\": {{category_id}}\n}"
+              "raw": "{\n  \"name\": \"Vacances à Nosy Be\",\n  \"description\": \"Séjour familial\",\n  \"estimated_budget\": 2000000,\n  \"start_date\": \"2026-07-15\",\n  \"end_date\": \"2026-07-22\",\n  \"goal_id\": {{goal_id}},\n  \"category_id\": {{category_id}}\n}"
             }
           }
         },
@@ -862,7 +878,7 @@
             "url": "{{base_url}}/api/events",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Anniversaire\",\n  \"budget\": 500000,\n  \"start_date\": \"2026-05-10\"\n}"
+              "raw": "{\n  \"name\": \"Anniversaire\",\n  \"estimated_budget\": 500000,\n  \"start_date\": \"2026-05-10\"\n}"
             }
           }
         },
@@ -889,7 +905,7 @@
             "url": "{{base_url}}/api/events/{{event_id}}",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Vacances à Nosy Be (modifié)\",\n  \"description\": \"Séjour prolongé\",\n  \"budget\": 2500000,\n  \"start_date\": \"2026-07-14\",\n  \"end_date\": \"2026-07-25\"\n}"
+              "raw": "{\n  \"name\": \"Vacances à Nosy Be (modifié)\",\n  \"description\": \"Séjour prolongé\",\n  \"estimated_budget\": 2500000,\n  \"start_date\": \"2026-07-14\",\n  \"end_date\": \"2026-07-25\"\n}"
             }
           }
         },

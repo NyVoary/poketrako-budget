@@ -15,8 +15,8 @@ Application web de gestion de finances personnelles.
 docker compose up -d
 ```
 
-| Service  | URL                    |
-|----------|------------------------|
+| Service  | URL                       |
+|----------|---------------------------|
 | Frontend | <http://localhost:5173>   |
 | API      | <http://localhost:8000>   |
 
@@ -85,52 +85,54 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 
 ### Sprint 8 — Evenements
 
-- Evenements lies au budget : vacances, fetes, projets
-- Chaque evenement peut etre lie a un objectif d'epargne et/ou une categorie
-- Champs : `name`, `description`, `budget`, `start_date`, `end_date`, `goal_id`, `category_id`
+- Evenements de prevision budgetaire : vacances, fetes, projets
+- Chaque evenement a un `estimated_budget`, une periode (`start_date`/`end_date`), et peut etre lie a un objectif d'epargne et/ou une categorie
+- Les transactions (depenses) peuvent etre rattachees a un evenement via `event_id`
+- Comparatif en temps reel : budget estime vs depenses reelles (`actual_spent` = somme des transactions liees)
+- Si un objectif est lie, affichage du montant epargne vs budget estime vs depenses reelles
+- Relations : `Event belongsTo Goal`, `Goal hasMany Events`, `Event hasMany Transactions`, `Transaction belongsTo Event`
 - Vue calendrier avec @fullcalendar/react (navigation mensuelle, clic pour editer)
-- Liste detaillee avec badges objectif/categorie et description
-- Frontend : calendrier + liste + formulaire de creation/edition avec selects objectifs et categories
+- Frontend : calendrier + liste avec barres de progression + formulaire avec selects objectifs et categories
 
 ## API Endpoints
 
 Tous les endpoints (sauf `/api/health` et `/api/auth/login`) requierent un header `Authorization: Bearer {token}`.
 
-| Methode | Endpoint                          | Description                     |
-|---------|-----------------------------------|---------------------------------|
-| GET     | `/api/health`                     | Health check                    |
-| POST    | `/api/auth/login`                 | Connexion                       |
-| POST    | `/api/auth/logout`                | Deconnexion                     |
-| GET     | `/api/auth/me`                    | Utilisateur connecte            |
-| GET     | `/api/categories`                 | Lister les categories           |
-| POST    | `/api/categories`                 | Creer une categorie             |
-| PUT     | `/api/categories/{id}`            | Modifier une categorie          |
-| DELETE  | `/api/categories/{id}`            | Supprimer une categorie         |
-| GET     | `/api/months`                     | Lister les mois                 |
-| POST    | `/api/months`                     | Creer un mois                   |
-| GET     | `/api/months/{id}`                | Voir un mois                    |
-| PUT     | `/api/months/{id}`                | Modifier un mois                |
-| DELETE  | `/api/months/{id}`                | Supprimer un mois               |
-| GET     | `/api/months/{id}/transactions`   | Lister les transactions du mois |
-| POST    | `/api/months/{id}/transactions`   | Creer une transaction           |
-| PUT     | `/api/months/{id}/transactions/{tid}` | Modifier une transaction   |
-| DELETE  | `/api/months/{id}/transactions/{tid}` | Supprimer une transaction  |
-| POST    | `/api/months/{id}/transactions/{tid}/settle` | Regler un imprevu    |
-| GET     | `/api/fixed-charges`              | Lister les charges fixes        |
-| POST    | `/api/fixed-charges`              | Creer une charge fixe           |
-| PUT     | `/api/fixed-charges/{id}`         | Modifier une charge fixe        |
-| DELETE  | `/api/fixed-charges/{id}`         | Supprimer une charge fixe       |
-| GET     | `/api/goals`                      | Lister les objectifs            |
-| POST    | `/api/goals`                      | Creer un objectif               |
-| GET     | `/api/goals/{id}`                 | Voir un objectif                |
-| PUT     | `/api/goals/{id}`                 | Modifier un objectif            |
-| DELETE  | `/api/goals/{id}`                 | Supprimer un objectif           |
-| POST    | `/api/goals/{id}/fund`            | Alimenter un objectif           |
-| GET     | `/api/events`                     | Lister les evenements           |
-| POST    | `/api/events`                     | Creer un evenement              |
-| GET     | `/api/events/{id}`                | Voir un evenement               |
-| PUT     | `/api/events/{id}`                | Modifier un evenement           |
-| DELETE  | `/api/events/{id}`                | Supprimer un evenement          |
+| Methode | Endpoint                                     | Description                     |
+|---------|----------------------------------------------|---------------------------------|
+| GET     | `/api/health`                                | Health check                    |
+| POST    | `/api/auth/login`                            | Connexion                       |
+| POST    | `/api/auth/logout`                           | Deconnexion                     |
+| GET     | `/api/auth/me`                               | Utilisateur connecte            |
+| GET     | `/api/categories`                            | Lister les categories           |
+| POST    | `/api/categories`                            | Creer une categorie             |
+| PUT     | `/api/categories/{id}`                       | Modifier une categorie          |
+| DELETE  | `/api/categories/{id}`                       | Supprimer une categorie         |
+| GET     | `/api/months`                                | Lister les mois                 |
+| POST    | `/api/months`                                | Creer un mois                   |
+| GET     | `/api/months/{id}`                           | Voir un mois                    |
+| PUT     | `/api/months/{id}`                           | Modifier un mois                |
+| DELETE  | `/api/months/{id}`                           | Supprimer un mois               |
+| GET     | `/api/months/{id}/transactions`              | Lister les transactions du mois |
+| POST    | `/api/months/{id}/transactions`              | Creer une transaction           |
+| PUT     | `/api/months/{id}/transactions/{tid}`        | Modifier une transaction        |
+| DELETE  | `/api/months/{id}/transactions/{tid}`        | Supprimer une transaction       |
+| POST    | `/api/months/{id}/transactions/{tid}/settle` | Regler un imprevu               |
+| GET     | `/api/fixed-charges`                         | Lister les charges fixes        |
+| POST    | `/api/fixed-charges`                         | Creer une charge fixe           |
+| PUT     | `/api/fixed-charges/{id}`                    | Modifier une charge fixe        |
+| DELETE  | `/api/fixed-charges/{id}`                    | Supprimer une charge fixe       |
+| GET     | `/api/goals`                                 | Lister les objectifs            |
+| POST    | `/api/goals`                                 | Creer un objectif               |
+| GET     | `/api/goals/{id}`                            | Voir un objectif                |
+| PUT     | `/api/goals/{id}`                            | Modifier un objectif            |
+| DELETE  | `/api/goals/{id}`                            | Supprimer un objectif           |
+| POST    | `/api/goals/{id}/fund`                       | Alimenter un objectif           |
+| GET     | `/api/events`                                | Lister les evenements           |
+| POST    | `/api/events`                                | Creer un evenement              |
+| GET     | `/api/events/{id}`                           | Voir un evenement               |
+| PUT     | `/api/events/{id}`                           | Modifier un evenement           |
+| DELETE  | `/api/events/{id}`                           | Supprimer un evenement          |
 
 ## Postman
 
