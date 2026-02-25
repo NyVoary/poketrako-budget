@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import CategoryChart from '../components/dashboard/CategoryChart';
 import ComparisonChart from '../components/dashboard/ComparisonChart';
 import EvolutionChart from '../components/dashboard/EvolutionChart';
 import StatsCards from '../components/dashboard/StatsCards';
-import { useAuth } from '../hooks/useAuth';
 import { dashboardService } from '../services/dashboard';
 import './DashboardPage.css';
 
@@ -14,8 +12,6 @@ const MONTH_NAMES = [
 ];
 
 export default function DashboardPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
 
   const [currentMonth, setCurrentMonth] = useState(null);
   const [evolution,    setEvolution]    = useState([]);
@@ -63,11 +59,6 @@ export default function DashboardPage() {
           <h1>Dashboard</h1>
           {monthLabel && <p className="dashboard-subtitle">Mois actif : {monthLabel}</p>}
         </div>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
       </div>
 
       {error && <p className="error-message">{error}</p>}
