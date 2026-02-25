@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { categoriesService } from '../../services/categories';
+import { eventsService } from '../../services/events';
 
-export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }) {
+export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit, defaultEventId, defaultCategoryId }) {
   const today = new Date().toISOString().split('T')[0];
 
   const [amount, setAmount]             = useState('');
@@ -9,13 +10,20 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
   const [description, setDescription] = useState('');
   const [date, setDate]               = useState(today);
   const [isUnexpected, setIsUnexpected] = useState(false);
+  const [eventId, setEventId]         = useState('');
   const [categories, setCategories]   = useState([]);
+  const [events, setEvents]           = useState([]);
 
   useEffect(() => {
     categoriesService.list()
       .then(data => setCategories(data.data))
       .catch(() => {});
-  }, []);
+    if (!defaultEventId) {
+      eventsService.list()
+        .then(data => setEvents(data.data))
+        .catch(() => {});
+    }
+  }, [defaultEventId]);
 
   useEffect(() => {
     if (editing) {
@@ -24,8 +32,12 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
       setDescription(editing.description || '');
       setDate(editing.date);
       setIsUnexpected(editing.is_unexpected || false);
+      setEventId(editing.event_id || '');
+    } else {
+      setEventId(defaultEventId || '');
+      setCategoryId(defaultCategoryId || '');
     }
-  }, [editing]);
+  }, [editing, defaultEventId, defaultCategoryId]);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -37,6 +49,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
       category_id: Number(categoryId),
       description: description || null,
       date,
+      event_id: eventId ? Number(eventId) : null,
     };
 
     if (isUnexpected) {
@@ -49,19 +62,21 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
 
     if (!editing) {
       setAmount('');
-      setCategoryId('');
+      if (!defaultCategoryId) setCategoryId('');
       setDescription('');
       setDate(today);
       setIsUnexpected(false);
+      if (!defaultEventId) setEventId('');
     }
   }
 
   function handleCancel() {
     setAmount('');
-    setCategoryId('');
+    setCategoryId(defaultCategoryId || '');
     setDescription('');
     setDate(today);
     setIsUnexpected(false);
+    setEventId(defaultEventId || '');
     onCancelEdit?.();
   }
 
@@ -113,6 +128,18 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
             maxLength={255}
           />
         </div>
+
+        {!defaultEventId && (
+          <div className="form-field">
+            <label>Événement (optionnel)</label>
+            <select value={eventId} onChange={e => setEventId(e.target.value)}>
+              <option value="">— Aucun —</option>
+              {events.map(evt => (
+                <option key={evt.id} value={evt.id}>{evt.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
       <div className="transaction-form-row">
@@ -133,6 +160,11 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
           {isLoading ? 'Enregistrement...' : editing ? 'Modifier' : 'Ajouter la dépense'}
         </button>
         {editing && (
+          <button type="button" className="btn" onClick={handleCancel}>
+            Annuler
+          </button>
+        )}
+        {!editing && defaultEventId && (
           <button type="button" className="btn" onClick={handleCancel}>
             Annuler
           </button>

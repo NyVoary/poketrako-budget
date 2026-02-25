@@ -19,6 +19,7 @@ class TransactionResource extends JsonResource
             'is_unexpected'    => $this->is_unexpected,
             'is_settled'       => $this->is_settled,
             'remaining_amount' => $this->remaining_amount,
+            'event_id'         => $this->event_id,
             'created_at'       => $this->created_at,
         ];
     }

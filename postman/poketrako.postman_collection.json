@@ -38,6 +38,11 @@
       "key": "goal_id",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "event_id",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -527,6 +532,22 @@
           }
         },
         {
+          "name": "Créer une dépense liée à un événement",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/months/{{month_id}}/transactions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"expense\",\n  \"amount\": 200000,\n  \"category_id\": {{category_id}},\n  \"description\": \"Billet d'avion\",\n  \"date\": \"2026-07-15\",\n  \"event_id\": {{event_id}}\n}"
+            }
+          }
+        },
+        {
           "name": "Régler partiellement un imprévu",
           "request": {
             "method": "POST",
@@ -797,6 +818,120 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"name\": \"Test\",\n  \"target_amount\": 1000000\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Événements",
+      "item": [
+        {
+          "name": "Lister les événements",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/events"
+          }
+        },
+        {
+          "name": "Créer — Vacances (avec goal + category)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.id) {",
+                  "  pm.collectionVariables.set('event_id', json.data.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vacances à Nosy Be\",\n  \"description\": \"Séjour familial\",\n  \"estimated_budget\": 2000000,\n  \"start_date\": \"2026-07-15\",\n  \"end_date\": \"2026-07-22\",\n  \"goal_id\": {{goal_id}},\n  \"category_id\": {{category_id}}\n}"
+            }
+          }
+        },
+        {
+          "name": "Créer — Anniversaire (sans goal ni category)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Anniversaire\",\n  \"estimated_budget\": 500000,\n  \"start_date\": \"2026-05-10\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Voir un événement",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/events/{{event_id}}"
+          }
+        },
+        {
+          "name": "Modifier un événement",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Content-Type",  "value": "application/json" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/events/{{event_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vacances à Nosy Be (modifié)\",\n  \"description\": \"Séjour prolongé\",\n  \"estimated_budget\": 2500000,\n  \"start_date\": \"2026-07-14\",\n  \"end_date\": \"2026-07-25\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Supprimer un événement",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/events/{{event_id}}"
+          }
+        },
+        {
+          "name": "Créer sans token (401 attendu)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept",       "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/events",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test\",\n  \"start_date\": \"2026-03-01\"\n}"
             }
           }
         }
