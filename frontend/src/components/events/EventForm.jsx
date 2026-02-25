@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react';
 
 export default function EventForm({ onSave, isLoading, editing, onCancelEdit, goals, categories }) {
-  const [name,        setName]        = useState('');
-  const [description, setDescription] = useState('');
-  const [budget,      setBudget]      = useState('');
-  const [startDate,   setStartDate]   = useState('');
-  const [endDate,     setEndDate]     = useState('');
-  const [goalId,      setGoalId]      = useState('');
-  const [categoryId,  setCategoryId]  = useState('');
+  const [name,            setName]            = useState('');
+  const [description,     setDescription]     = useState('');
+  const [estimatedBudget, setEstimatedBudget] = useState('');
+  const [startDate,       setStartDate]       = useState('');
+  const [endDate,         setEndDate]         = useState('');
+  const [goalId,          setGoalId]          = useState('');
+  const [categoryId,      setCategoryId]      = useState('');
 
   useEffect(() => {
     if (editing) {
       setName(editing.name);
       setDescription(editing.description || '');
-      setBudget(editing.budget || '');
+      setEstimatedBudget(editing.estimated_budget || '');
       setStartDate(editing.start_date || '');
       setEndDate(editing.end_date || '');
       setGoalId(editing.goal?.id || '');
@@ -24,7 +24,7 @@ export default function EventForm({ onSave, isLoading, editing, onCancelEdit, go
   function resetForm() {
     setName('');
     setDescription('');
-    setBudget('');
+    setEstimatedBudget('');
     setStartDate('');
     setEndDate('');
     setGoalId('');
@@ -38,7 +38,7 @@ export default function EventForm({ onSave, isLoading, editing, onCancelEdit, go
     onSave({
       name,
       description: description || null,
-      budget: budget ? Number(budget) : null,
+      estimated_budget: estimatedBudget ? Number(estimatedBudget) : null,
       start_date: startDate,
       end_date: endDate || null,
       goal_id: goalId || null,
@@ -69,14 +69,14 @@ export default function EventForm({ onSave, isLoading, editing, onCancelEdit, go
         </div>
 
         <div className="form-field">
-          <label>Budget (Ar)</label>
+          <label>Budget estimé (Ar)</label>
           <input
             type="number"
             min="0"
             step="0.01"
             placeholder="Optionnel"
-            value={budget}
-            onChange={e => setBudget(e.target.value)}
+            value={estimatedBudget}
+            onChange={e => setEstimatedBudget(e.target.value)}
           />
         </div>
 
@@ -112,7 +112,7 @@ export default function EventForm({ onSave, isLoading, editing, onCancelEdit, go
         </div>
 
         <div className="form-field">
-          <label>Objectif</label>
+          <label>Objectif lié</label>
           <select value={goalId} onChange={e => setGoalId(e.target.value)}>
             <option value="">— Aucun —</option>
             {goals.map(g => (

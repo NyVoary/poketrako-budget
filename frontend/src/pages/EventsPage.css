@@ -165,18 +165,55 @@
   flex-shrink: 0;
 }
 
-.event-budget {
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--color-primary);
-  white-space: nowrap;
-}
-
 .event-actions {
   display: flex;
   gap: 0.25rem;
 }
 
+/* ── Budget Section (comparatif) ──────────────────────────── */
+.event-budget-section {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.event-budget-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.4rem;
+}
+
+.event-progress-bar {
+  width: 100%;
+  height: 0.5rem;
+  background: var(--color-bg);
+  border-radius: 0.25rem;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+.event-progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 0.25rem;
+  transition: width 0.3s ease;
+}
+.event-progress-fill.over-budget {
+  background: var(--color-danger, #ef4444);
+}
+
+.over-budget {
+  color: var(--color-danger, #ef4444);
+}
+
+.event-goal-info {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-style: italic;
+  margin-top: 0.2rem;
+}
+
+/* ── Badges ───────────────────────────────────────────────── */
 .event-badges {
   display: flex;
   align-items: center;

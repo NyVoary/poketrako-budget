@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { categoriesService } from '../../services/categories';
+import { eventsService } from '../../services/events';
 
 export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }) {
   const today = new Date().toISOString().split('T')[0];
@@ -9,11 +10,16 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
   const [description, setDescription] = useState('');
   const [date, setDate]               = useState(today);
   const [isUnexpected, setIsUnexpected] = useState(false);
+  const [eventId, setEventId]         = useState('');
   const [categories, setCategories]   = useState([]);
+  const [events, setEvents]           = useState([]);
 
   useEffect(() => {
     categoriesService.list()
       .then(data => setCategories(data.data))
+      .catch(() => {});
+    eventsService.list()
+      .then(data => setEvents(data.data))
       .catch(() => {});
   }, []);
 
@@ -24,6 +30,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
       setDescription(editing.description || '');
       setDate(editing.date);
       setIsUnexpected(editing.is_unexpected || false);
+      setEventId(editing.event_id || '');
     }
   }, [editing]);
 
@@ -37,6 +44,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
       category_id: Number(categoryId),
       description: description || null,
       date,
+      event_id: eventId ? Number(eventId) : null,
     };
 
     if (isUnexpected) {
@@ -53,6 +61,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
       setDescription('');
       setDate(today);
       setIsUnexpected(false);
+      setEventId('');
     }
   }
 
@@ -62,6 +71,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
     setDescription('');
     setDate(today);
     setIsUnexpected(false);
+    setEventId('');
     onCancelEdit?.();
   }
 
@@ -112,6 +122,16 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit }
             onChange={e => setDescription(e.target.value)}
             maxLength={255}
           />
+        </div>
+
+        <div className="form-field">
+          <label>Événement (optionnel)</label>
+          <select value={eventId} onChange={e => setEventId(e.target.value)}>
+            <option value="">— Aucun —</option>
+            {events.map(evt => (
+              <option key={evt.id} value={evt.id}>{evt.name}</option>
+            ))}
+          </select>
         </div>
       </div>
 
