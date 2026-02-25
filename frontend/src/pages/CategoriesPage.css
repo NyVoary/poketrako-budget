@@ -1,0 +1,21 @@
+/* ── Categories Page ───────────────────────────────────────── */
+.categories-page {
+  max-width: 600px;
+}
+
+.categories-header {
+  margin-bottom: 1.75rem;
+}
+.categories-header h1 {
+  font-size: 1.4rem;
+  color: var(--color-dark);
+}
+
+.categories-new {
+  margin-bottom: 1.5rem;
+}
+.categories-new h2 {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-dark);
+}

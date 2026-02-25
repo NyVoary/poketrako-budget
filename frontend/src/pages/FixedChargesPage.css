@@ -1,34 +1,34 @@
 /* ── Fixed Charges Page ─────────────────────────────────────── */
 .fixed-charges-page {
-  max-width: 700px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+  max-width: 720px;
 }
 
 .fixed-charges-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 .fixed-charges-header h1 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: var(--color-dark);
 }
 
 /* ── Summary ────────────────────────────────────────────────── */
 .fixed-charges-summary {
   background: var(--color-surface);
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.75rem;
-  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.1rem;
   margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
 }
 .fixed-charges-summary p {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
+  font-size: 0.9rem;
 }
 .fixed-charges-summary .hint {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--color-muted);
 }
 
@@ -37,7 +37,7 @@
   margin-bottom: 2rem;
 }
 .fixed-charges-new h2 {
-  font-size: 1rem;
+  font-size: 0.95rem;
   margin-bottom: 0.75rem;
   color: var(--color-dark);
 }
@@ -52,28 +52,29 @@
 
 .fixed-charge-form .form-field label {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-dark);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .fixed-charge-form .form-field input,
 .fixed-charge-form .form-field select {
   width: 100%;
-  padding: 0.6rem 0.75rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background: var(--color-bg);
   color: var(--color-text);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .fixed-charge-form .form-field input:focus,
 .fixed-charge-form .form-field select:focus {
   border-color: var(--color-primary);
-  background: #fff;
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+  background: var(--color-surface);
 }
 
 .fixed-charge-form-actions {
@@ -85,7 +86,7 @@
 .fixed-charge-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .fixed-charge-item {
@@ -93,10 +94,11 @@
   justify-content: space-between;
   align-items: center;
   background: var(--color-surface);
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  transition: border-color 0.2s;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.9rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
 }
 .fixed-charge-item:hover {
   border-color: var(--color-primary);
@@ -108,34 +110,41 @@
 .fixed-charge-info {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .fixed-charge-name {
   font-weight: 600;
+  font-size: 0.875rem;
 }
 
 .fixed-charge-category {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--color-muted);
-  background: var(--color-bg);
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.25rem;
+  background: var(--color-primary-light);
+  padding: 0.08rem 0.35rem;
+  border-radius: var(--radius-sm);
 }
 
 .fixed-charge-right {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .fixed-charge-amount {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   color: var(--color-error);
 }
 
 .fixed-charge-actions {
   display: flex;
   gap: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .fixed-charge-form .fixed-charge-form-row {
+    grid-template-columns: 1fr;
+  }
 }

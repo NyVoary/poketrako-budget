@@ -1,18 +1,16 @@
 /* ── Month Detail Page ──────────────────────────────────────── */
 .month-detail-page {
-  max-width: 700px;
-  margin: 2rem auto;
-  padding: 0 1rem;
+  max-width: 720px;
 }
 
 .month-detail-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
 .month-detail-header h1 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   color: var(--color-dark);
   margin-bottom: 0.25rem;
 }
@@ -21,35 +19,39 @@
 .month-detail-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
 }
 
 .stat-card {
   background: var(--color-surface);
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.75rem;
-  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
 }
 
 .stat-label {
   display: block;
-  font-size: 0.85rem;
+  font-size: 0.7rem;
+  font-weight: 500;
   color: var(--color-muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 .stat-value {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--color-dark);
 }
 .stat-value.negative { color: var(--color-error); }
 .stat-value.expense  { color: var(--color-error); }
-.stat-value.income   { color: var(--color-primary); }
+.stat-value.income   { color: var(--color-success); }
 
 /* ── Inline edit ────────────────────────────────────────────── */
 .inline-edit {
@@ -59,14 +61,18 @@
 }
 .inline-edit input {
   width: 140px;
-  padding: 0.4rem 0.6rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.5rem;
-  font-size: 1rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
   outline: none;
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.15s ease;
 }
 .inline-edit input:focus {
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
 }
 
 /* ── Transactions section ──────────────────────────────────── */
@@ -74,7 +80,7 @@
   margin-top: 1.5rem;
 }
 .month-detail-transactions h2 {
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   color: var(--color-dark);
   margin-bottom: 0.75rem;
 }
@@ -89,28 +95,29 @@
 
 .transaction-form .form-field label {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-dark);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .transaction-form .form-field input,
 .transaction-form .form-field select {
   width: 100%;
-  padding: 0.6rem 0.75rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background: var(--color-bg);
   color: var(--color-text);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .transaction-form .form-field input:focus,
 .transaction-form .form-field select:focus {
   border-color: var(--color-primary);
-  background: #fff;
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+  background: var(--color-surface);
 }
 
 .transaction-form-actions {
@@ -123,17 +130,18 @@
 .transaction-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
 .transaction-item {
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
-  transition: border-color 0.2s;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.9rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
 }
 .transaction-item:hover {
   border-color: var(--color-primary);
@@ -149,7 +157,7 @@
 .transaction-info {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex: 1;
   min-width: 0;
 }
@@ -157,47 +165,48 @@
 .transaction-badges {
   display: flex;
   gap: 0.4rem;
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
   border-top: 1px solid var(--color-border);
 }
 
 .transaction-date {
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   color: var(--color-muted);
   white-space: nowrap;
 }
 
 .transaction-desc {
   font-weight: 500;
+  font-size: 0.875rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .transaction-category {
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--color-muted);
-  background: var(--color-bg);
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.25rem;
+  background: var(--color-primary-light);
+  padding: 0.08rem 0.35rem;
+  border-radius: var(--radius-sm);
   white-space: nowrap;
 }
 
 .transaction-right {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex-shrink: 0;
 }
 
 .transaction-amount {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 .transaction-amount.expense { color: var(--color-error); }
-.transaction-amount.income  { color: var(--color-primary); }
+.transaction-amount.income  { color: var(--color-success); }
 
 .transaction-actions {
   display: flex;
@@ -206,41 +215,42 @@
 
 /* ── Unexpected badges ───────────────────────────────────────── */
 .transaction-item.unexpected {
-  border-left: 3px solid var(--color-warning, #f59e0b);
+  border-left: 3px solid var(--color-warning);
 }
 
 .badge-unexpected {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   color: #fff;
-  background: var(--color-warning, #f59e0b);
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.25rem;
+  background: var(--color-warning);
+  padding: 0.08rem 0.35rem;
+  border-radius: var(--radius-sm);
   white-space: nowrap;
 }
 
 .badge-unsettled {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   color: #fff;
   background: var(--color-error);
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.25rem;
+  padding: 0.08rem 0.35rem;
+  border-radius: var(--radius-sm);
   white-space: nowrap;
 }
 
 /* ── Settle Form ─────────────────────────────────────────────── */
 .settle-form {
   background: var(--color-surface);
-  border: 1.5px solid var(--color-warning, #f59e0b);
-  border-radius: 0.75rem;
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-md);
   padding: 1rem 1.25rem;
   margin-bottom: 1rem;
+  box-shadow: var(--shadow-sm);
 }
 .settle-form h3 {
-  font-size: 1rem;
+  font-size: 0.95rem;
   margin-bottom: 0.5rem;
 }
 .settle-info {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   margin-bottom: 0.75rem;
   color: var(--color-muted);
 }
@@ -254,22 +264,31 @@
 }
 .settle-form-row .form-field label {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-dark);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 .settle-form-row .form-field input {
   width: 100%;
-  padding: 0.6rem 0.75rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
   background: var(--color-bg);
   color: var(--color-text);
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.15s ease;
 }
 .settle-form-row .form-field input:focus {
   border-color: var(--color-primary);
-  background: #fff;
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+@media (max-width: 640px) {
+  .month-detail-stats {
+    grid-template-columns: 1fr;
+  }
+  .transaction-form .transaction-form-row {
+    grid-template-columns: 1fr;
+  }
 }

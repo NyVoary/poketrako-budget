@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import CategoryForm from '../components/categories/CategoryForm';
 import CategoryList from '../components/categories/CategoryList';
 import { categoriesService } from '../services/categories';
+import './CategoriesPage.css';
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState([]);
