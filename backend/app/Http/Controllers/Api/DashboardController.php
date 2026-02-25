@@ -1,0 +1,130 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class DashboardController extends Controller
+{
+    public function currentMonth(Request $request): JsonResponse
+    {
+        $month = $request->user()->months()
+            ->where('status', 'active')
+            ->first();
+
+        if (!$month) {
+            return response()->json(['message' => 'Aucun mois actif.'], 404);
+        }
+
+        $transactions = $month->transactions()->with('category')->get();
+
+        $totalExpenses = $transactions->where('type', 'expense')->sum('amount');
+        $totalIncomes  = $transactions->where('type', 'income')->sum('amount');
+
+        $byCategory = $transactions
+            ->where('type', 'expense')
+            ->groupBy(fn ($t) => $t->category?->name ?? 'Sans catégorie')
+            ->map(fn ($group, $name) => [
+                'name'   => $name,
+                'amount' => round($group->sum('amount'), 2),
+            ])
+            ->sortByDesc('amount')
+            ->values();
+
+        $fixedChargesTotal = $request->user()->fixedCharges()
+            ->where('is_active', true)
+            ->sum('amount');
+
+        return response()->json([
+            'month' => [
+                'id'      => $month->id,
+                'year'    => $month->year,
+                'month'   => $month->month,
+                'revenue' => $month->revenue,
+                'balance' => $month->balance,
+            ],
+            'total_expenses'      => round($totalExpenses, 2),
+            'total_incomes'       => round($totalIncomes, 2),
+            'transaction_count'   => $transactions->count(),
+            'fixed_charges_total' => round($fixedChargesTotal, 2),
+            'by_category'         => $byCategory,
+        ]);
+    }
+
+    public function evolution(Request $request): JsonResponse
+    {
+        $count = min((int) $request->query('months', 6), 24);
+
+        $months = $request->user()->months()
+            ->orderByDesc('year')
+            ->orderByDesc('month')
+            ->limit($count)
+            ->get();
+
+        $data = $months->map(function ($month) {
+            $expenses = $month->transactions()->where('type', 'expense')->sum('amount');
+            $incomes  = $month->transactions()->where('type', 'income')->sum('amount');
+
+            return [
+                'year'           => $month->year,
+                'month'          => $month->month,
+                'label'          => str_pad($month->month, 2, '0', STR_PAD_LEFT) . '/' . $month->year,
+                'revenue'        => round($month->revenue, 2),
+                'total_expenses' => round($expenses, 2),
+                'total_incomes'  => round($incomes, 2),
+                'balance'        => round($month->balance, 2),
+            ];
+        })->reverse()->values();
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function comparison(Request $request): JsonResponse
+    {
+        $month = $request->user()->months()
+            ->where('status', 'active')
+            ->first();
+
+        if (!$month) {
+            return response()->json(['message' => 'Aucun mois actif.'], 404);
+        }
+
+        $fixedCharges = $request->user()->fixedCharges()
+            ->where('is_active', true)
+            ->with('category')
+            ->get();
+
+        $expenses = $month->transactions()
+            ->where('type', 'expense')
+            ->with('category')
+            ->get();
+
+        $categories = collect();
+
+        foreach ($fixedCharges as $fc) {
+            $catName = $fc->category?->name ?? 'Sans catégorie';
+            if (!$categories->has($catName)) {
+                $categories[$catName] = ['name' => $catName, 'planned' => 0, 'actual' => 0];
+            }
+            $categories[$catName]['planned'] += $fc->amount;
+        }
+
+        foreach ($expenses as $exp) {
+            $catName = $exp->category?->name ?? 'Sans catégorie';
+            if (!$categories->has($catName)) {
+                $categories[$catName] = ['name' => $catName, 'planned' => 0, 'actual' => 0];
+            }
+            $categories[$catName]['actual'] += $exp->amount;
+        }
+
+        $result = $categories->map(fn ($item) => [
+            'name'    => $item['name'],
+            'planned' => round($item['planned'], 2),
+            'actual'  => round($item['actual'], 2),
+        ])->sortByDesc('actual')->values();
+
+        return response()->json(['data' => $result]);
+    }
+}

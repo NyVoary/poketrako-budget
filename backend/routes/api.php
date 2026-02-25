@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\MonthController;
 use App\Http\Controllers\Api\FixedChargeController;
 use App\Http\Controllers\Api\GoalController;
+use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\TransactionController;
 use Illuminate\Support\Facades\Route;
@@ -29,4 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('goals', GoalController::class);
     Route::post('goals/{goal}/fund', [GoalController::class, 'addFunds']);
     Route::apiResource('events', EventController::class);
+    Route::get('dashboard/current-month', [DashboardController::class, 'currentMonth']);
+    Route::get('dashboard/evolution', [DashboardController::class, 'evolution']);
+    Route::get('dashboard/comparison', [DashboardController::class, 'comparison']);
 });
