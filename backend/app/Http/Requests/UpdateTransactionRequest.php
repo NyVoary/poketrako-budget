@@ -22,6 +22,7 @@ class UpdateTransactionRequest extends FormRequest
             'is_unexpected'    => 'boolean',
             'is_settled'       => 'boolean',
             'remaining_amount' => 'nullable|numeric|gte:0',
+            'event_id'         => 'nullable|exists:events,id',
         ];
     }
 }

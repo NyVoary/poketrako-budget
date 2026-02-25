@@ -16,7 +16,7 @@ class StoreEventRequest extends FormRequest
         return [
             'name'        => 'required|string|max:255',
             'description' => 'nullable|string',
-            'budget'      => 'nullable|numeric|gte:0',
+            'estimated_budget' => 'nullable|numeric|gte:0',
             'start_date'  => 'required|date',
             'end_date'    => 'nullable|date|after_or_equal:start_date',
             'goal_id'     => 'nullable|exists:goals,id',

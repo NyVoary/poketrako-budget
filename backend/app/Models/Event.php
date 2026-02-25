@@ -4,13 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
     protected $fillable = [
         'name',
         'description',
-        'budget',
+        'estimated_budget',
         'start_date',
         'end_date',
         'goal_id',
@@ -20,9 +21,9 @@ class Event extends Model
     protected function casts(): array
     {
         return [
-            'budget'     => 'decimal:2',
-            'start_date' => 'date',
-            'end_date'   => 'date',
+            'estimated_budget' => 'decimal:2',
+            'start_date'       => 'date',
+            'end_date'         => 'date',
         ];
     }
 
@@ -39,5 +40,10 @@ class Event extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
     }
 }

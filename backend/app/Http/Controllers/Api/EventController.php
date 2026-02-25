@@ -16,6 +16,7 @@ class EventController extends Controller
     {
         $events = $request->user()->events()
             ->with(['goal', 'category'])
+            ->withSum('transactions', 'amount')
             ->orderBy('start_date')
             ->get();
 
@@ -26,13 +27,17 @@ class EventController extends Controller
     {
         $event = $request->user()->events()->create($request->validated());
         $event->load(['goal', 'category']);
+        $event->loadSum('transactions', 'amount');
 
         return new EventResource($event);
     }
 
     public function show(Request $request, int $id): EventResource
     {
-        $event = $request->user()->events()->with(['goal', 'category'])->findOrFail($id);
+        $event = $request->user()->events()
+            ->with(['goal', 'category'])
+            ->withSum('transactions', 'amount')
+            ->findOrFail($id);
 
         return new EventResource($event);
     }
@@ -42,6 +47,7 @@ class EventController extends Controller
         $event = $request->user()->events()->findOrFail($id);
         $event->update($request->validated());
         $event->load(['goal', 'category']);
+        $event->loadSum('transactions', 'amount');
 
         return new EventResource($event);
     }
