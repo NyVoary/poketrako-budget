@@ -936,6 +936,54 @@
           }
         }
       ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Stats du mois actif",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/dashboard/current-month"
+          }
+        },
+        {
+          "name": "Évolution (6 mois)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/dashboard/evolution?months=6"
+          }
+        },
+        {
+          "name": "Comparaison prévu vs réel",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{auth_token}}" },
+              { "key": "Accept",        "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/dashboard/comparison"
+          }
+        },
+        {
+          "name": "Stats sans token (401 attendu)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": "{{base_url}}/api/dashboard/current-month"
+          }
+        }
+      ]
     }
   ]
 }
