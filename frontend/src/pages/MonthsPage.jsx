@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import MonthForm from '../components/months/MonthForm';
 import MonthList from '../components/months/MonthList';
-import { useAuth } from '../hooks/useAuth';
 import { monthsService } from '../services/months';
 import './MonthsPage.css';
 
 export default function MonthsPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
 
   const [months,   setMonths]   = useState([]);
   const [isSaving, setIsSaving] = useState(false);
@@ -51,11 +47,6 @@ export default function MonthsPage() {
     <div className="months-page">
       <div className="months-header">
         <h1>Mes mois</h1>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
       </div>
 
       {error && <p className="error-message">{error}</p>}
