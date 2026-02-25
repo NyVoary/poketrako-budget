@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes, useNavigate } from 'react-route
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { useAuth } from './hooks/useAuth';
 import CategoriesPage from './pages/CategoriesPage';
+import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
 import MonthDetailPage from './pages/MonthDetailPage';
 import FixedChargesPage from './pages/FixedChargesPage';
@@ -18,6 +19,7 @@ function HomePage() {
       <h1>Poketrako</h1>
       <p>Bienvenue, {user?.name} !</p>
       <nav style={{ display: 'flex', gap: '0.5rem' }}>
+        <button onClick={() => navigate('/dashboard')}>Dashboard</button>
         <button onClick={() => navigate('/months')}>Mois</button>
         <button onClick={() => navigate('/categories')}>Catégories</button>
         <button onClick={() => navigate('/fixed-charges')}>Charges fixes</button>
@@ -36,6 +38,7 @@ export default function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/"            element={<HomePage />} />
+          <Route path="/dashboard"   element={<DashboardPage />} />
           <Route path="/categories"  element={<CategoriesPage />} />
           <Route path="/months"      element={<MonthsPage />} />
           <Route path="/months/:id"  element={<MonthDetailPage />} />
