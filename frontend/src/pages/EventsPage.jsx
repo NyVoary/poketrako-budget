@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import EventCalendar from '../components/events/EventCalendar';
 import EventForm from '../components/events/EventForm';
 import EventList from '../components/events/EventList';
 import ExpenseForm from '../components/transactions/ExpenseForm';
-import { useAuth } from '../hooks/useAuth';
 import { categoriesService } from '../services/categories';
 import { eventsService } from '../services/events';
 import { goalsService } from '../services/goals';
@@ -13,8 +11,6 @@ import { transactionsService } from '../services/transactions';
 import './EventsPage.css';
 
 export default function EventsPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
 
   const [events,           setEvents]           = useState([]);
   const [goals,            setGoals]            = useState([]);
@@ -93,11 +89,6 @@ export default function EventsPage() {
     <div className="events-page">
       <div className="events-header">
         <h1>Événements</h1>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
       </div>
 
       {error && <p className="error-message">{error}</p>}

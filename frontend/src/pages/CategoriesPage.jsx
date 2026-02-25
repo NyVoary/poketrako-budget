@@ -1,14 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import CategoryForm from '../components/categories/CategoryForm';
 import CategoryList from '../components/categories/CategoryList';
-import { useAuth } from '../hooks/useAuth';
 import { categoriesService } from '../services/categories';
 
 export default function CategoriesPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
-
   const [categories, setCategories] = useState([]);
   const [editingId,  setEditingId]  = useState(null);
   const [isSaving,   setIsSaving]   = useState(false);
@@ -56,20 +51,15 @@ export default function CategoriesPage() {
   }
 
   return (
-    <div style={{ maxWidth: '600px', margin: '2rem auto', padding: '0 1rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+    <div className="categories-page">
+      <div className="categories-header">
         <h1>Catégories</h1>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
       </div>
 
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="error-message">{error}</p>}
 
-      <section style={{ marginBottom: '1.5rem' }}>
-        <h2 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Nouvelle catégorie</h2>
+      <section className="categories-new">
+        <h2>Nouvelle catégorie</h2>
         <CategoryForm onSave={handleCreate} isLoading={isSaving} />
       </section>
 

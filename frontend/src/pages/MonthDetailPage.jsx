@@ -4,7 +4,6 @@ import ExpenseForm from '../components/transactions/ExpenseForm';
 import IncomeForm from '../components/transactions/IncomeForm';
 import SettleForm from '../components/transactions/SettleForm';
 import TransactionList from '../components/transactions/TransactionList';
-import { useAuth } from '../hooks/useAuth';
 import ExportButton from '../components/common/ExportButton';
 import { exportsService } from '../services/exports';
 import { monthsService } from '../services/months';
@@ -23,7 +22,6 @@ function formatMoney(amount) {
 export default function MonthDetailPage() {
   const { id }   = useParams();
   const navigate = useNavigate();
-  const { logout } = useAuth();
 
   const [month,        setMonth]        = useState(null);
   const [transactions, setTransactions] = useState([]);
@@ -155,14 +153,10 @@ export default function MonthDetailPage() {
             : <span className="badge badge-closed">Clôturé</span>
           }
         </div>
-        <span>
+        <span style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
           <ExportButton onClick={() => exportsService.etatDeCaisse(id)} label="Export état de caisse" />
-          {' '}
           <ExportButton onClick={() => exportsService.depensesMensuelles(id)} label="Export dépenses" />
-          {' '}
-          <button onClick={() => navigate('/months')}>Mes mois</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>{' '}
-          <button onClick={logout}>Déconnexion</button>
+          <button className="btn btn-sm" onClick={() => navigate('/months')}>Mes mois</button>
         </span>
       </div>
 

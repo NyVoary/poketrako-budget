@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import FundGoalForm from '../components/goals/FundGoalForm';
 import GoalCard from '../components/goals/GoalCard';
 import GoalForm from '../components/goals/GoalForm';
-import { useAuth } from '../hooks/useAuth';
 import { goalsService } from '../services/goals';
 import './GoalsPage.css';
 
 export default function GoalsPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
 
   const [goals,    setGoals]    = useState([]);
   const [editing,  setEditing]  = useState(null);
@@ -72,11 +68,6 @@ export default function GoalsPage() {
     <div className="goals-page">
       <div className="goals-header">
         <h1>Objectifs d'épargne</h1>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
       </div>
 
       {error && <p className="error-message">{error}</p>}
