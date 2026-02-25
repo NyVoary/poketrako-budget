@@ -5,6 +5,8 @@ import IncomeForm from '../components/transactions/IncomeForm';
 import SettleForm from '../components/transactions/SettleForm';
 import TransactionList from '../components/transactions/TransactionList';
 import { useAuth } from '../hooks/useAuth';
+import ExportButton from '../components/common/ExportButton';
+import { exportsService } from '../services/exports';
 import { monthsService } from '../services/months';
 import { transactionsService } from '../services/transactions';
 import './MonthDetailPage.css';
@@ -154,6 +156,10 @@ export default function MonthDetailPage() {
           }
         </div>
         <span>
+          <ExportButton onClick={() => exportsService.etatDeCaisse(id)} label="Export état de caisse" />
+          {' '}
+          <ExportButton onClick={() => exportsService.depensesMensuelles(id)} label="Export dépenses" />
+          {' '}
           <button onClick={() => navigate('/months')}>Mes mois</button>{' '}
           <button onClick={() => navigate('/')}>Accueil</button>{' '}
           <button onClick={logout}>Déconnexion</button>

@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import FixedChargeForm from '../components/fixedCharges/FixedChargeForm';
 import FixedChargeList from '../components/fixedCharges/FixedChargeList';
 import { useAuth } from '../hooks/useAuth';
+import ExportButton from '../components/common/ExportButton';
+import { exportsService } from '../services/exports';
 import { fixedChargesService } from '../services/fixedCharges';
 import './FixedChargesPage.css';
 
@@ -68,6 +70,8 @@ export default function FixedChargesPage() {
       <div className="fixed-charges-header">
         <h1>Charges fixes</h1>
         <span>
+          <ExportButton onClick={() => exportsService.chargesFixes()} label="Export PDF" />
+          {' '}
           {user?.name} —{' '}
           <button onClick={logout}>Déconnexion</button>{' '}
           <button onClick={() => navigate('/')}>Accueil</button>
