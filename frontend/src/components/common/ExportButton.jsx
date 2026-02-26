@@ -19,14 +19,14 @@ export default function ExportButton({ onClick, label = 'Exporter PDF' }) {
   return (
     <>
       <button
-        className="btn btn-export"
+        className="btn btn-sm"
         onClick={handleClick}
         disabled={loading}
         title={label}
       >
         {loading ? 'Export...' : label}
       </button>
-      {error && <span style={{ color: '#c62828', fontSize: '0.8em', marginLeft: 6 }}>{error}</span>}
+      {error && <span className="export-error">{error}</span>}
     </>
   );
 }

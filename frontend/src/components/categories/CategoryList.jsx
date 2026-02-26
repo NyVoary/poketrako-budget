@@ -2,13 +2,13 @@ import CategoryForm from './CategoryForm';
 
 export default function CategoryList({ categories, editingId, onEdit, onCancelEdit, onSaveEdit, onDelete, isSaving }) {
   if (categories.length === 0) {
-    return <p>Aucune catégorie pour l'instant.</p>;
+    return <p className="empty-message">Aucune catégorie pour l'instant.</p>;
   }
 
   return (
-    <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+    <ul className="category-list">
       {categories.map(cat => (
-        <li key={cat.id} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem', padding: '0.75rem', border: '1px solid #ccc', borderRadius: '6px' }}>
+        <li key={cat.id} className="category-item">
           {editingId === cat.id ? (
             <CategoryForm
               initial={{ name: cat.name, type: cat.type }}
@@ -17,16 +17,16 @@ export default function CategoryList({ categories, editingId, onEdit, onCancelEd
               isLoading={isSaving}
             />
           ) : (
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span>
+            <div className="category-item-row">
+              <span className="category-item-info">
                 <strong>{cat.name}</strong>
-                <span style={{ marginLeft: '0.5rem', fontSize: '0.8rem', color: cat.type === 'fixe' ? '#2563eb' : '#16a34a' }}>
+                <span className={`category-type-badge ${cat.type === 'fixe' ? 'type-fixe' : 'type-variable'}`}>
                   {cat.type}
                 </span>
               </span>
-              <span style={{ display: 'flex', gap: '0.5rem' }}>
-                <button onClick={() => onEdit(cat.id)}>Modifier</button>
-                <button onClick={() => onDelete(cat.id)} style={{ color: 'red' }}>Supprimer</button>
+              <span className="category-item-actions">
+                <button className="btn btn-sm" onClick={() => onEdit(cat.id)}>Modifier</button>
+                <button className="btn btn-sm btn-danger" onClick={() => onDelete(cat.id)}>Supprimer</button>
               </span>
             </div>
           )}
