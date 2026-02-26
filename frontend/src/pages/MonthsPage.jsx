@@ -1,14 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import MonthForm from '../components/months/MonthForm';
 import MonthList from '../components/months/MonthList';
 import { monthsService } from '../services/months';
 import './MonthsPage.css';
 
 export default function MonthsPage() {
-
-  const [months,   setMonths]   = useState([]);
-  const [isSaving, setIsSaving] = useState(false);
-  const [error,    setError]    = useState('');
+  const [months,       setMonths]       = useState([]);
+  const [isSaving,     setIsSaving]     = useState(false);
+  const [error,        setError]        = useState('');
+  const [selectedYear, setSelectedYear] = useState(String(new Date().getFullYear()));
 
   useEffect(() => {
     monthsService.list()
@@ -16,12 +16,21 @@ export default function MonthsPage() {
       .catch(() => setError('Impossible de charger les mois.'));
   }, []);
 
+  const years = useMemo(() => {
+    const set = new Set(months.map(m => m.year));
+    return [...set].sort((a, b) => b - a);
+  }, [months]);
+
+  const filteredMonths = useMemo(() => {
+    if (selectedYear === 'all') return months;
+    return months.filter(m => String(m.year) === selectedYear);
+  }, [months, selectedYear]);
+
   async function handleCreate(data) {
     setIsSaving(true);
     setError('');
     try {
       const res = await monthsService.create(data);
-      // Le nouveau mois est actif, les anciens passent à "closed"
       setMonths(prev => [
         res.data,
         ...prev.map(m => m.status === 'active' ? { ...m, status: 'closed' } : m),
@@ -45,18 +54,30 @@ export default function MonthsPage() {
 
   return (
     <div className="months-page">
-      <div className="months-header">
+      <div className="page-header">
         <h1>Mes mois</h1>
+        {years.length > 0 && (
+          <select
+            className="year-filter"
+            value={selectedYear}
+            onChange={e => setSelectedYear(e.target.value)}
+          >
+            <option value="all">Toutes les années</option>
+            {years.map(y => (
+              <option key={y} value={String(y)}>{y}</option>
+            ))}
+          </select>
+        )}
       </div>
 
       {error && <p className="error-message">{error}</p>}
 
       <section className="months-new">
-        <h2>Nouveau mois</h2>
+        <h2 className="section-title">Nouveau mois</h2>
         <MonthForm onSave={handleCreate} isLoading={isSaving} />
       </section>
 
-      <MonthList months={months} onDelete={handleDelete} />
+      <MonthList months={filteredMonths} onDelete={handleDelete} />
     </div>
   );
 }
