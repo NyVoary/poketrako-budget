@@ -53,14 +53,14 @@ export default function CategoriesPage() {
 
   return (
     <div className="categories-page">
-      <div className="categories-header">
+      <div className="page-header">
         <h1>Catégories</h1>
       </div>
 
       {error && <p className="error-message">{error}</p>}
 
       <section className="categories-new">
-        <h2>Nouvelle catégorie</h2>
+        <h2 className="section-title">Nouvelle catégorie</h2>
         <CategoryForm onSave={handleCreate} isLoading={isSaving} />
       </section>
 

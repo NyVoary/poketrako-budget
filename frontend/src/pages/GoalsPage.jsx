@@ -66,7 +66,7 @@ export default function GoalsPage() {
 
   return (
     <div className="goals-page">
-      <div className="goals-header">
+      <div className="page-header">
         <h1>Objectifs d'épargne</h1>
       </div>
 
@@ -89,7 +89,7 @@ export default function GoalsPage() {
       )}
 
       <section className="goals-form-section">
-        <h2>{editing ? 'Modifier l\'objectif' : 'Nouvel objectif'}</h2>
+        <h2 className="section-title">{editing ? 'Modifier l\'objectif' : 'Nouvel objectif'}</h2>
         <GoalForm
           onSave={editing ? handleUpdate : handleCreate}
           isLoading={isSaving}
@@ -100,7 +100,7 @@ export default function GoalsPage() {
 
       {activeGoals.length > 0 && (
         <section className="goals-list-section">
-          <h2>Objectifs actifs ({activeGoals.length})</h2>
+          <h2 className="section-title">Objectifs actifs ({activeGoals.length})</h2>
           {activeGoals.map(g => (
             <GoalCard
               key={g.id}
@@ -115,7 +115,7 @@ export default function GoalsPage() {
 
       {completedGoals.length > 0 && (
         <section className="goals-list-section">
-          <h2>Objectifs atteints ({completedGoals.length})</h2>
+          <h2 className="section-title">Objectifs atteints ({completedGoals.length})</h2>
           {completedGoals.map(g => (
             <GoalCard
               key={g.id}

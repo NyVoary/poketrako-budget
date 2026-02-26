@@ -3,19 +3,98 @@
   max-width: 600px;
 }
 
-.categories-header {
+.categories-new {
   margin-bottom: 1.75rem;
 }
-.categories-header h1 {
-  font-size: 1.4rem;
-  color: var(--color-dark);
+
+/* ── Category Form ─────────────────────────────────────────── */
+.category-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
-.categories-new {
-  margin-bottom: 1.5rem;
+.category-form-input {
+  flex: 1;
+  min-width: 160px;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.categories-new h2 {
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-  color: var(--color-dark);
+.category-form-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+  background: var(--color-surface);
+  outline: none;
+}
+
+.category-form-select {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  transition: border-color 0.15s ease;
+}
+.category-form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+  outline: none;
+}
+
+/* ── Category List ─────────────────────────────────────────── */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.category-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.85rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.category-item:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.category-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.category-item-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.category-type-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.08rem 0.4rem;
+  border-radius: var(--radius-full);
+}
+.category-type-badge.type-fixe {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-info);
+}
+.category-type-badge.type-variable {
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--color-success);
+}
+
+.category-item-actions {
+  display: flex;
+  gap: 0.35rem;
 }

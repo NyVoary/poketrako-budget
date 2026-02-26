@@ -3,16 +3,10 @@
   max-width: 720px;
 }
 
-.month-detail-header {
+.month-detail-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 1.75rem;
-}
-.month-detail-header h1 {
-  font-size: 1.4rem;
-  color: var(--color-dark);
-  margin-bottom: 0.25rem;
+  gap: 0.5rem;
+  align-items: center;
 }
 
 /* ── Stats ──────────────────────────────────────────────────── */

@@ -87,7 +87,7 @@ export default function EventsPage() {
 
   return (
     <div className="events-page">
-      <div className="events-header">
+      <div className="page-header">
         <h1>Événements</h1>
       </div>
 
@@ -103,7 +103,7 @@ export default function EventsPage() {
 
       {addingExpenseFor && (
         <section className="events-expense-section">
-          <h2>Nouvelle dépense pour « {addingExpenseFor.name} »</h2>
+          <h2 className="section-title">Nouvelle dépense pour « {addingExpenseFor.name} »</h2>
           <ExpenseForm
             onSave={handleAddExpense}
             isLoading={isSaving}
@@ -115,7 +115,7 @@ export default function EventsPage() {
       )}
 
       <section className="events-form-section">
-        <h2>{editing ? 'Modifier l\'événement' : 'Nouvel événement'}</h2>
+        <h2 className="section-title">{editing ? 'Modifier l\'événement' : 'Nouvel événement'}</h2>
         <EventForm
           onSave={editing ? handleUpdate : handleCreate}
           isLoading={isSaving}
@@ -127,7 +127,7 @@ export default function EventsPage() {
       </section>
 
       <section className="events-list-section">
-        <h2>Tous les événements ({events.length})</h2>
+        <h2 className="section-title">Tous les événements ({events.length})</h2>
         <EventList
           events={events}
           onEdit={setEditing}

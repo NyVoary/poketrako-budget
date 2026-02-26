@@ -3,14 +3,6 @@
   max-width: 720px;
 }
 
-.goals-header {
-  margin-bottom: 1.75rem;
-}
-.goals-header h1 {
-  font-size: 1.4rem;
-  color: var(--color-dark);
-}
-
 /* ── Summary ───────────────────────────────────────────────── */
 .goals-summary {
   background: var(--color-surface);

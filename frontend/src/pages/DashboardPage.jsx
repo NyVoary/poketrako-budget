@@ -54,7 +54,7 @@ export default function DashboardPage() {
 
   return (
     <div className="dashboard-page">
-      <div className="dashboard-header">
+      <div className="page-header">
         <div>
           <h1>Dashboard</h1>
           {monthLabel && <p className="dashboard-subtitle">Mois actif : {monthLabel}</p>}
@@ -64,7 +64,7 @@ export default function DashboardPage() {
       {error && <p className="error-message">{error}</p>}
 
       {loading ? (
-        <p>Chargement...</p>
+        <div className="loading-spinner" />
       ) : !currentMonth ? (
         <p className="empty-message">Aucun mois actif. Créez un mois pour voir vos statistiques.</p>
       ) : (

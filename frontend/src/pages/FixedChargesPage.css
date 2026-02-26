@@ -3,17 +3,6 @@
   max-width: 720px;
 }
 
-.fixed-charges-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.75rem;
-}
-.fixed-charges-header h1 {
-  font-size: 1.4rem;
-  color: var(--color-dark);
-}
-
 /* ── Summary ────────────────────────────────────────────────── */
 .fixed-charges-summary {
   background: var(--color-surface);

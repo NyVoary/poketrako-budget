@@ -3,14 +3,6 @@
   max-width: 820px;
 }
 
-.events-header {
-  margin-bottom: 1.75rem;
-}
-.events-header h1 {
-  font-size: 1.4rem;
-  color: var(--color-dark);
-}
-
 /* ── Calendar ─────────────────────────────────────────────── */
 .events-calendar-section {
   margin-bottom: 2rem;

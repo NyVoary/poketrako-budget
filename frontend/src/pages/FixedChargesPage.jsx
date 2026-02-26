@@ -63,7 +63,7 @@ export default function FixedChargesPage() {
 
   return (
     <div className="fixed-charges-page">
-      <div className="fixed-charges-header">
+      <div className="page-header">
         <h1>Charges fixes</h1>
         <ExportButton onClick={() => exportsService.chargesFixes()} label="Export PDF" />
       </div>
@@ -76,7 +76,7 @@ export default function FixedChargesPage() {
       </div>
 
       <section className="fixed-charges-new">
-        <h2>{editing ? 'Modifier la charge' : 'Nouvelle charge fixe'}</h2>
+        <h2 className="section-title">{editing ? 'Modifier la charge' : 'Nouvelle charge fixe'}</h2>
         <FixedChargeForm
           onSave={editing ? handleUpdate : handleCreate}
           isLoading={isSaving}

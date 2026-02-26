@@ -136,7 +136,7 @@ export default function MonthDetailPage() {
   }
 
   if (!month) {
-    return <div className="month-detail-page"><p>Chargement...</p></div>;
+    return <div className="month-detail-page"><div className="loading-spinner" /></div>;
   }
 
   // Quand on édite, on affiche le bon formulaire selon le type
@@ -145,7 +145,7 @@ export default function MonthDetailPage() {
 
   return (
     <div className="month-detail-page">
-      <div className="month-detail-header">
+      <div className="page-header">
         <div>
           <h1>{MONTH_NAMES[month.month - 1]} {month.year}</h1>
           {month.status === 'active'
@@ -153,7 +153,7 @@ export default function MonthDetailPage() {
             : <span className="badge badge-closed">Clôturé</span>
           }
         </div>
-        <span style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <span className="month-detail-actions">
           <ExportButton onClick={() => exportsService.etatDeCaisse(id)} label="Export état de caisse" />
           <ExportButton onClick={() => exportsService.depensesMensuelles(id)} label="Export dépenses" />
           <button className="btn btn-sm" onClick={() => navigate('/months')}>Mes mois</button>
@@ -205,7 +205,7 @@ export default function MonthDetailPage() {
       </div>
 
       <section className="month-detail-transactions">
-        <h2>{editingExpense ? 'Modifier la dépense' : 'Ajouter une dépense'}</h2>
+        <h2 className="section-title">{editingExpense ? 'Modifier la dépense' : 'Ajouter une dépense'}</h2>
         <ExpenseForm
           onSave={editingExpense ? handleUpdateTransaction : handleCreateTransaction}
           isLoading={isSaving}
@@ -215,7 +215,7 @@ export default function MonthDetailPage() {
       </section>
 
       <section className="month-detail-transactions">
-        <h2>{editingIncome ? 'Modifier le revenu' : 'Ajouter un revenu'}</h2>
+        <h2 className="section-title">{editingIncome ? 'Modifier le revenu' : 'Ajouter un revenu'}</h2>
         <IncomeForm
           onSave={editingIncome ? handleUpdateTransaction : handleCreateTransaction}
           isLoading={isSaving}
@@ -236,7 +236,7 @@ export default function MonthDetailPage() {
       )}
 
       <section className="month-detail-transactions">
-        <h2>Transactions ({transactions.length})</h2>
+        <h2 className="section-title">Transactions ({transactions.length})</h2>
         <TransactionList
           transactions={transactions}
           onEdit={setEditing}
