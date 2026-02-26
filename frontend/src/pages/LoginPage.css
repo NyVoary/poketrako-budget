@@ -103,13 +103,21 @@
   transform: translateY(-50%);
   background: none;
   border: none;
-  padding: 0;
+  padding: 0.15rem;
   color: var(--color-muted);
-  font-size: 1.1rem;
-  line-height: 1;
+  line-height: 0;
   cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease;
 }
 .toggle-password:hover { color: var(--color-dark); }
+.toggle-password:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.toggle-password svg {
+  display: block;
+}
 
 /* password input padding so text doesn't go under button */
 .input-wrapper input[type="password"],
@@ -128,6 +136,9 @@
   border-radius: var(--radius-sm);
   padding: 0.6rem 0.85rem;
   font-size: 0.85rem;
+}
+.login-error svg {
+  flex-shrink: 0;
 }
 
 /* ── Submit button ──────────────────────────────────────────── */
@@ -153,4 +164,8 @@
 .login-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+.login-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
