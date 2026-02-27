@@ -1,42 +1,22 @@
 /* ── Dashboard Page ─────────────────────────────────────────── */
 .dashboard-page {
-  max-width: 960px;
+  max-width: 1060px;
 }
 
 .dashboard-subtitle {
   font-size: 0.85rem;
   color: var(--color-muted);
+  margin-top: var(--space-1);
 }
 
 /* ── Stats Cards ───────────────────────────────────────────── */
 .dashboard-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
 }
 
-.dashboard-stats .stat-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1rem;
-  box-shadow: var(--shadow-sm);
-}
-.dashboard-stats .stat-label {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-muted);
-  margin-bottom: 0.35rem;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-.dashboard-stats .stat-value {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--color-dark);
-}
 .dashboard-stats .stat-value.income   { color: var(--color-success); }
 .dashboard-stats .stat-value.expense  { color: var(--color-error); }
 .dashboard-stats .stat-value.negative { color: var(--color-error); }
@@ -45,34 +25,38 @@
 .dashboard-charts-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
 }
 
 /* ── Chart Container ───────────────────────────────────────── */
 .chart-container {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 1rem 1.25rem;
+  border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-6);
   box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-fast);
+}
+.chart-container:hover {
+  box-shadow: var(--shadow-md);
 }
 .chart-container h3 {
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--color-dark);
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-3);
 }
 
 /* ── Evolution Section ─────────────────────────────────────── */
 .dashboard-evolution-section {
-  margin-bottom: 1.75rem;
+  margin-bottom: var(--space-8);
 }
 .evolution-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-2);
 }
 .evolution-header h3 {
   font-size: 0.9rem;
@@ -81,14 +65,17 @@
   margin: 0;
 }
 .evolution-header select {
-  padding: 0.35rem 0.65rem;
+  padding: 0.4rem 0.75rem;
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-text);
   font-size: 0.8rem;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.evolution-header select:hover {
+  border-color: var(--color-muted);
 }
 .evolution-header select:focus {
   border-color: var(--color-primary);
@@ -96,7 +83,7 @@
 }
 
 .dashboard-evolution-section .chart-container {
-  padding-top: 0.5rem;
+  padding-top: var(--space-2);
 }
 .dashboard-evolution-section .chart-container h3 {
   display: none;
