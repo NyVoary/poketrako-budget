@@ -9,7 +9,7 @@ import { eventsService } from '../services/events';
 import { goalsService } from '../services/goals';
 import { monthsService } from '../services/months';
 import { transactionsService } from '../services/transactions';
-import './EventsPage.css';
+import '../assets/css/EventsPage.css';
 
 export default function EventsPage() {
 

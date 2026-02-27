@@ -5,7 +5,7 @@ import FixedChargeList from '../components/fixedCharges/FixedChargeList';
 import ExportButton from '../components/common/ExportButton';
 import { exportsService } from '../services/exports';
 import { fixedChargesService } from '../services/fixedCharges';
-import './FixedChargesPage.css';
+import '../assets/css/FixedChargesPage.css';
 
 export default function FixedChargesPage() {
 

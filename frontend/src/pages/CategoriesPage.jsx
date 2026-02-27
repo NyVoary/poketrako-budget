@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import CategoryList from '../components/categories/CategoryList';
 import { categoriesService } from '../services/categories';
-import './CategoriesPage.css';
+import '../assets/css/CategoriesPage.css';
 
 export default function CategoriesPage() {
   const [categories, setCategories] = useState([]);

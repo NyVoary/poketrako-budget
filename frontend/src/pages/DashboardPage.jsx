@@ -4,7 +4,7 @@ import ComparisonChart from '../components/dashboard/ComparisonChart';
 import EvolutionChart from '../components/dashboard/EvolutionChart';
 import StatsCards from '../components/dashboard/StatsCards';
 import { dashboardService } from '../services/dashboard';
-import './DashboardPage.css';
+import '../assets/css/DashboardPage.css';
 
 const MONTH_NAMES = [
   'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',

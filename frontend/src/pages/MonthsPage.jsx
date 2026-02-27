@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import MonthList from '../components/months/MonthList';
 import { monthsService } from '../services/months';
-import './MonthsPage.css';
+import '../assets/css/MonthsPage.css';
 
 export default function MonthsPage() {
   const [months,       setMonths]       = useState([]);

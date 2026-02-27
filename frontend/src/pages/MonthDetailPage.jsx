@@ -8,7 +8,7 @@ import ExportButton from '../components/common/ExportButton';
 import { exportsService } from '../services/exports';
 import { monthsService } from '../services/months';
 import { transactionsService } from '../services/transactions';
-import './MonthDetailPage.css';
+import '../assets/css/MonthDetailPage.css';
 
 const MONTH_NAMES = [
   'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',

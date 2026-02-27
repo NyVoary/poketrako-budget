@@ -4,7 +4,7 @@ import FundGoalForm from '../components/goals/FundGoalForm';
 import GoalCard from '../components/goals/GoalCard';
 import GoalForm from '../components/goals/GoalForm';
 import { goalsService } from '../services/goals';
-import './GoalsPage.css';
+import '../assets/css/GoalsPage.css';
 
 export default function GoalsPage() {
 
