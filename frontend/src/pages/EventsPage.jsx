@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import EventCalendar from '../components/events/EventCalendar';
 import EventForm from '../components/events/EventForm';
 import EventList from '../components/events/EventList';
@@ -43,16 +44,6 @@ export default function EventsPage() {
       .catch(() => setError('Impossible de charger les événements.'));
   }
 
-  async function handleCreate(data) {
-    setIsSaving(true); setError('');
-    try {
-      const res = await eventsService.create(data);
-      setEvents(prev => [...prev, res.data]);
-    } catch (err) {
-      setError(err.data?.message || 'Erreur lors de la création.');
-    } finally { setIsSaving(false); }
-  }
-
   async function handleUpdate(data) {
     if (!editing) return;
     setIsSaving(true); setError('');
@@ -89,6 +80,7 @@ export default function EventsPage() {
     <div className="events-page">
       <div className="page-header">
         <h1>Événements</h1>
+        <Link to="/events/new" className="btn btn-primary">Nouvel événement</Link>
       </div>
 
       {error && <p className="error-message">{error}</p>}
@@ -114,17 +106,19 @@ export default function EventsPage() {
         </section>
       )}
 
-      <section className="events-form-section">
-        <h2 className="section-title">{editing ? 'Modifier l\'événement' : 'Nouvel événement'}</h2>
-        <EventForm
-          onSave={editing ? handleUpdate : handleCreate}
-          isLoading={isSaving}
-          editing={editing}
-          onCancelEdit={() => setEditing(null)}
-          goals={goals}
-          categories={categories}
-        />
-      </section>
+      {editing && (
+        <section className="events-form-section">
+          <h2 className="section-title">Modifier l'événement</h2>
+          <EventForm
+            onSave={handleUpdate}
+            isLoading={isSaving}
+            editing={editing}
+            onCancelEdit={() => setEditing(null)}
+            goals={goals}
+            categories={categories}
+          />
+        </section>
+      )}
 
       <section className="events-list-section">
         <h2 className="section-title">Tous les événements ({events.length})</h2>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import CategoryForm from '../components/categories/CategoryForm';
+import { Link } from 'react-router-dom';
 import CategoryList from '../components/categories/CategoryList';
 import { categoriesService } from '../services/categories';
 import './CategoriesPage.css';
@@ -15,18 +15,6 @@ export default function CategoriesPage() {
       .then(data => setCategories(data.data))
       .catch(() => setError('Impossible de charger les catégories.'));
   }, []);
-
-  async function handleCreate(data) {
-    setIsSaving(true);
-    try {
-      const res = await categoriesService.create(data);
-      setCategories(prev => [...prev, res.data]);
-    } catch {
-      setError('Erreur lors de la création.');
-    } finally {
-      setIsSaving(false);
-    }
-  }
 
   async function handleUpdate(id, data) {
     setIsSaving(true);
@@ -55,14 +43,10 @@ export default function CategoriesPage() {
     <div className="categories-page">
       <div className="page-header">
         <h1>Catégories</h1>
+        <Link to="/categories/new" className="btn btn-primary">Nouvelle catégorie</Link>
       </div>
 
       {error && <p className="error-message">{error}</p>}
-
-      <section className="categories-new">
-        <h2 className="section-title">Nouvelle catégorie</h2>
-        <CategoryForm onSave={handleCreate} isLoading={isSaving} />
-      </section>
 
       <CategoryList
         categories={categories}

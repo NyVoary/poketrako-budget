@@ -1,7 +1,5 @@
 /* ── Events Page ───────────────────────────────────────────── */
-.events-page {
-  max-width: 880px;
-}
+.events-page {}
 
 /* ── Calendar ─────────────────────────────────────────────── */
 .events-calendar-section {

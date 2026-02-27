@@ -1,7 +1,5 @@
 /* ── Dashboard Page ─────────────────────────────────────────── */
-.dashboard-page {
-  max-width: 1060px;
-}
+.dashboard-page {}
 
 .dashboard-subtitle {
   font-size: 0.85rem;

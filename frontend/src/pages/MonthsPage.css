@@ -1,16 +1,6 @@
 /* ── Months Page ────────────────────────────────────────────── */
-.months-page {
-  max-width: 760px;
-}
+.months-page {}
 
-.months-new {
-  margin-bottom: var(--space-8);
-}
-.months-new h2 {
-  font-size: 0.95rem;
-  margin-bottom: var(--space-3);
-  color: var(--color-dark);
-}
 
 /* ── Month Form ─────────────────────────────────────────────── */
 .month-form .month-form-row {

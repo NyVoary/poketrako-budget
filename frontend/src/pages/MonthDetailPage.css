@@ -1,7 +1,5 @@
 /* ── Month Detail Page ──────────────────────────────────────── */
-.month-detail-page {
-  max-width: 760px;
-}
+.month-detail-page {}
 
 .month-detail-actions {
   display: flex;

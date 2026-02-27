@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import FundGoalForm from '../components/goals/FundGoalForm';
 import GoalCard from '../components/goals/GoalCard';
 import GoalForm from '../components/goals/GoalForm';
@@ -18,16 +19,6 @@ export default function GoalsPage() {
       .then(data => setGoals(data.data))
       .catch(() => setError('Impossible de charger les objectifs.'));
   }, []);
-
-  async function handleCreate(data) {
-    setIsSaving(true); setError('');
-    try {
-      const res = await goalsService.create(data);
-      setGoals(prev => [...prev, res.data]);
-    } catch (err) {
-      setError(err.data?.message || 'Erreur lors de la création.');
-    } finally { setIsSaving(false); }
-  }
 
   async function handleUpdate(data) {
     if (!editing) return;
@@ -68,6 +59,7 @@ export default function GoalsPage() {
     <div className="goals-page">
       <div className="page-header">
         <h1>Objectifs d'épargne</h1>
+        <Link to="/goals/new" className="btn btn-primary">Nouvel objectif</Link>
       </div>
 
       {error && <p className="error-message">{error}</p>}
@@ -88,15 +80,17 @@ export default function GoalsPage() {
         </section>
       )}
 
-      <section className="goals-form-section">
-        <h2 className="section-title">{editing ? 'Modifier l\'objectif' : 'Nouvel objectif'}</h2>
-        <GoalForm
-          onSave={editing ? handleUpdate : handleCreate}
-          isLoading={isSaving}
-          editing={editing}
-          onCancelEdit={() => setEditing(null)}
-        />
-      </section>
+      {editing && (
+        <section className="goals-form-section">
+          <h2 className="section-title">Modifier l'objectif</h2>
+          <GoalForm
+            onSave={handleUpdate}
+            isLoading={isSaving}
+            editing={editing}
+            onCancelEdit={() => setEditing(null)}
+          />
+        </section>
+      )}
 
       {activeGoals.length > 0 && (
         <section className="goals-list-section">
@@ -129,7 +123,7 @@ export default function GoalsPage() {
       )}
 
       {goals.length === 0 && (
-        <p className="empty-message">Aucun objectif d'épargne. Créez-en un ci-dessus.</p>
+        <p className="empty-message">Aucun objectif d'épargne.</p>
       )}
     </div>
   );

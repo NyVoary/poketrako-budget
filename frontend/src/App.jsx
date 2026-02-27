@@ -2,6 +2,11 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { ThemeProvider } from './contexts/ThemeContext';
+import AddCategoryPage from './pages/AddCategoryPage';
+import AddEventPage from './pages/AddEventPage';
+import AddFixedChargePage from './pages/AddFixedChargePage';
+import AddGoalPage from './pages/AddGoalPage';
+import AddMonthPage from './pages/AddMonthPage';
 import CategoriesPage from './pages/CategoriesPage';
 import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
@@ -22,11 +27,16 @@ export default function App() {
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/categories" element={<CategoriesPage />} />
+              <Route path="/categories/new" element={<AddCategoryPage />} />
               <Route path="/months" element={<MonthsPage />} />
+              <Route path="/months/new" element={<AddMonthPage />} />
               <Route path="/months/:id" element={<MonthDetailPage />} />
               <Route path="/fixed-charges" element={<FixedChargesPage />} />
+              <Route path="/fixed-charges/new" element={<AddFixedChargePage />} />
               <Route path="/goals" element={<GoalsPage />} />
+              <Route path="/goals/new" element={<AddGoalPage />} />
               <Route path="/events" element={<EventsPage />} />
+              <Route path="/events/new" element={<AddEventPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />

@@ -1,7 +1,5 @@
 /* ── Fixed Charges Page ─────────────────────────────────────── */
-.fixed-charges-page {
-  max-width: 760px;
-}
+.fixed-charges-page {}
 
 /* ── Summary ────────────────────────────────────────────────── */
 .fixed-charges-summary {
@@ -22,10 +20,10 @@
 }
 
 /* ── New section ────────────────────────────────────────────── */
-.fixed-charges-new {
+.fixed-charges-edit {
   margin-bottom: var(--space-8);
 }
-.fixed-charges-new h2 {
+.fixed-charges-edit h2 {
   font-size: 0.95rem;
   margin-bottom: var(--space-3);
   color: var(--color-dark);

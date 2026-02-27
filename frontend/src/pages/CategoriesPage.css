@@ -1,11 +1,5 @@
 /* ── Categories Page ───────────────────────────────────────── */
-.categories-page {
-  max-width: 640px;
-}
-
-.categories-new {
-  margin-bottom: var(--space-8);
-}
+.categories-page {}
 
 /* ── Category Form ─────────────────────────────────────────── */
 .category-form {
