@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Events Page — Calendar & Glass Cards
+   Events Page — Purple Accent, Clean Cards
    ══════════════════════════════════════════════════════════════ */
 
 .events-page {}
@@ -10,13 +10,11 @@
 }
 
 .event-calendar {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-3xl);
   padding: var(--space-6);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-card);
 }
 
 .event-calendar .fc {
@@ -24,63 +22,49 @@
 }
 .event-calendar .fc .fc-toolbar-title {
   font-size: 1.05rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-dark);
 }
 .event-calendar .fc .fc-button {
-  background: var(--gradient-primary);
+  background: var(--color-events);
   border: none;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 0.35rem 0.7rem;
   transition: all var(--transition-base);
-  box-shadow: 0 2px 6px rgba(99, 102, 241, 0.2);
 }
 .event-calendar .fc .fc-button:hover {
-  filter: brightness(1.1);
-  transform: translateY(-1px);
+  background: #7c3aed;
 }
 .event-calendar .fc .fc-daygrid-event {
-  background: var(--gradient-primary);
+  background: var(--color-events);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   padding: 0.12rem 0.35rem;
   font-size: 0.75rem;
   font-weight: 600;
   cursor: pointer;
 }
 .event-calendar .fc .fc-day-today {
-  background: var(--color-primary-light);
-}
-
-[data-theme="dark"] .event-calendar .fc th,
-[data-theme="dark"] .event-calendar .fc td {
-  border-color: var(--color-border);
-}
-[data-theme="dark"] .event-calendar .fc .fc-scrollgrid {
-  border-color: var(--color-border);
+  background: var(--color-events-light);
 }
 
 /* ── Expense Section ────────────────────────────────────────── */
 .events-expense-section {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-events);
+  border-radius: var(--radius-3xl);
   padding: var(--space-6);
   margin-bottom: var(--space-10);
-  box-shadow: var(--shadow-sm), var(--shadow-glow-sm);
+  box-shadow: var(--shadow-card);
 }
 .events-expense-section h2 {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   margin-bottom: var(--space-4);
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--color-events);
 }
 
 /* ── Sections ─────────────────────────────────────────────── */
@@ -90,27 +74,32 @@
 }
 .events-form-section h2,
 .events-list-section h2 {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   margin-bottom: var(--space-4);
   color: var(--color-dark);
 }
 
 /* ── Event Form ───────────────────────────────────────────── */
 .event-form .event-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  display: flex;
+  gap: 1.8rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.event-form .event-form-row .form-field {
+  flex: 1 1 200px;
 }
 
 .event-form-actions {
   display: flex;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  justify-content: flex-end;
+  border-top: 1px solid var(--color-border);
+  padding-top: 2rem;
 }
 
-/* ── Event List ───────────────────────────────────────────── */
+/* ── Event List (legacy support) ─────────────────────────── */
 .event-list {
   display: flex;
   flex-direction: column;
@@ -120,19 +109,16 @@
 .event-item {
   display: flex;
   flex-direction: column;
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  padding: 0.85rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-base);
 }
 .event-item:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-md), var(--shadow-glow-sm);
-  transform: translateY(-2px);
+  border-color: var(--color-events);
+  box-shadow: 0 4px 10px rgba(139, 92, 246, 0.08);
 }
 
 .event-main-row {
@@ -151,18 +137,18 @@
 }
 
 .event-name {
-  font-weight: 700;
-  font-size: 0.875rem;
+  font-weight: 600;
+  font-size: 0.9rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .event-dates {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--color-muted);
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .event-right {
@@ -187,27 +173,27 @@
 .event-budget-header {
   display: flex;
   justify-content: space-between;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: var(--space-2);
 }
 
 .event-progress-bar {
   width: 100%;
-  height: 0.45rem;
-  background: var(--color-primary-50);
+  height: 8px;
+  background: #e2e8f0;
   border-radius: var(--radius-full);
   overflow: hidden;
   margin-bottom: var(--space-2);
 }
 .event-progress-fill {
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--color-events);
   border-radius: var(--radius-full);
   transition: width var(--transition-slow);
 }
 .event-progress-fill.over-budget {
-  background: var(--gradient-warm);
+  background: var(--color-error);
 }
 
 .over-budget {
@@ -215,7 +201,7 @@
 }
 
 .event-goal-info {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--color-muted);
   font-style: italic;
   margin-top: 0.15rem;
@@ -232,7 +218,7 @@
 }
 
 .event-description {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--color-muted);
   font-style: italic;
   overflow: hidden;
@@ -242,11 +228,7 @@
 
 @media (max-width: 768px) {
   .event-form .event-form-row {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (max-width: 480px) {
-  .event-form .event-form-row {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 1rem;
   }
 }
