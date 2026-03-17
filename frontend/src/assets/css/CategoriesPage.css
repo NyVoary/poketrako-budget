@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Categories Page — Clean Table Design
+   Categories Page — Luminous Airy Design
    ══════════════════════════════════════════════════════════════ */
 
 .categories-page {}
@@ -16,43 +16,43 @@
 .category-form-input {
   flex: 1;
   min-width: 160px;
-  padding: 0.9rem 1.2rem;
-  border: 1.5px solid #e9edf4;
+  padding: 0.85rem 1.2rem;
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-xl);
-  background: #fafcff;
+  background: #faf8ff;
   color: var(--color-text);
-  font-size: 1rem;
-  transition: all var(--transition-fast);
+  font-size: 0.95rem;
+  transition: all var(--transition-base);
 }
 .category-form-input:hover {
   border-color: var(--color-primary);
 }
 .category-form-input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
   background: white;
   outline: none;
 }
 
 .category-form-select {
-  padding: 0.9rem 1.2rem;
-  border: 1.5px solid #e9edf4;
+  padding: 0.85rem 1.2rem;
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-xl);
-  background: #fafcff;
+  background: #faf8ff;
   color: var(--color-text);
-  font-size: 1rem;
-  transition: all var(--transition-fast);
+  font-size: 0.95rem;
+  transition: all var(--transition-base);
 }
 .category-form-select:hover {
   border-color: var(--color-primary);
 }
 .category-form-select:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
   outline: none;
 }
 
-/* ── Category List (legacy support) ───────────────────────── */
+/* ── Category List ─────────────────────────────────────────── */
 .category-list {
   display: flex;
   flex-direction: column;
@@ -62,13 +62,13 @@
 .category-item {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: 1rem 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-base);
 }
 .category-item:hover {
-  border-color: var(--color-primary);
+  border-color: rgba(108, 92, 231, 0.3);
   box-shadow: var(--shadow-md);
 }
 
@@ -89,16 +89,16 @@
 .category-type-badge {
   font-size: 0.75rem;
   font-weight: 600;
-  padding: 0.2rem 0.8rem;
+  padding: 0.25rem 0.85rem;
   border-radius: var(--radius-full);
 }
 .category-type-badge.type-fixe {
-  background: #e6f0ff;
-  color: #1e3f8f;
+  background: #f0edff;
+  color: #5b4cc4;
 }
 .category-type-badge.type-variable {
-  background: #e6f3e6;
-  color: #1f7b4d;
+  background: #ecfdf5;
+  color: #059669;
 }
 
 .category-item-actions {

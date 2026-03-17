@@ -1,11 +1,11 @@
 /* ══════════════════════════════════════════════════════════════
-   Dashboard Page — Clean Stats & Charts
+   Dashboard Page — Luminous Airy Stats & Charts
    ══════════════════════════════════════════════════════════════ */
 
 .dashboard-page {}
 
 .dashboard-subtitle {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--color-muted);
   margin-top: 4px;
   font-weight: 400;
@@ -30,28 +30,28 @@
 
 /* ── Stat icon backgrounds ───────────────────────────────────── */
 .stat-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .stat-icon.income {
-  background: #e6f3e6;
+  background: #ecfdf5;
   color: var(--color-success);
 }
 .stat-icon.expense {
-  background: #ffe6e5;
+  background: #fef2f2;
   color: var(--color-error);
 }
 .stat-icon.balance {
-  background: #e6f0ff;
+  background: #f0edff;
   color: var(--color-primary);
 }
 .stat-icon.count {
-  background: #e0f7fa;
+  background: #ecfeff;
   color: #0891b2;
 }
 
@@ -67,7 +67,7 @@
 .chart-container {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-2xl);
   padding: var(--space-6);
   box-shadow: var(--shadow-card);
   transition: all var(--transition-base);
@@ -106,9 +106,9 @@
 }
 .evolution-header select {
   padding: 0.5rem 1rem;
-  border: 1.5px solid #e9edf4;
+  border: 1.5px solid var(--color-border);
   border-radius: var(--radius-xl);
-  background: #fafcff;
+  background: #faf8ff;
   color: var(--color-text);
   font-size: 0.9rem;
   font-weight: 500;
@@ -120,7 +120,7 @@
 }
 .evolution-header select:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
 }
 
 .dashboard-evolution-section .chart-container {

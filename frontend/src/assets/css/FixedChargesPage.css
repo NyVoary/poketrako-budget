@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Fixed Charges Page — Red Accent, Clean Design
+   Fixed Charges Page — Luminous Airy Design, Red Accent
    ══════════════════════════════════════════════════════════════ */
 
 .fixed-charges-page {}
@@ -8,8 +8,7 @@
 .fixed-charges-summary {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 5px solid var(--color-charges);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-2xl);
   padding: var(--space-6);
   margin-bottom: var(--space-8);
   box-shadow: var(--shadow-card);
@@ -32,7 +31,7 @@
 .fixed-charges-edit h2 {
   font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
   color: var(--color-dark);
   display: flex;
   align-items: center;
@@ -58,7 +57,7 @@
   padding-top: 2rem;
 }
 
-/* ── List (legacy support) ───────────────────────────────── */
+/* ── List ───────────────────────────────────────────────────── */
 .fixed-charge-list {
   display: flex;
   flex-direction: column;
@@ -71,14 +70,14 @@
   align-items: center;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: 1rem 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-base);
 }
 .fixed-charge-item:hover {
-  border-color: var(--color-charges);
-  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.25);
+  box-shadow: var(--shadow-md);
 }
 .fixed-charge-item.inactive {
   opacity: 0.45;
@@ -99,8 +98,8 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-muted);
-  background: #f1f5f9;
-  padding: 0.2rem 0.8rem;
+  background: #f5f3ff;
+  padding: 0.25rem 0.85rem;
   border-radius: var(--radius-full);
 }
 

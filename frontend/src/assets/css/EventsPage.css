@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Events Page — Purple Accent, Clean Cards
+   Events Page — Luminous Airy Design, Purple Accent
    ══════════════════════════════════════════════════════════════ */
 
 .events-page {}
@@ -12,7 +12,7 @@
 .event-calendar {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-2xl);
   padding: var(--space-6);
   box-shadow: var(--shadow-card);
 }
@@ -26,16 +26,16 @@
   color: var(--color-dark);
 }
 .event-calendar .fc .fc-button {
-  background: var(--color-events);
+  background: var(--color-primary);
   border: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 0.35rem 0.7rem;
   transition: all var(--transition-base);
 }
 .event-calendar .fc .fc-button:hover {
-  background: #7c3aed;
+  background: var(--color-primary-dk);
 }
 .event-calendar .fc .fc-daygrid-event {
   background: var(--color-events);
@@ -47,15 +47,14 @@
   cursor: pointer;
 }
 .event-calendar .fc .fc-day-today {
-  background: var(--color-events-light);
+  background: rgba(108, 92, 231, 0.04);
 }
 
 /* ── Expense Section ────────────────────────────────────────── */
 .events-expense-section {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 5px solid var(--color-events);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-2xl);
   padding: var(--space-6);
   margin-bottom: var(--space-10);
   box-shadow: var(--shadow-card);
@@ -76,7 +75,7 @@
 .events-list-section h2 {
   font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-5);
   color: var(--color-dark);
 }
 
@@ -99,7 +98,7 @@
   padding-top: 2rem;
 }
 
-/* ── Event List (legacy support) ─────────────────────────── */
+/* ── Event List ─────────────────────────────────────────────── */
 .event-list {
   display: flex;
   flex-direction: column;
@@ -111,14 +110,14 @@
   flex-direction: column;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: 1rem 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-base);
 }
 .event-item:hover {
-  border-color: var(--color-events);
-  box-shadow: 0 4px 10px rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: var(--shadow-md);
 }
 
 .event-main-row {
@@ -181,7 +180,7 @@
 .event-progress-bar {
   width: 100%;
   height: 8px;
-  background: #e2e8f0;
+  background: #f0edff;
   border-radius: var(--radius-full);
   overflow: hidden;
   margin-bottom: var(--space-2);

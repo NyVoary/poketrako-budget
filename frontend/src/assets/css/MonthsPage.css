@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Months Page — Clean Month Cards
+   Months Page — Luminous Airy Design
    ══════════════════════════════════════════════════════════════ */
 
 .months-page {}
@@ -25,18 +25,18 @@
 .month-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-3xl);
+  border-radius: var(--radius-2xl);
   padding: var(--space-5) var(--space-6);
   box-shadow: var(--shadow-card);
   transition: all var(--transition-base);
 }
 .month-card:hover {
-  border-color: var(--color-primary);
+  border-color: rgba(108, 92, 231, 0.3);
   box-shadow: var(--shadow-lg);
 }
 .month-active {
   border-color: var(--color-primary);
-  border-left: 5px solid var(--color-primary);
+  background: rgba(108, 92, 231, 0.02);
 }
 
 .month-card-header {
@@ -49,7 +49,7 @@
 
 .month-name {
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--color-dark);
 }
 

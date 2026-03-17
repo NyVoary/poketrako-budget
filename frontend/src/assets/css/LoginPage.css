@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Login Page — Clean, Simple Login
+   Login Page — Luminous Airy Design
    ══════════════════════════════════════════════════════════════ */
 
 .login-page {
@@ -8,37 +8,60 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-6);
-  background: var(--color-bg);
+  background: linear-gradient(135deg, #ede8f5 0%, #e0daf0 50%, #d8d0ee 100%);
 }
 
-/* ── Background (simplified) ───────────────────────────────── */
+/* ── Background (decorative subtle shapes) ───────────────────── */
 .login-bg {
-  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
 .login-bg-orb {
-  display: none;
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+}
+.login-bg-orb:nth-child(1) {
+  width: 400px;
+  height: 400px;
+  background: #c4b5fd;
+  top: -100px;
+  right: -100px;
+}
+.login-bg-orb:nth-child(2) {
+  width: 300px;
+  height: 300px;
+  background: #a78bfa;
+  bottom: -80px;
+  left: -80px;
 }
 
 /* ── Card ───────────────────────────────────────────────────── */
 .login-card {
+  position: relative;
+  z-index: 1;
   background: var(--color-surface);
-  border-radius: var(--radius-3xl);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-card);
-  padding: 2.5rem 2rem;
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(232, 226, 240, 0.6);
+  box-shadow: 0 8px 40px rgba(108, 92, 231, 0.10);
+  padding: 3rem 2.5rem;
   width: 100%;
-  max-width: 400px;
-  animation: cardAppear 0.3s ease;
+  max-width: 420px;
+  animation: cardAppear 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes cardAppear {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(16px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -55,16 +78,16 @@
   width: auto;
 }
 .login-logo span {
-  font-size: 1.8rem;
-  font-weight: 600;
-  color: var(--color-dark);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-primary);
   letter-spacing: -0.5px;
 }
 
 /* ── Header ─────────────────────────────────────────────────── */
 .login-title {
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-dark);
   margin-bottom: 0.3rem;
   text-align: center;
@@ -90,10 +113,10 @@
 }
 .input-wrapper input {
   width: 100%;
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-md);
-  background: white;
+  padding: 0.85rem 1.1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: #faf8ff;
   color: var(--color-text);
   font-size: 0.95rem;
   transition: all var(--transition-base);
@@ -107,11 +130,12 @@
 }
 .input-wrapper input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.10);
+  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
+  background: white;
 }
 .input-wrapper input.has-error {
   border-color: var(--color-error);
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.10);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
 }
 
 /* show/hide password toggle */
@@ -150,7 +174,8 @@
   gap: 8px;
   background: var(--color-error-light);
   color: #b91c1c;
-  border-radius: var(--radius-md);
+  border: 1px solid #fecaca;
+  border-radius: var(--radius-lg);
   padding: 0.8rem 1rem;
   font-size: 0.9rem;
   font-weight: 500;
@@ -171,11 +196,11 @@
 /* ── Submit button ──────────────────────────────────────────── */
 .login-btn {
   width: 100%;
-  padding: 0.8rem;
+  padding: 0.85rem;
   background: var(--color-primary);
   color: #fff;
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   border: none;
   border-radius: var(--radius-full);
   display: flex;
@@ -185,15 +210,18 @@
   cursor: pointer;
   transition: all var(--transition-base);
   margin-top: var(--space-2);
+  box-shadow: 0 4px 14px rgba(108, 92, 231, 0.30);
 }
 .login-btn:hover:not(:disabled) {
   background: var(--color-primary-dk);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(108, 92, 231, 0.35);
 }
 .login-btn:active:not(:disabled) {
   transform: scale(0.98);
 }
 .login-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 .login-btn:focus-visible {
@@ -205,6 +233,6 @@
 @media (max-width: 480px) {
   .login-card {
     padding: 2rem 1.5rem;
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-xl);
   }
 }
