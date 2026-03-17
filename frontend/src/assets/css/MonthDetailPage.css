@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════
-   Month Detail Page — Transactions with Glass Design
+   Month Detail Page — Transactions, Clean Design
    ══════════════════════════════════════════════════════════════ */
 
 .month-detail-page {}
@@ -30,20 +30,18 @@
 }
 .inline-edit input {
   width: 140px;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-lg);
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid #e9edf4;
+  border-radius: var(--radius-xl);
   font-size: 0.9rem;
   outline: none;
-  background: var(--glass-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: #fafcff;
   color: var(--color-text);
-  transition: all var(--transition-base);
+  transition: all var(--transition-fast);
 }
 .inline-edit input:focus {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px var(--color-primary-light), var(--shadow-glow-sm);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
 }
 
 /* ── Transactions section ──────────────────────────────────── */
@@ -51,27 +49,35 @@
   margin-top: var(--space-8);
 }
 .month-detail-transactions h2 {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   color: var(--color-dark);
   margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ── Transaction Form ──────────────────────────────────────── */
 .transaction-form .transaction-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  display: flex;
+  gap: 1.8rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.transaction-form .transaction-form-row .form-field {
+  flex: 1 1 200px;
 }
 
 .transaction-form-actions {
   display: flex;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  justify-content: flex-end;
+  border-top: 1px solid var(--color-border);
+  padding-top: 2rem;
 }
 
-/* ── Transaction List ──────────────────────────────────────── */
+/* ── Transaction List (legacy support) ─────────────────────── */
 .transaction-list {
   display: flex;
   flex-direction: column;
@@ -81,19 +87,16 @@
 .transaction-item {
   display: flex;
   flex-direction: column;
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  padding: 0.85rem 1.1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-base);
 }
 .transaction-item:hover {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-md), var(--shadow-glow-sm);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .transaction-main-row {
@@ -120,26 +123,26 @@
 }
 
 .transaction-date {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--color-muted);
   white-space: nowrap;
-  font-weight: 500;
+  font-weight: 400;
 }
 
 .transaction-desc {
   font-weight: 600;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .transaction-category {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--color-muted);
-  background: var(--gradient-primary-soft);
-  padding: 0.12rem 0.5rem;
+  color: #6d28d9;
+  background: #f5f3ff;
+  padding: 0.2rem 0.8rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
 }
@@ -152,8 +155,8 @@
 }
 
 .transaction-amount {
-  font-weight: 800;
-  font-size: 0.9rem;
+  font-weight: 700;
+  font-size: 1rem;
   white-space: nowrap;
 }
 .transaction-amount.expense { color: var(--color-error); }
@@ -170,51 +173,51 @@
 }
 
 .badge-unexpected {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, #F59E0B 0%, #EF4444 100%);
-  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #92400e;
+  background: var(--color-warning-light);
+  padding: 0.2rem 0.8rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
 }
 
 .badge-unsettled {
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, #EF4444 0%, #EC4899 100%);
-  padding: 0.12rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #b91c1c;
+  background: var(--color-error-light);
+  padding: 0.2rem 0.8rem;
   border-radius: var(--radius-full);
   white-space: nowrap;
 }
 
 /* ── Settle Form ─────────────────────────────────────────────── */
 .settle-form {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--color-warning);
-  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-warning);
+  border-radius: var(--radius-3xl);
   padding: var(--space-6);
   margin-bottom: var(--space-5);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
 }
 .settle-form h3 {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   margin-bottom: var(--space-3);
+  color: var(--color-dark);
 }
 .settle-info {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   margin-bottom: var(--space-4);
   color: var(--color-muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 .settle-form-row {
   display: flex;
   align-items: flex-end;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 .settle-form-row .form-field {
   flex: 1;
@@ -231,6 +234,7 @@
     grid-template-columns: 1fr;
   }
   .transaction-form .transaction-form-row {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 1rem;
   }
 }
