@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemdash · Nouvel objectif</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATÉRAL (identique) -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-bullseye"></i> <span>Cemdash</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+                    <li><i class="fas fa-box"></i> Product</li>
+                    <li><i class="fas fa-shopping-cart"></i> Order</li>
+                    <li><i class="fas fa-users"></i> Customer</li>
+                    <li><i class="fas fa-envelope"></i> Message</li>
+                    <li><i class="fas fa-chart-line"></i> Report & Analytics</li>
+                    <li><i class="fas fa-paper-plane"></i> Email</li>
+                    <li><i class="fas fa-plug"></i> Integration</li>
+                    <li class="active"><i class="fas fa-flag-checkered"></i> Objectifs</li>
+                    <li><i class="fas fa-life-ring"></i> Help Center</li>
+                    <li><i class="fas fa-star"></i> Feedback</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-tag">
+                <i class="fas fa-user-circle"></i> Mikolin Stavana
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- En-tête -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Objectifs financiers</h1>
+                    <p class="breadcrumb"><i class="fas fa-flag-checkered"></i> Créer un nouvel objectif</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-search"></i>
+                    <div class="avatar">GS</div>
+                </div>
+            </header>
+
+            <!-- FORMULAIRE DE CRÉATION D'OBJECTIF -->
+            <div class="goal-card">
+                <!-- Bouton retour et titre -->
+                <div class="goal-header">
+                    <h2><i class="fas fa-plus-circle"></i> Nouvel objectif</h2>
+                    <button class="btn-back" onclick="history.back()"><i class="fas fa-arrow-left"></i> Retour</button>
+                </div>
+
+                <!-- Message d'erreur -->
+                <div class="error-message" id="goalError" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i> Impossible de créer l'objectif. Vérifiez tous les champs.
+                </div>
+
+                <!-- Formulaire -->
+                <form id="addGoalForm">
+                    <div class="goal-form-row">
+                        <div class="goal-form-group">
+                            <label for="goalName"><i class="fas fa-bullseye"></i> Nom de l'objectif <span class="required">*</span></label>
+                            <input type="text" id="goalName" placeholder="ex: Dream House, Voyage, etc." value="Maison de rêve">
+                        </div>
+                        <div class="goal-form-group">
+                            <label for="goalCategory"><i class="fas fa-tag"></i> Catégorie</label>
+                            <select id="goalCategory">
+                                <option value="savings">Épargne</option>
+                                <option value="investment">Investissement</option>
+                                <option value="purchase">Achat important</option>
+                                <option value="travel">Voyage</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="goal-form-row">
+                        <div class="goal-form-group">
+                            <label for="goalTarget"><i class="fas fa-coins"></i> Montant cible (€) <span class="required">*</span></label>
+                            <input type="number" id="goalTarget" placeholder="ex: 50000" value="80500">
+                        </div>
+                    </div>
+
+                    <div class="goal-form-row">
+                        <div class="goal-form-group">
+                            <label for="goalDate"><i class="far fa-calendar"></i> Date cible <span class="required">*</span></label>
+                            <input type="date" id="goalDate" value="2025-12-31">
+                        </div>
+                        <div class="goal-form-group">
+                            <label for="goalPriority"><i class="fas fa-flag"></i> Priorité</label>
+                            <select id="goalPriority">
+                                <option value="high">Haute</option>
+                                <option value="medium" selected>Moyenne</option>
+                                <option value="low">Basse</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Barre de progression aperçu -->
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" style="width: 65%;"></div>
+                    </div>
+                    <p style="text-align: right; font-size: 0.85rem; color: #64748b; margin-top: 5px;">
+                        <i class="fas fa-chart-pie"></i> Progression estimée : 65%
+                    </p>
+
+                    <!-- Boutons d'action -->
+                    <div class="goal-actions">
+                        <button type="reset" class="btn-goal-secondary"><i class="fas fa-undo-alt"></i> Effacer</button>
+                        <button type="submit" class="btn-goal-primary"><i class="fas fa-save"></i> Créer l'objectif</button>
+                    </div>
+                </form>
+
+                <!-- Aperçu des objectifs existants (inspiration des maquettes) -->
+                <div class="goals-preview">
+                    <h4><i class="fas fa-history"></i> Objectifs en cours</h4>
+                    
+                    <div class="goal-preview-item">
+                        <div class="goal-preview-info">
+                            <h5>Dream House <span class="category-badge badge-savings">Épargne</span></h5>
+                            <p><i class="far fa-calendar"></i> Déc 2025 · Priorité Haute</p>
+                        </div>
+                        <div class="goal-preview-progress">
+                            <strong>$52,720 <span style="font-size:0.8rem; color:#94a3b8;">/ $80,500</span></strong>
+                            <span>65% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="goal-preview-item">
+                        <div class="goal-preview-info">
+                            <h5>Holiday <span class="category-badge badge-purchase">Voyage</span></h5>
+                            <p><i class="far fa-calendar"></i> Juin 2025 · Priorité Moyenne</p>
+                        </div>
+                        <div class="goal-preview-progress">
+                            <strong>$12,072 <span style="font-size:0.8rem; color:#94a3b8;">/ $20,000</span></strong>
+                            <span>60% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="goal-preview-item">
+                        <div class="goal-preview-info">
+                            <h5>Nouvelle voiture <span class="category-badge badge-investment">Achat</span></h5>
+                            <p><i class="far fa-calendar"></i> Mars 2025 · Priorité Basse</p>
+                        </div>
+                        <div class="goal-preview-progress">
+                            <strong>$8,500 <span style="font-size:0.8rem; color:#94a3b8;">/ $25,000</span></strong>
+                            <span>34% <i class="fas fa-arrow-up"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget inspiration "Savings" -->
+            <div class="dashboard-mini">
+                <div class="stat-blocks">
+                    <div class="stat">
+                        <span>Épargne totale</span>
+                        <strong>$64,792</strong>
+                        <small style="color:#22c55e;"><i class="fas fa-arrow-up"></i> +12%</small>
+                    </div>
+                    <div class="stat">
+                        <span>Objectifs atteints</span>
+                        <strong>3/8</strong>
+                        <small style="color:#f59e0b;">37% complétés</small>
+                    </div>
+                    <div class="stat">
+                        <span>Prochain objectif</span>
+                        <strong>Holiday</strong>
+                        <small>dans 2 mois</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script pour la gestion d'erreur -->
+    <script>
+        const goalForm = document.getElementById('addGoalForm');
+        const goalError = document.getElementById('goalError');
+
+        goalForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Récupération des champs obligatoires
+            const goalName = document.getElementById('goalName').value.trim();
+            const goalTarget = document.getElementById('goalTarget').value.trim();
+            const goalDate = document.getElementById('goalDate').value;
+
+            // Vérification simple
+            if (!goalName || !goalTarget || !goalDate) {
+                goalError.style.display = 'flex';
+                setTimeout(() => {
+                    goalError.style.display = 'none';
+                }, 4000);
+            } else {
+                alert('Objectif créé avec succès ! (démo)');
+                goalError.style.display = 'none';
+            }
+        });
+
+        // Cacher l'erreur au reset
+        goalForm.addEventListener('reset', () => {
+            goalError.style.display = 'none';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemdash · Détail du mois</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-calendar-alt"></i> <span>Cemdash</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+                    <li><i class="fas fa-box"></i> Product</li>
+                    <li><i class="fas fa-shopping-cart"></i> Order</li>
+                    <li><i class="fas fa-users"></i> Customer</li>
+                    <li><i class="fas fa-calendar-check"></i> Événements</li>
+                    <li><i class="fas fa-file-invoice"></i> Charges fixes</li>
+                    <li><i class="fas fa-tags"></i> Catégories</li>
+                    <li class="active"><i class="fas fa-calendar-alt"></i> Mois</li>
+                    <li><i class="fas fa-flag-checkered"></i> Objectifs</li>
+                    <li><i class="fas fa-life-ring"></i> Help Center</li>
+                    <li><i class="fas fa-star"></i> Feedback</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-tag">
+                <i class="fas fa-user-circle"></i> Mikolin Stavana
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- En-tête -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Détail du mois</h1>
+                    <p class="breadcrumb"><i class="fas fa-calendar-alt"></i> Octobre 2025</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-search"></i>
+                    <div class="avatar">GS</div>
+                </div>
+            </header>
+
+            <!-- Message d'erreur de chargement -->
+            <div class="loading-error" id="loadingError" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i> Impossible de charger les données du mois. Veuillez réessayer.
+            </div>
+
+            <!-- Conteneur principal -->
+            <div class="month-detail-container">
+                <!-- En-tête du mois -->
+                <div class="month-detail-header">
+                    <div class="month-title">
+                        <h2><i class="fas fa-calendar-alt"></i> Octobre 2025</h2>
+                        <span class="month-badge">En cours</span>
+                    </div>
+                    <div class="month-actions">
+                        <a href="months.html" class="btn-back-month">
+                            <i class="fas fa-arrow-left"></i> Retour
+                        </a>
+                        <button class="btn-export-pdf" id="exportPdfBtn">
+                            <i class="fas fa-file-pdf"></i> Exporter PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cartes de résumé -->
+                <div class="month-summary-cards">
+                    <div class="summary-card-large income">
+                        <h4><i class="fas fa-arrow-down"></i> Revenu total</h4>
+                        <div class="amount-large" id="totalIncome">$8,910.34</div>
+                        <span class="trend-badge trend-up"><i class="fas fa-arrow-up"></i> +12% vs sep.</span>
+                    </div>
+                    <div class="summary-card-large expense">
+                        <h4><i class="fas fa-arrow-up"></i> Dépenses totales</h4>
+                        <div class="amount-large" id="totalExpense">$4,827.92</div>
+                        <span class="trend-badge trend-down"><i class="fas fa-arrow-down"></i> -9% vs sep.</span>
+                    </div>
+                    <div class="summary-card-large balance">
+                        <h4><i class="fas fa-chart-line"></i> Solde</h4>
+                        <div class="amount-large" id="totalBalance">$4,082.42</div>
+                        <span class="trend-badge trend-up"><i class="fas fa-arrow-up"></i> +$520 vs sep.</span>
+                    </div>
+                </div>
+
+                <!-- Formulaire d'édition du revenu (caché par défaut) -->
+                <div class="income-edit-form" id="incomeEditForm" style="display: none;">
+                    <div class="income-edit-field">
+                        <label><i class="fas fa-arrow-down"></i> Revenu du mois ($)</label>
+                        <input type="number" id="editIncomeAmount" value="8910.34" step="0.01">
+                    </div>
+                    <div class="income-edit-actions">
+                        <button class="btn-save-charge" onclick="saveIncome()">Enregistrer</button>
+                        <button class="btn-cancel-charge" onclick="cancelIncomeEdit()">Annuler</button>
+                    </div>
+                </div>
+
+                <!-- Tabs transactions -->
+                <div class="transactions-tabs">
+                    <button class="transaction-tab active" id="tabAll"><i class="fas fa-list"></i> Toutes (12)</button>
+                    <button class="transaction-tab" id="tabIncome"><i class="fas fa-arrow-down"></i> Revenus (3)</button>
+                    <button class="transaction-tab" id="tabExpense"><i class="fas fa-arrow-up"></i> Dépenses (9)</button>
+                </div>
+
+                <!-- Barre d'outils transactions -->
+                <div class="transactions-toolbar">
+                    <div class="transactions-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchTransaction" placeholder="Rechercher une transaction...">
+                        <button id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <button class="btn-add-transaction" id="showAddTransactionForm">
+                        <i class="fas fa-plus-circle"></i> Nouvelle transaction
+                    </button>
+                </div>
+
+                <!-- Formulaire d'ajout/modification de transaction -->
+                <div class="transaction-form-container" id="transactionForm" style="display: none;">
+                    <div class="transaction-form-title">
+                        <h3><i class="fas fa-plus-circle"></i> <span id="transactionFormTitle">Ajouter une transaction</span></h3>
+                        <button class="close-form" id="closeTransactionForm"><i class="fas fa-times"></i></button>
+                    </div>
+                    
+                    <form id="transactionFormElement">
+                        <input type="hidden" id="transactionId" value="">
+                        
+                        <div class="transaction-form-grid">
+                            <div class="transaction-form-field">
+                                <label><i class="fas fa-tag"></i> Libellé *</label>
+                                <input type="text" id="transactionLabel" placeholder="ex: Salaire, Loyer..." value="Salaire">
+                            </div>
+                            
+                            <div class="transaction-form-field">
+                                <label><i class="fas fa-dollar-sign"></i> Montant *</label>
+                                <input type="number" id="transactionAmount" placeholder="0.00" value="2500.00" step="0.01">
+                            </div>
+                            
+                            <div class="transaction-form-field">
+                                <label><i class="fas fa-exchange-alt"></i> Type *</label>
+                                <select id="transactionType">
+                                    <option value="income" selected>Revenu</option>
+                                    <option value="expense">Dépense</option>
+                                </select>
+                            </div>
+                            
+                            <div class="transaction-form-field">
+                                <label><i class="fas fa-folder"></i> Catégorie</label>
+                                <select id="transactionCategory">
+                                    <option value="Salaire" selected>Salaire</option>
+                                    <option value="Freelance">Freelance</option>
+                                    <option value="Abonnement">Abonnement</option>
+                                    <option value="Logement">Logement</option>
+                                    <option value="Alimentation">Alimentation</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Loisirs">Loisirs</option>
+                                </select>
+                            </div>
+                            
+                            <div class="transaction-form-field">
+                                <label><i class="fas fa-calendar"></i> Date *</label>
+                                <input type="date" id="transactionDate" value="2025-10-15">
+                            </div>
+                            
+                            <div class="transaction-form-field">
+                                <label><i class="fas fa-credit-card"></i> Mode de paiement</label>
+                                <select id="transactionPayment">
+                                    <option value="Carte">Carte</option>
+                                    <option value="Espèces">Espèces</option>
+                                    <option value="Virement">Virement</option>
+                                    <option value="Prélèvement">Prélèvement</option>
+                                </select>
+                            </div>
+                            
+                            <div class="transaction-form-field full-width">
+                                <label><i class="fas fa-align-left"></i> Description</label>
+                                <textarea id="transactionDescription" rows="2"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1rem;">
+                            <button type="button" class="btn-cancel-charge" id="cancelTransactionForm">Annuler</button>
+                            <button type="submit" class="btn-save-charge">Enregistrer</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Tableau des transactions -->
+                <div class="transactions-table-container">
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Libellé</th>
+                                <th>Catégorie</th>
+                                <th>Date</th>
+                                <th>Montant</th>
+                                <th>Paiement</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsList">
+                            <!-- Généré par JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Résumé par catégorie -->
+                <div class="category-summary">
+                    <h3><i class="fas fa-chart-pie"></i> Dépenses par catégorie</h3>
+                    <div class="category-bars" id="categoryBars">
+                        <!-- Généré par JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script pour la gestion des transactions -->
+    <script>
+        // Données simulées du mois
+        const monthData = {
+            id: 10,
+            name: 'Octobre',
+            year: 2025,
+            income: 8910.34,
+            expense: 4827.92,
+            balance: 4082.42,
+            status: 'current'
+        };
+
+        // Données simulées des transactions
+        let transactionsData = [
+            {
+                id: 1,
+                label: 'Salaire',
+                amount: 4250.00,
+                type: 'income',
+                category: 'Salaire',
+                date: '2025-10-05',
+                payment: 'Virement',
+                description: 'Salaire mensuel'
+            },
+            {
+                id: 2,
+                label: 'Freelance',
+                amount: 1250.00,
+                type: 'income',
+                category: 'Freelance',
+                date: '2025-10-12',
+                payment: 'Virement',
+                description: 'Mission développement'
+            },
+            {
+                id: 3,
+                label: 'Dividendes',
+                amount: 3410.34,
+                type: 'income',
+                category: 'Investissement',
+                date: '2025-10-20',
+                payment: 'Virement',
+                description: 'Dividendes trimestriels'
+            },
+            {
+                id: 4,
+                label: 'Loyer',
+                amount: 1200.00,
+                type: 'expense',
+                category: 'Logement',
+                date: '2025-10-05',
+                payment: 'Prélèvement',
+                description: 'Loyer appartement'
+            },
+            {
+                id: 5,
+                label: 'Électricité',
+                amount: 85.50,
+                type: 'expense',
+                category: 'Facture',
+                date: '2025-10-10',
+                payment: 'Prélèvement',
+                description: 'EDF'
+            },
+            {
+                id: 6,
+                label: 'Internet',
+                amount: 49.99,
+                type: 'expense',
+                category: 'Facture',
+                date: '2025-10-12',
+                payment: 'Carte',
+                description: 'Fibre optique'
+            },
+            {
+                id: 7,
+                label: 'Dribbble',
+                amount: 45.00,
+                type: 'expense',
+                category: 'Abonnement',
+                date: '2025-10-15',
+                payment: 'Carte',
+                description: 'Abonnement mensuel'
+            },
+            {
+                id: 8,
+                label: 'iCloud',
+                amount: 56.90,
+                type: 'expense',
+                category: 'Abonnement',
+                date: '2025-10-16',
+                payment: 'Carte',
+                description: 'Stockage cloud'
+            },
+            {
+                id: 9,
+                label: 'Spotify',
+                amount: 32.12,
+                type: 'expense',
+                category: 'Abonnement',
+                date: '2025-10-16',
+                payment: 'Carte',
+                description: 'Musique'
+            },
+            {
+                id: 10,
+                label: 'Figma',
+                amount: 75.00,
+                type: 'expense',
+                category: 'Abonnement',
+                date: '2025-10-17',
+                payment: 'Carte',
+                description: 'Design'
+            },
+            {
+                id: 11,
+                label: 'Supermarché',
+                amount: 156.80,
+                type: 'expense',
+                category: 'Alimentation',
+                date: '2025-10-18',
+                payment: 'Carte',
+                description: 'Courses'
+            },
+            {
+                id: 12,
+                label: 'Restaurant',
+                amount: 45.60,
+                type: 'expense',
+                category: 'Alimentation',
+                date: '2025-10-22',
+                payment: 'Carte',
+                description: 'Dîner'
+            }
+        ];
+
+        // Variables globales
+        let currentTab = 'all';
+        let searchTerm = '';
+        let editingTransactionId = null;
+        let isEditingIncome = false;
+
+        // Éléments du DOM
+        const transactionsList = document.getElementById('transactionsList');
+        const categoryBars = document.getElementById('categoryBars');
+        const loadingError = document.getElementById('loadingError');
+        const totalIncomeEl = document.getElementById('totalIncome');
+        const totalExpenseEl = document.getElementById('totalExpense');
+        const totalBalanceEl = document.getElementById('totalBalance');
+        const incomeEditForm = document.getElementById('incomeEditForm');
+        const transactionForm = document.getElementById('transactionForm');
+        const transactionFormTitle = document.getElementById('transactionFormTitle');
+
+        // Mettre à jour les résumés
+        function updateSummaries() {
+            const totalIncome = transactionsData
+                .filter(t => t.type === 'income')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const totalExpense = transactionsData
+                .filter(t => t.type === 'expense')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            monthData.income = totalIncome;
+            monthData.expense = totalExpense;
+            monthData.balance = totalIncome - totalExpense;
+            
+            totalIncomeEl.textContent = `$${totalIncome.toFixed(2)}`;
+            totalExpenseEl.textContent = `$${totalExpense.toFixed(2)}`;
+            totalBalanceEl.textContent = `$${monthData.balance.toFixed(2)}`;
+        }
+
+        // Afficher les transactions
+        function renderTransactions() {
+            // Filtrer les transactions
+            let filtered = [...transactionsData];
+            
+            // Filtre par tab
+            if (currentTab !== 'all') {
+                filtered = filtered.filter(t => t.type === currentTab);
+            }
+            
+            // Filtre par recherche
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(t => 
+                    t.label.toLowerCase().includes(term) ||
+                    t.category.toLowerCase().includes(term) ||
+                    t.description.toLowerCase().includes(term)
+                );
+            }
+            
+            // Trier par date (plus récent d'abord)
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (filtered.length === 0) {
+                transactionsList.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 2rem; color: #94a3b8;">
+                            Aucune transaction trouvée
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            filtered.forEach(transaction => {
+                const typeClass = transaction.type === 'income' ? 'type-income' : 'type-expense';
+                const typeIcon = transaction.type === 'income' ? 'fa-arrow-down' : 'fa-arrow-up';
+                const amountClass = transaction.type === 'income' ? 'amount-income' : 'amount-expense';
+                
+                html += `
+                    <tr>
+                        <td>
+                            <div class="transaction-type-icon ${typeClass}">
+                                <i class="fas ${typeIcon}"></i>
+                            </div>
+                        </td>
+                        <td>
+                            <strong>${transaction.label}</strong>
+                            <br><small style="color: #64748b;">${transaction.description}</small>
+                        </td>
+                        <td><span class="transaction-category">${transaction.category}</span></td>
+                        <td>${new Date(transaction.date).toLocaleDateString('fr-FR')}</td>
+                        <td class="transaction-amount ${amountClass}">
+                            ${transaction.type === 'income' ? '+' : '-'}$${transaction.amount.toFixed(2)}
+                        </td>
+                        <td>${transaction.payment}</td>
+                        <td>
+                            <div class="transaction-actions">
+                                <button class="transaction-action-btn" onclick="editTransaction(${transaction.id})" title="Modifier">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="transaction-action-btn delete" onclick="deleteTransaction(${transaction.id})" title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            transactionsList.innerHTML = html;
+            updateSummaries();
+            renderCategorySummary();
+        }
+
+        // Afficher le résumé par catégorie
+        function renderCategorySummary() {
+            const expenses = transactionsData.filter(t => t.type === 'expense');
+            const totalExpense = expenses.reduce((sum, t) => sum + t.amount, 0);
+            
+            // Grouper par catégorie
+            const categories = {};
+            expenses.forEach(expense => {
+                if (!categories[expense.category]) {
+                    categories[expense.category] = 0;
+                }
+                categories[expense.category] += expense.amount;
+            });
+            
+            // Trier par montant décroissant
+            const sortedCategories = Object.entries(categories)
+                .sort((a, b) => b[1] - a[1]);
+            
+            let html = '';
+            sortedCategories.forEach(([category, amount]) => {
+                const percentage = (amount / totalExpense * 100).toFixed(1);
+                
+                html += `
+                    <div class="category-bar-item">
+                        <span class="category-bar-label">${category}</span>
+                        <div class="category-bar-progress">
+                            <div class="category-bar-fill" style="width: ${percentage}%"></div>
+                        </div>
+                        <span class="category-bar-value">$${amount.toFixed(2)} (${percentage}%)</span>
+                    </div>
+                `;
+            });
+            
+            categoryBars.innerHTML = html;
+        }
+
+        // Gestion du formulaire de transaction
+        document.getElementById('showAddTransactionForm').addEventListener('click', () => {
+            editingTransactionId = null;
+            transactionFormTitle.innerHTML = '<i class="fas fa-plus-circle"></i> Ajouter une transaction';
+            document.getElementById('transactionId').value = '';
+            document.getElementById('transactionLabel').value = '';
+            document.getElementById('transactionAmount').value = '';
+            document.getElementById('transactionType').value = 'expense';
+            document.getElementById('transactionCategory').value = 'Alimentation';
+            document.getElementById('transactionDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('transactionPayment').value = 'Carte';
+            document.getElementById('transactionDescription').value = '';
+            transactionForm.style.display = 'block';
+        });
+
+        function closeTransactionForm() {
+            transactionForm.style.display = 'none';
+            editingTransactionId = null;
+        }
+
+        document.getElementById('closeTransactionForm').addEventListener('click', closeTransactionForm);
+        document.getElementById('cancelTransactionForm').addEventListener('click', closeTransactionForm);
+
+        // Sauvegarde de la transaction
+        document.getElementById('transactionFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const transactionData = {
+                id: editingTransactionId || Date.now(),
+                label: document.getElementById('transactionLabel').value,
+                amount: parseFloat(document.getElementById('transactionAmount').value),
+                type: document.getElementById('transactionType').value,
+                category: document.getElementById('transactionCategory').value,
+                date: document.getElementById('transactionDate').value,
+                payment: document.getElementById('transactionPayment').value,
+                description: document.getElementById('transactionDescription').value
+            };
+            
+            if (editingTransactionId) {
+                // Modification
+                const index = transactionsData.findIndex(t => t.id === editingTransactionId);
+                if (index !== -1) {
+                    transactionsData[index] = transactionData;
+                }
+            } else {
+                // Ajout
+                transactionsData.push(transactionData);
+            }
+            
+            closeTransactionForm();
+            renderTransactions();
+        });
+
+        // Édition d'une transaction
+        window.editTransaction = function(id) {
+            const transaction = transactionsData.find(t => t.id === id);
+            if (transaction) {
+                editingTransactionId = id;
+                transactionFormTitle.innerHTML = '<i class="fas fa-edit"></i> Modifier la transaction';
+                document.getElementById('transactionId').value = transaction.id;
+                document.getElementById('transactionLabel').value = transaction.label;
+                document.getElementById('transactionAmount').value = transaction.amount;
+                document.getElementById('transactionType').value = transaction.type;
+                document.getElementById('transactionCategory').value = transaction.category;
+                document.getElementById('transactionDate').value = transaction.date;
+                document.getElementById('transactionPayment').value = transaction.payment;
+                document.getElementById('transactionDescription').value = transaction.description;
+                transactionForm.style.display = 'block';
+            }
+        };
+
+        // Suppression d'une transaction
+        window.deleteTransaction = function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette transaction ?')) {
+                transactionsData = transactionsData.filter(t => t.id !== id);
+                renderTransactions();
+            }
+        };
+
+        // Gestion de l'édition du revenu
+        window.editIncome = function() {
+            isEditingIncome = true;
+            document.getElementById('editIncomeAmount').value = monthData.income;
+            incomeEditForm.style.display = 'flex';
+        };
+
+        window.saveIncome = function() {
+            const newIncome = parseFloat(document.getElementById('editIncomeAmount').value);
+            const diff = newIncome - monthData.income;
+            
+            if (diff !== 0) {
+                // Ajouter une transaction de type "Ajustement"
+                transactionsData.push({
+                    id: Date.now(),
+                    label: 'Ajustement revenu',
+                    amount: Math.abs(diff),
+                    type: diff > 0 ? 'income' : 'expense',
+                    category: 'Ajustement',
+                    date: new Date().toISOString().split('T')[0],
+                    payment: 'Manuel',
+                    description: 'Ajustement manuel du revenu'
+                });
+            }
+            
+            incomeEditForm.style.display = 'none';
+            isEditingIncome = false;
+            renderTransactions();
+        };
+
+        window.cancelIncomeEdit = function() {
+            incomeEditForm.style.display = 'none';
+            isEditingIncome = false;
+        };
+
+        // Ajouter un bouton d'édition du revenu dans l'en-tête
+        document.querySelector('.summary-card-large.income').innerHTML += `
+            <button class="btn-edit" style="position: absolute; top: 1rem; right: 1rem;" onclick="editIncome()">
+                <i class="fas fa-edit"></i>
+            </button>
+        `;
+
+        // Gestion des tabs
+        document.getElementById('tabAll').addEventListener('click', () => {
+            document.querySelectorAll('.transaction-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tabAll').classList.add('active');
+            currentTab = 'all';
+            renderTransactions();
+        });
+
+        document.getElementById('tabIncome').addEventListener('click', () => {
+            document.querySelectorAll('.transaction-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tabIncome').classList.add('active');
+            currentTab = 'income';
+            renderTransactions();
+        });
+
+        document.getElementById('tabExpense').addEventListener('click', () => {
+            document.querySelectorAll('.transaction-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('tabExpense').classList.add('active');
+            currentTab = 'expense';
+            renderTransactions();
+        });
+
+        // Gestion de la recherche
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            searchTerm = document.getElementById('searchTransaction').value;
+            renderTransactions();
+        });
+
+        document.getElementById('searchTransaction').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchTerm = e.target.value;
+                renderTransactions();
+            }
+        });
+
+        // Export PDF
+        document.getElementById('exportPdfBtn').addEventListener('click', () => {
+            alert('Export PDF du mois d\'Octobre 2025');
+        });
+
+        // Simuler une erreur de chargement (démo)
+        // setTimeout(() => {
+        //     loadingError.style.display = 'flex';
+        // }, 2000);
+
+        // Initialisation
+        renderTransactions();
+    </script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemdash · Gestion des catégories</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATÉRAL (identique) -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-tags"></i> <span>Cemdash</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+                    <li><i class="fas fa-box"></i> Product</li>
+                    <li><i class="fas fa-shopping-cart"></i> Order</li>
+                    <li><i class="fas fa-users"></i> Customer</li>
+                    <li><i class="fas fa-calendar-check"></i> Événements</li>
+                    <li><i class="fas fa-file-invoice"></i> Billing</li>
+                    <li class="active"><i class="fas fa-tags"></i> Catégories</li>
+                    <li><i class="fas fa-paper-plane"></i> Email</li>
+                    <li><i class="fas fa-plug"></i> Integration</li>
+                    <li><i class="fas fa-flag-checkered"></i> Objectifs</li>
+                    <li><i class="fas fa-life-ring"></i> Help Center</li>
+                    <li><i class="fas fa-star"></i> Feedback</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-tag">
+                <i class="fas fa-user-circle"></i> Mikolin Stavana
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- En-tête -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Catégories</h1>
+                    <p class="breadcrumb"><i class="fas fa-tags"></i> Gérer vos catégories</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-search"></i>
+                    <div class="avatar">GS</div>
+                </div>
+            </header>
+
+            <!-- Message d'erreur de chargement (simulé) -->
+            <div class="loading-error" id="loadingError" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i> Impossible de charger les catégories. Veuillez réessayer.
+            </div>
+
+            <!-- Liste des catégories -->
+            <div class="categories-list-container">
+                <!-- En-tête avec bouton nouvelle catégorie -->
+                <div class="categories-header">
+                    <h2><i class="fas fa-list"></i> Toutes les catégories</h2>
+                    <a href="add-category.html" class="btn-new-category">
+                        <i class="fas fa-plus-circle"></i> Nouvelle catégorie
+                    </a>
+                </div>
+
+                <!-- Barre d'outils -->
+                <div class="categories-toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Rechercher une catégorie..." value="abonnement">
+                        <button id="searchBtn">Rechercher</button>
+                    </div>
+                    <div class="filter-tabs">
+                        <span class="filter-tab active" data-filter="all">Toutes</span>
+                        <span class="filter-tab" data-filter="expense">Dépenses</span>
+                        <span class="filter-tab" data-filter="income">Revenus</span>
+                        <span class="filter-tab" data-filter="both">Les deux</span>
+                    </div>
+                </div>
+
+                <!-- Statistiques rapides -->
+                <div class="categories-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-tags"></i></div>
+                        <div class="stat-info">
+                            <h4>12</h4>
+                            <p>Total catégories</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-arrow-up"></i></div>
+                        <div class="stat-info">
+                            <h4>8</h4>
+                            <p>Catégories dépenses</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-arrow-down"></i></div>
+                        <div class="stat-info">
+                            <h4>3</h4>
+                            <p>Catégories revenus</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="stat-info">
+                            <h4>$3,245</h4>
+                            <p>Budget total/mois</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grille des catégories -->
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Les catégories seront injectées dynamiquement ici -->
+                </div>
+
+                <!-- État vide (caché par défaut) -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-tags"></i>
+                    <h3>Aucune catégorie trouvée</h3>
+                    <p>Commencez par créer votre première catégorie</p>
+                    <a href="add-category.html" class="btn-new-category" style="display: inline-flex;">
+                        <i class="fas fa-plus-circle"></i> Nouvelle catégorie
+                    </a>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <span class="page-item"><i class="fas fa-chevron-left"></i></span>
+                    <span class="page-item active">1</span>
+                    <span class="page-item">2</span>
+                    <span class="page-item">3</span>
+                    <span class="page-dots">...</span>
+                    <span class="page-item">8</span>
+                    <span class="page-item"><i class="fas fa-chevron-right"></i></span>
+                </div>
+            </div>
+
+            <!-- Graphique d'utilisation des catégories -->
+            <div class="dashboard-mini">
+                <h3 style="margin-bottom: 1rem; font-size: 1.1rem;">
+                    <i class="fas fa-chart-pie"></i> Répartition du budget par catégorie
+                </h3>
+                
+                <div class="category-distribution">
+                    <div class="distribution-bar">
+                        <div class="distribution-segment" style="background: #8b5cf6; width: 25%;">Abonnements 25%</div>
+                        <div class="distribution-segment" style="background: #10b981; width: 20%;">Logement 20%</div>
+                        <div class="distribution-segment" style="background: #f59e0b; width: 18%;">Alimentation 18%</div>
+                        <div class="distribution-segment" style="background: #ef4444; width: 12%;">Transport 12%</div>
+                        <div class="distribution-segment" style="background: #3b82f6; width: 15%;">Travail 15%</div>
+                        <div class="distribution-segment" style="background: #ec4899; width: 10%;">Loisirs 10%</div>
+                    </div>
+                    
+                    <div class="distribution-legend">
+                        <div class="legend-item"><span class="legend-color" style="background: #8b5cf6;"></span> Abonnements (25%)</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #10b981;"></span> Logement (20%)</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #f59e0b;"></span> Alimentation (18%)</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #ef4444;"></span> Transport (12%)</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #3b82f6;"></span> Travail (15%)</div>
+                        <div class="legend-item"><span class="legend-color" style="background: #ec4899;"></span> Loisirs (10%)</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script pour la gestion des catégories -->
+    <script>
+        // Données simulées des catégories
+        const categoriesData = [
+            {
+                id: 1,
+                name: 'Abonnements',
+                type: 'expense',
+                icon: 'fa-film',
+                color: '#8b5cf6',
+                transactionCount: 8,
+                amount: 324,
+                budget: 400,
+                parent: null
+            },
+            {
+                id: 2,
+                name: 'Logement',
+                type: 'expense',
+                icon: 'fa-home',
+                color: '#10b981',
+                transactionCount: 4,
+                amount: 1450,
+                budget: 1500,
+                parent: null
+            },
+            {
+                id: 3,
+                name: 'Alimentation',
+                type: 'expense',
+                icon: 'fa-utensils',
+                color: '#f59e0b',
+                transactionCount: 12,
+                amount: 520,
+                budget: 600,
+                parent: null
+            },
+            {
+                id: 4,
+                name: 'Transport',
+                type: 'expense',
+                icon: 'fa-car',
+                color: '#ef4444',
+                transactionCount: 6,
+                amount: 210,
+                budget: 250,
+                parent: null
+            },
+            {
+                id: 5,
+                name: 'Travail',
+                type: 'both',
+                icon: 'fa-briefcase',
+                color: '#3b82f6',
+                transactionCount: 3,
+                amount: 180,
+                budget: 200,
+                parent: null
+            },
+            {
+                id: 6,
+                name: 'Loisirs',
+                type: 'expense',
+                icon: 'fa-heart',
+                color: '#ec4899',
+                transactionCount: 5,
+                amount: 150,
+                budget: 200,
+                parent: null
+            },
+            {
+                id: 7,
+                name: 'Salaire',
+                type: 'income',
+                icon: 'fa-money-bill-wave',
+                color: '#06b6d4',
+                transactionCount: 2,
+                amount: 4250,
+                budget: null,
+                parent: null
+            },
+            {
+                id: 8,
+                name: 'Freelance',
+                type: 'income',
+                icon: 'fa-laptop',
+                color: '#14b8a6',
+                transactionCount: 3,
+                amount: 1200,
+                budget: null,
+                parent: null
+            },
+            {
+                id: 9,
+                name: 'Épargne',
+                type: 'both',
+                icon: 'fa-piggy-bank',
+                color: '#84cc16',
+                transactionCount: 2,
+                amount: 500,
+                budget: 500,
+                parent: null
+            }
+        ];
+
+        // Variables globales
+        let currentFilter = 'all';
+        let searchTerm = 'abonnement'; // Valeur initiale pour la démo
+        let editingId = null;
+        let showIconPicker = null;
+
+        // Fonction pour afficher les catégories
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            // Filtrer les catégories
+            let filtered = categoriesData;
+            
+            // Filtre par type
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(c => c.type === currentFilter);
+            }
+            
+            // Filtre par recherche
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(c => 
+                    c.name.toLowerCase().includes(term)
+                );
+            }
+            
+            // Vider la grille
+            grid.innerHTML = '';
+            
+            if (filtered.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            
+            // Afficher chaque catégorie
+            filtered.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'category-card-item';
+                card.dataset.id = category.id;
+                
+                if (editingId === category.id) {
+                    // Mode édition
+                    card.innerHTML = `
+                        <div class="category-edit-form">
+                            <div class="edit-row">
+                                <input type="text" class="edit-input" id="edit-name-${category.id}" value="${category.name}">
+                                <input type="color" class="edit-color-picker" id="edit-color-${category.id}" value="${category.color}">
+                                <div class="edit-icon-selector">
+                                    <div class="edit-icon-button" onclick="toggleIconPicker(${category.id})">
+                                        <i class="fas ${category.icon}"></i>
+                                    </div>
+                                    <div class="edit-icon-dropdown" id="icon-picker-${category.id}" style="display: none;">
+                                        ${generateIconPicker(category.id, category.icon)}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="edit-row">
+                                <select class="edit-input" id="edit-type-${category.id}">
+                                    <option value="expense" ${category.type === 'expense' ? 'selected' : ''}>Dépense</option>
+                                    <option value="income" ${category.type === 'income' ? 'selected' : ''}>Revenu</option>
+                                    <option value="both" ${category.type === 'both' ? 'selected' : ''}>Les deux</option>
+                                </select>
+                                <input type="number" class="edit-input" id="edit-budget-${category.id}" placeholder="Budget" value="${category.budget || ''}">
+                            </div>
+                            <div class="edit-actions">
+                                <button class="btn-save" onclick="saveCategory(${category.id})">Enregistrer</button>
+                                <button class="btn-cancel" onclick="cancelEdit()">Annuler</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Mode visualisation
+                    const progress = category.budget ? Math.round((category.amount / category.budget) * 100) : 0;
+                    
+                    card.innerHTML = `
+                        <div class="category-color-icon" style="background: ${category.color}">
+                            <i class="fas ${category.icon}"></i>
+                        </div>
+                        <div class="category-content">
+                            <div class="category-header-row">
+                                <span class="category-name">${category.name}</span>
+                                <span class="category-badge">${getTypeLabel(category.type)}</span>
+                            </div>
+                            <div class="category-details">
+                                <span><i class="fas fa-exchange-alt"></i> ${category.transactionCount} trans.</span>
+                                <span><i class="fas fa-coins"></i> $${category.amount}/mois</span>
+                                ${category.budget ? `<span><i class="fas fa-chart-line"></i> $${category.budget}</span>` : ''}
+                            </div>
+                            ${category.budget ? `
+                                <div class="category-progress">
+                                    <div class="progress-bar-small">
+                                        <div class="progress-fill" style="width: ${progress}%"></div>
+                                    </div>
+                                    <span class="progress-text">${progress}%</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="category-actions">
+                            <button class="btn-action" onclick="editCategory(${category.id})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-action delete" onclick="deleteCategory(${category.id})"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                }
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Fonction utilitaire pour le label du type
+        function getTypeLabel(type) {
+            switch(type) {
+                case 'expense': return 'Dépense';
+                case 'income': return 'Revenu';
+                case 'both': return 'Mixte';
+                default: return type;
+            }
+        }
+
+        // Générer le sélecteur d'icônes
+        function generateIconPicker(categoryId, selectedIcon) {
+            const icons = [
+                'fa-tag', 'fa-home', 'fa-film', 'fa-utensils', 'fa-car', 
+                'fa-briefcase', 'fa-heart', 'fa-shopping-cart', 'fa-laptop', 
+                'fa-phone', 'fa-gym', 'fa-book', 'fa-plane', 'fa-gift',
+                'fa-piggy-bank', 'fa-money-bill-wave', 'fa-wine-bottle'
+            ];
+            
+            return icons.map(icon => `
+                <div class="edit-icon-option ${icon === selectedIcon ? 'selected' : ''}" 
+                     onclick="selectIcon(${categoryId}, '${icon}')">
+                    <i class="fas ${icon}"></i>
+                </div>
+            `).join('');
+        }
+
+        // Fonctions d'édition
+        window.editCategory = function(id) {
+            editingId = id;
+            renderCategories();
+        };
+
+        window.cancelEdit = function() {
+            editingId = null;
+            renderCategories();
+        };
+
+        window.saveCategory = function(id) {
+            const name = document.getElementById(`edit-name-${id}`).value;
+            const color = document.getElementById(`edit-color-${id}`).value;
+            const type = document.getElementById(`edit-type-${id}`).value;
+            const budget = document.getElementById(`edit-budget-${id}`).value;
+            
+            // Trouver et mettre à jour la catégorie
+            const category = categoriesData.find(c => c.id === id);
+            if (category) {
+                category.name = name;
+                category.color = color;
+                category.type = type;
+                category.budget = budget ? parseFloat(budget) : null;
+                // L'icône est mise à jour via selectIcon
+            }
+            
+            editingId = null;
+            renderCategories();
+        };
+
+        window.deleteCategory = function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette catégorie ?')) {
+                const index = categoriesData.findIndex(c => c.id === id);
+                if (index !== -1) {
+                    categoriesData.splice(index, 1);
+                    renderCategories();
+                }
+            }
+        };
+
+        window.toggleIconPicker = function(id) {
+            const picker = document.getElementById(`icon-picker-${id}`);
+            if (showIconPicker === id) {
+                picker.style.display = 'none';
+                showIconPicker = null;
+            } else {
+                if (showIconPicker) {
+                    const oldPicker = document.getElementById(`icon-picker-${showIconPicker}`);
+                    if (oldPicker) oldPicker.style.display = 'none';
+                }
+                picker.style.display = 'grid';
+                showIconPicker = id;
+            }
+        };
+
+        window.selectIcon = function(id, icon) {
+            const category = categoriesData.find(c => c.id === id);
+            if (category) {
+                category.icon = icon;
+            }
+            toggleIconPicker(id);
+            // Re-rendre la carte en mode édition pour mettre à jour l'icône affichée
+            editCategory(id);
+        };
+
+        // Gestion des filtres
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderCategories();
+            });
+        });
+
+        // Gestion de la recherche
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            searchTerm = document.getElementById('searchInput').value;
+            renderCategories();
+        });
+
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if (e.key === 'Enter') {
+                searchTerm = this.value;
+                renderCategories();
+            }
+        });
+
+        // Simuler une erreur de chargement (démo)
+        setTimeout(() => {
+            // Pour simuler une erreur, décommentez la ligne suivante
+            // document.getElementById('loadingError').style.display = 'flex';
+        }, 1000);
+
+        // Initialisation
+        renderCategories();
+    </script>
+</body>
+</html>

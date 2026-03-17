@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemdash · Charge fixe</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATÉRAL (identique) -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-regular fa-receipt"></i> <span>Cemdash</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+                    <li><i class="fas fa-box"></i> Product</li>
+                    <li><i class="fas fa-shopping-cart"></i> Order</li>
+                    <li><i class="fas fa-users"></i> Customer</li>
+                    <li><i class="fas fa-envelope"></i> Message</li>
+                    <li class="active"><i class="fas fa-file-invoice"></i> Billing</li>
+                    <li><i class="fas fa-paper-plane"></i> Email</li>
+                    <li><i class="fas fa-plug"></i> Integration</li>
+                    <li><i class="fas fa-flag-checkered"></i> Objectifs</li>
+                    <li><i class="fas fa-life-ring"></i> Help Center</li>
+                    <li><i class="fas fa-star"></i> Feedback</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-tag">
+                <i class="fas fa-user-circle"></i> Mikolin Stavana
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- En-tête -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Charges fixes</h1>
+                    <p class="breadcrumb"><i class="fas fa-file-invoice"></i> Ajouter une charge récurrente</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-search"></i>
+                    <div class="avatar">GS</div>
+                </div>
+            </header>
+
+            <!-- FORMULAIRE DE CRÉATION D'UNE CHARGE FIXE -->
+            <div class="charge-card">
+                <!-- Bouton retour et titre -->
+                <div class="charge-header">
+                    <h2><i class="fas fa-plus-circle"></i> Nouvelle charge fixe</h2>
+                    <button class="btn-back" onclick="history.back()"><i class="fas fa-arrow-left"></i> Retour</button>
+                </div>
+
+                <!-- Message d'erreur -->
+                <div class="error-message" id="chargeError" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i> Impossible de créer la charge. Vérifiez tous les champs obligatoires.
+                </div>
+
+                <!-- Formulaire -->
+                <form id="addChargeForm">
+                    <div class="charge-form-row">
+                        <div class="charge-form-group">
+                            <label for="chargeName"><i class="fas fa-tag"></i> Nom de la charge <span class="required">*</span></label>
+                            <input type="text" id="chargeName" placeholder="ex: Loyer, Netflix, Électricité" value="Dribbble Subscription">
+                        </div>
+                        <div class="charge-form-group">
+                            <label for="chargeAmount"><i class="fas fa-coins"></i> Montant (€) <span class="required">*</span></label>
+                            <input type="number" id="chargeAmount" placeholder="ex: 45.00" value="45.00" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="charge-form-row">
+                        <div class="charge-form-group">
+                            <label for="chargePeriodicity"><i class="fas fa-repeat"></i> Périodicité <span class="required">*</span></label>
+                            <select id="chargePeriodicity">
+                                <option value="monthly" selected>Mensuelle</option>
+                                <option value="quarterly">Trimestrielle</option>
+                                <option value="yearly">Annuelle</option>
+                                <option value="once">Ponctuelle</option>
+                            </select>
+                        </div>
+                        <div class="charge-form-group">
+                            <label for="chargeDay"><i class="far fa-calendar-alt"></i> Jour de prélèvement</label>
+                            <select id="chargeDay">
+                                <option value="1">1 du mois</option>
+                                <option value="5">5 du mois</option>
+                                <option value="10">10 du mois</option>
+                                <option value="15" selected>15 du mois</option>
+                                <option value="20">20 du mois</option>
+                                <option value="25">25 du mois</option>
+                                <option value="30">30 du mois</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="charge-form-row">
+                        <div class="charge-form-group">
+                            <label for="chargeCategory"><i class="fas fa-folder"></i> Catégorie</label>
+                            <select id="chargeCategory">
+                                <option value="subscription">Abonnement</option>
+                                <option value="housing" selected>Logement</option>
+                                <option value="utilities">Factures</option>
+                                <option value="insurance">Assurance</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                        <div class="charge-form-group">
+                            <label for="chargeFirstDate"><i class="fas fa-calendar-check"></i> Première échéance</label>
+                            <input type="date" id="chargeFirstDate" value="2025-11-15">
+                        </div>
+                    </div>
+
+                    <div class="charge-form-row">
+                        <div class="charge-form-group full-width">
+                            <label for="chargeDescription"><i class="fas fa-align-left"></i> Description (optionnel)</label>
+                            <textarea id="chargeDescription" placeholder="Ajoutez des notes sur cette charge...">Abonnement mensuel Dribbble Pro</textarea>
+                        </div>
+                    </div>
+
+                    <div class="charge-form-row">
+                        <div class="charge-form-group">
+                            <label><i class="fas fa-power-off"></i> Statut</label>
+                            <div class="toggle-switch">
+                                <span>Inactive</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="chargeActive" checked>
+                                    <span class="slider"></span>
+                                </label>
+                                <span>Active</span>
+                            </div>
+                            <small style="color: #64748b; display: block; margin-top: 5px;">
+                                <i class="fas fa-info-circle"></i> Les charges actives sont incluses dans les calculs mensuels
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <div class="charge-actions">
+                        <button type="reset" class="btn-charge-secondary"><i class="fas fa-undo-alt"></i> Effacer</button>
+                        <button type="submit" class="btn-charge-primary"><i class="fas fa-save"></i> Créer la charge</button>
+                    </div>
+                </form>
+
+                <!-- Aperçu des charges fixes existantes (inspiré de "All Billings") -->
+                <div class="charges-preview">
+                    <h4><i class="fas fa-history"></i> Charges récurrentes</h4>
+                    
+                    <div class="charge-preview-item">
+                        <div class="charge-preview-info">
+                            <h5>
+                                Dribbble Subscription
+                                <span class="periodicity-badge badge-monthly">Mensuel</span>
+                            </h5>
+                            <p>
+                                <i class="far fa-calendar"></i> 15 du mois
+                                <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+                                <span class="charge-status"><i class="fas fa-circle"></i> Active</span>
+                            </p>
+                        </div>
+                        <div class="charge-preview-amount">
+                            <strong>$45.00</strong>
+                            <span>/ mois</span>
+                        </div>
+                    </div>
+
+                    <div class="charge-preview-item">
+                        <div class="charge-preview-info">
+                            <h5>
+                                iCloud Storage
+                                <span class="periodicity-badge badge-monthly">Mensuel</span>
+                            </h5>
+                            <p>
+                                <i class="far fa-calendar"></i> 2 du mois
+                                <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+                                <span class="charge-status"><i class="fas fa-circle"></i> Active</span>
+                            </p>
+                        </div>
+                        <div class="charge-preview-amount">
+                            <strong>$56.90</strong>
+                            <span>/ mois</span>
+                        </div>
+                    </div>
+
+                    <div class="charge-preview-item">
+                        <div class="charge-preview-info">
+                            <h5>
+                                Spotify Premium
+                                <span class="periodicity-badge badge-monthly">Mensuel</span>
+                            </h5>
+                            <p>
+                                <i class="far fa-calendar"></i> 2 du mois
+                                <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+                                <span class="charge-status"><i class="fas fa-circle"></i> Active</span>
+                            </p>
+                        </div>
+                        <div class="charge-preview-amount">
+                            <strong>$32.12</strong>
+                            <span>/ mois</span>
+                        </div>
+                    </div>
+
+                    <div class="charge-preview-item">
+                        <div class="charge-preview-info">
+                            <h5>
+                                Figma Subscription
+                                <span class="periodicity-badge badge-monthly">Mensuel</span>
+                            </h5>
+                            <p>
+                                <i class="far fa-calendar"></i> 3 du mois
+                                <i class="fas fa-circle" style="font-size: 0.3rem;"></i>
+                                <span class="charge-status"><i class="fas fa-circle"></i> Active</span>
+                            </p>
+                        </div>
+                        <div class="charge-preview-amount">
+                            <strong>$75.00</strong>
+                            <span>/ mois</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau inspiré de "All Billings" -->
+            <div class="dashboard-mini" style="padding: 1.5rem;">
+                <h3 style="margin-bottom: 1rem; font-size: 1.2rem;">
+                    <i class="fas fa-file-invoice"></i> Dernières factures
+                </h3>
+                
+                <div class="charges-table-mini">
+                    <div class="charges-table-header">
+                        <span>Catégorie</span>
+                        <span>Montant</span>
+                        <span>Date</span>
+                        <span>Statut</span>
+                        <span>Action</span>
+                    </div>
+                    
+                    <div class="charges-table-row">
+                        <span><i class="fab fa-facebook" style="color: #1877f2;"></i> Facebook</span>
+                        <span>$850.00</span>
+                        <span>26 Juil 2024</span>
+                        <span><span class="charge-status-badge status-active">Payé</span></span>
+                        <span><a href="#" class="charge-action-link">Review</a></span>
+                    </div>
+                    
+                    <div class="charges-table-row">
+                        <span><i class="fab fa-gitlab" style="color: #fc6d26;"></i> Gitlab</span>
+                        <span>$850.00</span>
+                        <span>25 Juil 2024</span>
+                        <span><span class="charge-status-badge status-upcoming">Upcoming</span></span>
+                        <span><a href="#" class="charge-action-link">Review</a></span>
+                    </div>
+                    
+                    <div class="charges-table-row">
+                        <span><i class="fab fa-slack" style="color: #4a154b;"></i> Slack</span>
+                        <span>$850.00</span>
+                        <span>24 Juil 2024</span>
+                        <span><span class="charge-status-badge status-paid">Payé</span></span>
+                        <span><a href="#" class="charge-action-link">Review</a></span>
+                    </div>
+                </div>
+                
+                <div style="text-align: right; margin-top: 1rem;">
+                    <a href="#" style="color: #ef4444; text-decoration: none; font-size: 0.9rem;">
+                        Voir toutes les factures <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script pour la gestion d'erreur -->
+    <script>
+        const chargeForm = document.getElementById('addChargeForm');
+        const chargeError = document.getElementById('chargeError');
+
+        chargeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Récupération des champs obligatoires
+            const chargeName = document.getElementById('chargeName').value.trim();
+            const chargeAmount = document.getElementById('chargeAmount').value.trim();
+            const chargePeriodicity = document.getElementById('chargePeriodicity').value;
+
+            // Vérification simple
+            if (!chargeName || !chargeAmount || !chargePeriodicity) {
+                chargeError.style.display = 'flex';
+                setTimeout(() => {
+                    chargeError.style.display = 'none';
+                }, 4000);
+            } else {
+                alert('Charge fixe créée avec succès ! (démo)');
+                chargeError.style.display = 'none';
+                
+                // Optionnel : réinitialiser certains champs ou rediriger
+                console.log('Charge créée:', {
+                    name: chargeName,
+                    amount: chargeAmount,
+                    periodicity: chargePeriodicity
+                });
+            }
+        });
+
+        // Cacher l'erreur au reset
+        chargeForm.addEventListener('reset', () => {
+            chargeError.style.display = 'none';
+        });
+
+        // Petite animation pour le toggle (optionnel)
+        const chargeToggle = document.getElementById('chargeActive');
+        const toggleTexts = document.querySelectorAll('.toggle-switch span');
+        
+        chargeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                toggleTexts[0].style.color = '#94a3b8';
+                toggleTexts[2].style.color = '#ef4444';
+            } else {
+                toggleTexts[0].style.color = '#ef4444';
+                toggleTexts[2].style.color = '#94a3b8';
+            }
+        });
+    </script>
+</body>
+</html>

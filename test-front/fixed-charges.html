@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemdash · Charges fixes</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-file-invoice"></i> <span>Cemdash</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+                    <li><i class="fas fa-box"></i> Product</li>
+                    <li><i class="fas fa-shopping-cart"></i> Order</li>
+                    <li><i class="fas fa-users"></i> Customer</li>
+                    <li><i class="fas fa-calendar-check"></i> Événements</li>
+                    <li class="active"><i class="fas fa-file-invoice"></i> Charges fixes</li>
+                    <li><i class="fas fa-tags"></i> Catégories</li>
+                    <li><i class="fas fa-paper-plane"></i> Email</li>
+                    <li><i class="fas fa-plug"></i> Integration</li>
+                    <li><i class="fas fa-flag-checkered"></i> Objectifs</li>
+                    <li><i class="fas fa-life-ring"></i> Help Center</li>
+                    <li><i class="fas fa-star"></i> Feedback</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-tag">
+                <i class="fas fa-user-circle"></i> Mikolin Stavana
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- En-tête -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Charges fixes</h1>
+                    <p class="breadcrumb"><i class="fas fa-file-invoice"></i> Gérer vos charges récurrentes</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-search"></i>
+                    <div class="avatar">GS</div>
+                </div>
+            </header>
+
+            <!-- Message d'erreur de chargement -->
+            <div class="loading-error" id="loadingError" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i> Impossible de charger les charges fixes. Veuillez réessayer.
+            </div>
+
+            <!-- Conteneur principal -->
+            <div class="charges-page-container">
+                <!-- En-tête avec actions -->
+                <div class="charges-header">
+                    <h2><i class="fas fa-list"></i> Toutes les charges fixes</h2>
+                    <div class="charges-actions">
+                        <button class="btn-export-pdf" id="exportPdfBtn">
+                            <i class="fas fa-file-pdf"></i> Exporter PDF
+                        </button>
+                        <a href="add-fixed-charge.html" class="btn-new-charge">
+                            <i class="fas fa-plus-circle"></i> Nouvelle charge
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Résumé des charges -->
+                <div class="charges-summary">
+                    <div class="summary-card highlight">
+                        <h4><i class="fas fa-coins"></i> Total charges actives</h4>
+                        <div class="amount" id="totalActiveAmount">$1,284.02</div>
+                        <div class="subtitle">par mois</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4><i class="fas fa-check-circle"></i> Charges actives</h4>
+                        <div class="amount" id="activeCount">8</div>
+                        <div class="subtitle">sur 12 charges</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4><i class="fas fa-calendar-alt"></i> Prochain prélèvement</h4>
+                        <div class="amount" id="nextAmount">$45.00</div>
+                        <div class="subtitle" id="nextDate">31 oct. 2025</div>
+                    </div>
+                    <div class="summary-card">
+                        <h4><i class="fas fa-chart-line"></i> Variation</h4>
+                        <div class="amount" style="color: #10b981;">+2.4%</div>
+                        <div class="subtitle">vs mois dernier</div>
+                    </div>
+                </div>
+
+                <!-- Barre d'outils -->
+                <div class="charges-toolbar">
+                    <div class="charges-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchCharges" placeholder="Rechercher une charge...">
+                        <button id="searchBtn"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                    <div class="charges-filters">
+                        <span class="charge-filter active" data-filter="all">Toutes</span>
+                        <span class="charge-filter" data-filter="active">Actives</span>
+                        <span class="charge-filter" data-filter="inactive">Inactives</span>
+                        <span class="charge-filter" data-filter="monthly">Mensuelles</span>
+                        <span class="charge-filter" data-filter="yearly">Annuelles</span>
+                    </div>
+                </div>
+
+                <!-- Tableau des charges -->
+                <div class="charges-table">
+                    <div class="charges-table-header">
+                        <span>Charge</span>
+                        <span>Montant</span>
+                        <span>Périodicité</span>
+                        <span>Prochain paiement</span>
+                        <span>Catégorie</span>
+                        <span>Statut</span>
+                        <span>Actions</span>
+                    </div>
+                    
+                    <div id="chargesListContainer">
+                        <!-- Généré par JS -->
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <span class="page-item"><i class="fas fa-chevron-left"></i></span>
+                    <span class="page-item active">1</span>
+                    <span class="page-item">2</span>
+                    <span class="page-item">3</span>
+                    <span class="page-dots">...</span>
+                    <span class="page-item">8</span>
+                    <span class="page-item"><i class="fas fa-chevron-right"></i></span>
+                </div>
+
+                <!-- Graphique de répartition -->
+                <div class="charges-chart">
+                    <h3><i class="fas fa-chart-pie"></i> Répartition des charges par catégorie</h3>
+                    <div class="chart-bars">
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" style="height: 100px;"></div>
+                            <span class="chart-bar-label">Abonnements</span>
+                            <span class="chart-bar-value">$324</span>
+                        </div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" style="height: 140px;"></div>
+                            <span class="chart-bar-label">Logement</span>
+                            <span class="chart-bar-value">$1,450</span>
+                        </div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" style="height: 60px;"></div>
+                            <span class="chart-bar-label">Assurances</span>
+                            <span class="chart-bar-value">$210</span>
+                        </div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" style="height: 45px;"></div>
+                            <span class="chart-bar-label">Transport</span>
+                            <span class="chart-bar-value">$150</span>
+                        </div>
+                        <div class="chart-bar-container">
+                            <div class="chart-bar" style="height: 35px;"></div>
+                            <span class="chart-bar-label">Divers</span>
+                            <span class="chart-bar-value">$98</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script pour la gestion des charges fixes -->
+    <script>
+        // Données simulées des charges fixes
+        let chargesData = [
+            {
+                id: 1,
+                name: 'Dribbble Subscription',
+                amount: 45.00,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-10-31',
+                category: 'Abonnement',
+                categoryIcon: 'fa-film',
+                status: 'active',
+                icon: 'fa-dribbble'
+            },
+            {
+                id: 2,
+                name: 'iCloud Storage',
+                amount: 56.90,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-11-02',
+                category: 'Abonnement',
+                categoryIcon: 'fa-cloud',
+                status: 'active',
+                icon: 'fa-cloud'
+            },
+            {
+                id: 3,
+                name: 'Spotify Premium',
+                amount: 32.12,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-11-02',
+                category: 'Abonnement',
+                categoryIcon: 'fa-music',
+                status: 'active',
+                icon: 'fa-spotify'
+            },
+            {
+                id: 4,
+                name: 'Figma Subscription',
+                amount: 75.00,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-11-03',
+                category: 'Abonnement',
+                categoryIcon: 'fa-paint-brush',
+                status: 'active',
+                icon: 'fa-paint-brush'
+            },
+            {
+                id: 5,
+                name: 'Loyer',
+                amount: 1200.00,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-11-05',
+                category: 'Logement',
+                categoryIcon: 'fa-home',
+                status: 'active',
+                icon: 'fa-home'
+            },
+            {
+                id: 6,
+                name: 'Électricité',
+                amount: 250.00,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-11-15',
+                category: 'Facture',
+                categoryIcon: 'fa-bolt',
+                status: 'active',
+                icon: 'fa-bolt'
+            },
+            {
+                id: 7,
+                name: 'Assurance voiture',
+                amount: 85.00,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-11-20',
+                category: 'Assurance',
+                categoryIcon: 'fa-car',
+                status: 'active',
+                icon: 'fa-car'
+            },
+            {
+                id: 8,
+                name: 'Netflix',
+                amount: 17.99,
+                periodicity: 'monthly',
+                periodicityLabel: 'Mensuelle',
+                nextDate: '2025-11-25',
+                category: 'Abonnement',
+                categoryIcon: 'fa-film',
+                status: 'inactive',
+                icon: 'fa-film'
+            },
+            {
+                id: 9,
+                name: 'Amazon Prime',
+                amount: 69.00,
+                periodicity: 'yearly',
+                periodicityLabel: 'Annuelle',
+                nextDate: '2026-03-15',
+                category: 'Abonnement',
+                categoryIcon: 'fa-shopping-cart',
+                status: 'active',
+                icon: 'fa-amazon'
+            },
+            {
+                id: 10,
+                name: 'Assurance habitation',
+                amount: 240.00,
+                periodicity: 'yearly',
+                periodicityLabel: 'Annuelle',
+                nextDate: '2026-01-10',
+                category: 'Assurance',
+                categoryIcon: 'fa-home',
+                status: 'active',
+                icon: 'fa-shield'
+            }
+        ];
+
+        // Variables globales
+        let currentFilter = 'all';
+        let searchTerm = '';
+        let editingId = null;
+
+        // Éléments du DOM
+        const chargesListEl = document.getElementById('chargesListContainer');
+        const loadingError = document.getElementById('loadingError');
+        const totalActiveAmountEl = document.getElementById('totalActiveAmount');
+        const activeCountEl = document.getElementById('activeCount');
+        const nextAmountEl = document.getElementById('nextAmount');
+        const nextDateEl = document.getElementById('nextDate');
+
+        // Fonction pour formater la date
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        // Mettre à jour les résumés
+        function updateSummaries() {
+            const activeCharges = chargesData.filter(c => c.status === 'active');
+            const totalActive = activeCharges.reduce((sum, c) => sum + c.amount, 0);
+            
+            // Trouver le prochain paiement
+            const today = new Date().toISOString().split('T')[0];
+            const upcomingCharges = chargesData
+                .filter(c => c.status === 'active' && c.nextDate >= today)
+                .sort((a, b) => new Date(a.nextDate) - new Date(b.nextDate));
+            
+            totalActiveAmountEl.textContent = `$${totalActive.toFixed(2)}`;
+            activeCountEl.textContent = activeCharges.length;
+            
+            if (upcomingCharges.length > 0) {
+                nextAmountEl.textContent = `$${upcomingCharges[0].amount.toFixed(2)}`;
+                nextDateEl.textContent = formatDate(upcomingCharges[0].nextDate);
+            }
+        }
+
+        // Afficher la liste des charges
+        function renderChargesList() {
+            // Filtrer les charges
+            let filtered = [...chargesData];
+            
+            // Filtre par recherche
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(c => 
+                    c.name.toLowerCase().includes(term) ||
+                    c.category.toLowerCase().includes(term)
+                );
+            }
+            
+            // Filtre par catégorie
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'active') {
+                    filtered = filtered.filter(c => c.status === 'active');
+                } else if (currentFilter === 'inactive') {
+                    filtered = filtered.filter(c => c.status === 'inactive');
+                } else {
+                    filtered = filtered.filter(c => c.periodicity === currentFilter);
+                }
+            }
+            
+            if (filtered.length === 0) {
+                chargesListEl.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: #94a3b8;">
+                        <i class="fas fa-file-invoice" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <p>Aucune charge trouvée</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            filtered.forEach(charge => {
+                if (editingId === charge.id) {
+                    // Mode édition
+                    html += `
+                        <div class="charge-row">
+                            <div class="charge-edit-form">
+                                <div class="charge-edit-grid">
+                                    <div class="charge-edit-field">
+                                        <label>Nom</label>
+                                        <input type="text" id="edit-name-${charge.id}" value="${charge.name}">
+                                    </div>
+                                    <div class="charge-edit-field">
+                                        <label>Montant ($)</label>
+                                        <input type="number" id="edit-amount-${charge.id}" value="${charge.amount}" step="0.01">
+                                    </div>
+                                    <div class="charge-edit-field">
+                                        <label>Périodicité</label>
+                                        <select id="edit-period-${charge.id}">
+                                            <option value="monthly" ${charge.periodicity === 'monthly' ? 'selected' : ''}>Mensuelle</option>
+                                            <option value="quarterly" ${charge.periodicity === 'quarterly' ? 'selected' : ''}>Trimestrielle</option>
+                                            <option value="yearly" ${charge.periodicity === 'yearly' ? 'selected' : ''}>Annuelle</option>
+                                            <option value="once" ${charge.periodicity === 'once' ? 'selected' : ''}>Ponctuelle</option>
+                                        </select>
+                                    </div>
+                                    <div class="charge-edit-field">
+                                        <label>Prochaine date</label>
+                                        <input type="date" id="edit-date-${charge.id}" value="${charge.nextDate}">
+                                    </div>
+                                    <div class="charge-edit-field">
+                                        <label>Catégorie</label>
+                                        <select id="edit-category-${charge.id}">
+                                            <option value="Abonnement" ${charge.category === 'Abonnement' ? 'selected' : ''}>Abonnement</option>
+                                            <option value="Logement" ${charge.category === 'Logement' ? 'selected' : ''}>Logement</option>
+                                            <option value="Facture" ${charge.category === 'Facture' ? 'selected' : ''}>Facture</option>
+                                            <option value="Assurance" ${charge.category === 'Assurance' ? 'selected' : ''}>Assurance</option>
+                                            <option value="Transport" ${charge.category === 'Transport' ? 'selected' : ''}>Transport</option>
+                                        </select>
+                                    </div>
+                                    <div class="charge-edit-field">
+                                        <label>Statut</label>
+                                        <select id="edit-status-${charge.id}">
+                                            <option value="active" ${charge.status === 'active' ? 'selected' : ''}>Active</option>
+                                            <option value="inactive" ${charge.status === 'inactive' ? 'selected' : ''}>Inactive</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="charge-edit-actions">
+                                    <button class="btn-cancel-charge" onclick="cancelEdit()">Annuler</button>
+                                    <button class="btn-save-charge" onclick="saveCharge(${charge.id})">Enregistrer</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    // Mode visualisation
+                    const periodClass = {
+                        'monthly': 'period-monthly',
+                        'quarterly': 'period-quarterly',
+                        'yearly': 'period-yearly',
+                        'once': 'period-once'
+                    }[charge.periodicity];
+                    
+                    html += `
+                        <div class="charge-row">
+                            <div class="charge-name-cell">
+                                <div class="charge-icon">
+                                    <i class="fas ${charge.icon || 'fa-file-invoice'}"></i>
+                                </div>
+                                <div class="charge-info">
+                                    <h5>${charge.name}</h5>
+                                    <p>${charge.category}</p>
+                                </div>
+                            </div>
+                            <div class="charge-amount">
+                                $${charge.amount.toFixed(2)}
+                                <small>/mois</small>
+                            </div>
+                            <div class="charge-periodicity">
+                                <span class="period-badge ${periodClass}">${charge.periodicityLabel}</span>
+                            </div>
+                            <div class="charge-next-date">
+                                <i class="far fa-calendar"></i>
+                                ${formatDate(charge.nextDate)}
+                            </div>
+                            <div>${charge.category}</div>
+                            <div>
+                                <span class="charge-status-badge ${charge.status === 'active' ? 'status-active' : 'status-inactive'}">
+                                    <i class="fas fa-circle"></i>
+                                    ${charge.status === 'active' ? 'Active' : 'Inactive'}
+                                </span>
+                            </div>
+                            <div class="charge-actions">
+                                <button class="charge-action-btn edit" onclick="editCharge(${charge.id})" title="Modifier">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="charge-action-btn" onclick="deleteCharge(${charge.id})" title="Supprimer">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+            
+            chargesListEl.innerHTML = html;
+            updateSummaries();
+        }
+
+        // Fonctions d'édition
+        window.editCharge = function(id) {
+            editingId = id;
+            renderChargesList();
+        };
+
+        window.cancelEdit = function() {
+            editingId = null;
+            renderChargesList();
+        };
+
+        window.saveCharge = function(id) {
+            const name = document.getElementById(`edit-name-${id}`).value;
+            const amount = parseFloat(document.getElementById(`edit-amount-${id}`).value);
+            const periodicity = document.getElementById(`edit-period-${id}`).value;
+            const nextDate = document.getElementById(`edit-date-${id}`).value;
+            const category = document.getElementById(`edit-category-${id}`).value;
+            const status = document.getElementById(`edit-status-${id}`).value;
+            
+            // Libellé de périodicité
+            const periodLabels = {
+                'monthly': 'Mensuelle',
+                'quarterly': 'Trimestrielle',
+                'yearly': 'Annuelle',
+                'once': 'Ponctuelle'
+            };
+            
+            const charge = chargesData.find(c => c.id === id);
+            if (charge) {
+                charge.name = name;
+                charge.amount = amount;
+                charge.periodicity = periodicity;
+                charge.periodicityLabel = periodLabels[periodicity];
+                charge.nextDate = nextDate;
+                charge.category = category;
+                charge.status = status;
+            }
+            
+            editingId = null;
+            renderChargesList();
+        };
+
+        window.deleteCharge = function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cette charge ?')) {
+                chargesData = chargesData.filter(c => c.id !== id);
+                renderChargesList();
+            }
+        };
+
+        // Gestion des filtres
+        document.querySelectorAll('.charge-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                document.querySelectorAll('.charge-filter').forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderChargesList();
+            });
+        });
+
+        // Gestion de la recherche
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            searchTerm = document.getElementById('searchCharges').value;
+            renderChargesList();
+        });
+
+        document.getElementById('searchCharges').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchTerm = e.target.value;
+                renderChargesList();
+            }
+        });
+
+        // Export PDF (simulation)
+        document.getElementById('exportPdfBtn').addEventListener('click', () => {
+            alert('Export PDF simulé - Liste des charges fixes téléchargée');
+        });
+
+        // Simuler une erreur de chargement (démo)
+        // setTimeout(() => {
+        //     loadingError.style.display = 'flex';
+        // }, 2000);
+
+        // Initialisation
+        renderChargesList();
+    </script>
+</body>
+</html>

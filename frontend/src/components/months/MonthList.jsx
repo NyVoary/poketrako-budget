@@ -17,37 +17,53 @@ export default function MonthList({ months, onDelete }) {
   }
 
   return (
-    <ul className="month-list">
-      {months.map(m => (
-        <li key={m.id} className={`month-card ${m.status === 'active' ? 'month-active' : ''}`}>
-          <div className="month-card-header" onClick={() => navigate(`/months/${m.id}`)}>
-            <span className="month-name">
-              {MONTH_NAMES[m.month - 1]} {m.year}
-            </span>
-            {m.status === 'active' && <span className="badge badge-active">Actif</span>}
-            {m.status === 'closed' && <span className="badge badge-closed">Clôturé</span>}
-          </div>
-
-          <div className="month-card-body" onClick={() => navigate(`/months/${m.id}`)}>
-            <div className="month-stat">
-              <span className="month-stat-label">Revenu</span>
-              <span className="month-stat-value">{formatMoney(m.revenue)} Ar</span>
-            </div>
-            <div className="month-stat">
-              <span className="month-stat-label">Solde</span>
-              <span className={`month-stat-value ${Number(m.balance) < 0 ? 'negative' : ''}`}>
+    <div className="table-card">
+      <table className="data-table">
+        <thead>
+          <tr>
+            <th>Mois</th>
+            <th>Statut</th>
+            <th className="text-right">Revenu</th>
+            <th className="text-right">Solde</th>
+            <th className="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {months.map(m => (
+            <tr key={m.id} className="table-row-clickable" onClick={() => navigate(`/months/${m.id}`)}>
+              <td className="table-cell-main">
+                {MONTH_NAMES[m.month - 1]} {m.year}
+              </td>
+              <td>
+                {m.status === 'active' && <span className="badge badge-active">Actif</span>}
+                {m.status === 'closed' && <span className="badge badge-closed">Clôturé</span>}
+              </td>
+              <td className="text-right font-bold">{formatMoney(m.revenue)} Ar</td>
+              <td className={`text-right font-bold ${Number(m.balance) < 0 ? 'text-error' : 'text-success'}`}>
                 {formatMoney(m.balance)} Ar
-              </span>
-            </div>
-          </div>
-
-          <div className="month-card-actions">
-            <button className="btn btn-sm btn-danger" onClick={() => onDelete(m.id)}>
-              Supprimer
-            </button>
-          </div>
-        </li>
-      ))}
-    </ul>
+              </td>
+              <td className="text-right" onClick={e => e.stopPropagation()}>
+                <div className="action-btns">
+                  <button className="icon-btn" onClick={() => navigate(`/months/${m.id}`)} title="Voir">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                  </button>
+                  <button className="icon-btn icon-btn-danger" onClick={() => onDelete(m.id)} title="Supprimer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="3 6 5 6 21 6" />
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                      <path d="M10 11v6" />
+                      <path d="M14 11v6" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

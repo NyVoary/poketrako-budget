@@ -1,4 +1,6 @@
 import { NavLink } from 'react-router-dom';
+import { useAuth } from '../../hooks/useAuth';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_SECTIONS = [
   {
@@ -77,6 +79,8 @@ const NAV_SECTIONS = [
 ];
 
 export default function Sidebar() {
+  const { user } = useAuth();
+
   return (
     <aside className="sidebar">
       <div className="sidebar-top">
@@ -102,6 +106,19 @@ export default function Sidebar() {
             </div>
           ))}
         </nav>
+      </div>
+
+      <div className="sidebar-bottom">
+        <ThemeToggle />
+        <div className="sidebar-profile">
+          <div className="sidebar-profile-avatar">
+            {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+          </div>
+          <div className="sidebar-profile-info">
+            <span className="sidebar-profile-name">{user?.name || 'Utilisateur'}</span>
+            <span className="sidebar-profile-role">Gestionnaire</span>
+          </div>
+        </div>
       </div>
     </aside>
   );

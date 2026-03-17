@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemdash · Gestion des événements</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-calendar-alt"></i> <span>Cemdash</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+                    <li><i class="fas fa-box"></i> Product</li>
+                    <li><i class="fas fa-shopping-cart"></i> Order</li>
+                    <li><i class="fas fa-users"></i> Customer</li>
+                    <li class="active"><i class="fas fa-calendar-check"></i> Événements</li>
+                    <li><i class="fas fa-file-invoice"></i> Billing</li>
+                    <li><i class="fas fa-tags"></i> Catégories</li>
+                    <li><i class="fas fa-paper-plane"></i> Email</li>
+                    <li><i class="fas fa-plug"></i> Integration</li>
+                    <li><i class="fas fa-flag-checkered"></i> Objectifs</li>
+                    <li><i class="fas fa-life-ring"></i> Help Center</li>
+                    <li><i class="fas fa-star"></i> Feedback</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-tag">
+                <i class="fas fa-user-circle"></i> Mikolin Stavana
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- En-tête -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Événements</h1>
+                    <p class="breadcrumb"><i class="fas fa-calendar-alt"></i> Planifier et suivre vos événements</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-search"></i>
+                    <div class="avatar">GS</div>
+                </div>
+            </header>
+
+            <!-- Message d'erreur de chargement -->
+            <div class="loading-error" id="loadingError" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i> Impossible de charger les événements. Veuillez réessayer.
+            </div>
+
+            <!-- Conteneur principal avec calendrier et liste -->
+            <div class="events-page-container">
+                <!-- Section Calendrier -->
+                <div class="calendar-section">
+                    <div class="calendar-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Octobre 2025</h3>
+                        <div class="calendar-nav">
+                            <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                            <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="calendar-weekdays">
+                        <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+                    </div>
+
+                    <div class="calendar-days" id="calendarDays">
+                        <!-- Généré par JS -->
+                    </div>
+
+                    <!-- Résumé du jour sélectionné -->
+                    <div class="day-summary" id="daySummary">
+                        <h4><i class="fas fa-calendar-day"></i> 31 octobre 2025</h4>
+                        <div class="day-event-item">
+                            <span><i class="fas fa-circle" style="color: #8b5cf6; font-size: 0.5rem;"></i> 09:00 - Dribbble Subscription</span>
+                            <span style="color: #10b981;">$45.00</span>
+                        </div>
+                        <div class="day-event-item">
+                            <span><i class="fas fa-circle" style="color: #ef4444; font-size: 0.5rem;"></i> 14:30 - Réunion client</span>
+                            <span style="color: #475569;">Objectif: Dream House</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section Liste des événements -->
+                <div class="events-section">
+                    <!-- En-tête avec bouton nouvel événement -->
+                    <div class="events-header">
+                        <h2><i class="fas fa-list"></i> Tous les événements</h2>
+                        <button class="btn-new-event" id="showAddFormBtn">
+                            <i class="fas fa-plus-circle"></i> Nouvel événement
+                        </button>
+                    </div>
+
+                    <!-- Formulaire d'ajout/modification (caché par défaut) -->
+                    <div class="event-form-container" id="eventForm" style="display: none;">
+                        <div class="event-form-title">
+                            <h3><i class="fas fa-plus-circle"></i> <span id="formTitle">Ajouter un événement</span></h3>
+                            <button class="close-form" id="closeFormBtn"><i class="fas fa-times"></i></button>
+                        </div>
+                        
+                        <form id="eventFormElement">
+                            <input type="hidden" id="eventId" value="">
+                            
+                            <div class="event-form-grid">
+                                <div class="event-form-field">
+                                    <label><i class="fas fa-tag"></i> Nom *</label>
+                                    <input type="text" id="eventName" placeholder="Nom de l'événement" value="Dribbble Subscription">
+                                </div>
+                                
+                                <div class="event-form-field">
+                                    <label><i class="fas fa-clock"></i> Date et heure *</label>
+                                    <input type="datetime-local" id="eventDateTime" value="2025-10-31T09:00">
+                                </div>
+                                
+                                <div class="event-form-field">
+                                    <label><i class="fas fa-folder"></i> Catégorie</label>
+                                    <select id="eventCategory">
+                                        <option value="payment" selected>Paiement</option>
+                                        <option value="meeting">Réunion</option>
+                                        <option value="deadline">Date limite</option>
+                                        <option value="reminder">Rappel</option>
+                                        <option value="goal">Objectif</option>
+                                        <option value="other">Autre</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="event-form-field">
+                                    <label><i class="fas fa-flag-checkered"></i> Objectif lié</label>
+                                    <select id="eventGoal">
+                                        <option value="">-- Aucun --</option>
+                                        <option value="dream-house" selected>Dream House ($80,500)</option>
+                                        <option value="holiday">Holiday ($20,000)</option>
+                                        <option value="car">Nouvelle voiture ($25,000)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="event-form-field">
+                                    <label><i class="fas fa-dollar-sign"></i> Montant</label>
+                                    <input type="number" id="eventAmount" placeholder="0.00" value="45.00" step="0.01">
+                                </div>
+                                
+                                <div class="event-form-field">
+                                    <label><i class="fas fa-map-marker-alt"></i> Lieu</label>
+                                    <input type="text" id="eventLocation" placeholder="Lieu ou lien" value="En ligne">
+                                </div>
+                                
+                                <div class="event-form-field full-width">
+                                    <label><i class="fas fa-align-left"></i> Description</label>
+                                    <textarea id="eventDescription" rows="2">Paiement mensuel abonnement Dribbble</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn-cancel-event" id="cancelFormBtn"><i class="fas fa-times"></i> Annuler</button>
+                                <button type="submit" class="btn-save-event"><i class="fas fa-save"></i> Enregistrer</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Barre d'outils -->
+                    <div class="events-toolbar">
+                        <div class="events-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchEvents" placeholder="Rechercher un événement...">
+                            <button id="searchEventsBtn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                        <div class="events-filters">
+                            <span class="event-filter active" data-filter="all">Tous</span>
+                            <span class="event-filter" data-filter="payment">Paiements</span>
+                            <span class="event-filter" data-filter="meeting">Réunions</span>
+                            <span class="event-filter" data-filter="deadline">Échéances</span>
+                            <span class="event-filter" data-filter="upcoming">À venir</span>
+                        </div>
+                    </div>
+
+                    <!-- Liste des événements -->
+                    <div class="events-list">
+                        <div class="events-list-header">
+                            <span>Événement</span>
+                            <span>Date</span>
+                            <span>Catégorie</span>
+                            <span>Objectif lié</span>
+                            <span>Montant</span>
+                            <span>Actions</span>
+                        </div>
+                        
+                        <div id="eventsListContainer">
+                            <!-- Généré par JS -->
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" style="margin-top: 1.5rem; justify-content: flex-end;">
+                        <span class="page-item"><i class="fas fa-chevron-left"></i></span>
+                        <span class="page-item active">1</span>
+                        <span class="page-item">2</span>
+                        <span class="page-item">3</span>
+                        <span class="page-item"><i class="fas fa-chevron-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script pour la gestion des événements -->
+    <script>
+        // Données simulées des événements
+        let eventsData = [
+            {
+                id: 1,
+                name: 'Dribbble Subscription',
+                datetime: '2025-10-31T09:00',
+                category: 'payment',
+                goal: 'dream-house',
+                goalName: 'Dream House',
+                amount: 45.00,
+                location: 'En ligne',
+                description: 'Paiement mensuel abonnement Dribbble',
+                color: '#8b5cf6'
+            },
+            {
+                id: 2,
+                name: 'iCloud Storage',
+                datetime: '2025-11-02T10:30',
+                category: 'payment',
+                goal: 'holiday',
+                goalName: 'Holiday',
+                amount: 56.90,
+                location: 'En ligne',
+                description: 'Stockage iCloud',
+                color: '#10b981'
+            },
+            {
+                id: 3,
+                name: 'Spotify Premium',
+                datetime: '2025-11-02T14:00',
+                category: 'payment',
+                goal: 'holiday',
+                goalName: 'Holiday',
+                amount: 32.12,
+                location: 'En ligne',
+                description: 'Abonnement Spotify',
+                color: '#f59e0b'
+            },
+            {
+                id: 4,
+                name: 'Figma Subscription',
+                datetime: '2025-11-03T09:00',
+                category: 'payment',
+                goal: 'dream-house',
+                goalName: 'Dream House',
+                amount: 75.00,
+                location: 'En ligne',
+                description: 'Abonnement Figma',
+                color: '#ef4444'
+            },
+            {
+                id: 5,
+                name: 'Réunion équipe projet',
+                datetime: '2025-11-05T14:30',
+                category: 'meeting',
+                goal: 'dream-house',
+                goalName: 'Dream House',
+                amount: 0,
+                location: 'Salle A',
+                description: 'Point sur l\'avancement',
+                color: '#3b82f6'
+            },
+            {
+                id: 6,
+                name: 'Date limite déclaration',
+                datetime: '2025-11-15T23:59',
+                category: 'deadline',
+                goal: null,
+                goalName: null,
+                amount: 0,
+                location: 'En ligne',
+                description: 'Déclaration fiscale',
+                color: '#ec4899'
+            }
+        ];
+
+        // Variables globales
+        let currentFilter = 'all';
+        let searchTerm = '';
+        let editingId = null;
+        let selectedDate = '2025-10-31';
+        let currentMonth = 9; // Octobre (0-indexé)
+        let currentYear = 2025;
+
+        // Éléments du DOM
+        const calendarDaysEl = document.getElementById('calendarDays');
+        const eventsListEl = document.getElementById('eventsListContainer');
+        const eventForm = document.getElementById('eventForm');
+        const formTitle = document.getElementById('formTitle');
+        const loadingError = document.getElementById('loadingError');
+
+        // Fonction pour formater la date
+        function formatDate(datetime) {
+            const date = new Date(datetime);
+            return date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        }
+
+        function formatTime(datetime) {
+            const date = new Date(datetime);
+            return date.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Fonction pour obtenir le libellé de catégorie
+        function getCategoryLabel(category) {
+            const labels = {
+                'payment': 'Paiement',
+                'meeting': 'Réunion',
+                'deadline': 'Échéance',
+                'reminder': 'Rappel',
+                'goal': 'Objectif',
+                'other': 'Autre'
+            };
+            return labels[category] || category;
+        }
+
+        // Fonction pour obtenir la couleur de catégorie
+        function getCategoryColor(category) {
+            const colors = {
+                'payment': '#8b5cf6',
+                'meeting': '#3b82f6',
+                'deadline': '#ef4444',
+                'reminder': '#f59e0b',
+                'goal': '#10b981',
+                'other': '#6b7280'
+            };
+            return colors[category] || '#8b5cf6';
+        }
+
+        // Générer le calendrier
+        function renderCalendar() {
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const startDay = firstDay.getDay() || 7; // Lundi = 1, Dimanche = 7
+            const daysInMonth = lastDay.getDate();
+            
+            let calendarHTML = '';
+            
+            // Jours du mois précédent
+            const prevMonthLastDay = new Date(currentYear, currentMonth, 0).getDate();
+            for (let i = startDay - 1; i > 0; i--) {
+                const day = prevMonthLastDay - i + 1;
+                calendarHTML += `<div class="calendar-day other-month" data-date="${currentYear}-${String(currentMonth).padStart(2,'0')}-${String(day).padStart(2,'0')}">${day}</div>`;
+            }
+            
+            // Jours du mois courant
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const hasEvents = eventsData.some(e => e.datetime.startsWith(dateStr));
+                const isToday = dateStr === '2025-10-31'; // Simulation
+                const isSelected = dateStr === selectedDate;
+                
+                let classes = 'calendar-day';
+                if (isToday) classes += ' today';
+                if (isSelected) classes += ' selected';
+                if (hasEvents) classes += ' has-events';
+                
+                // Récupérer les couleurs des événements du jour
+                const dayEvents = eventsData.filter(e => e.datetime.startsWith(dateStr));
+                
+                calendarHTML += `<div class="${classes}" data-date="${dateStr}" onclick="selectDate('${dateStr}')">`;
+                calendarHTML += `<span>${d}</span>`;
+                
+                if (dayEvents.length > 0) {
+                    calendarHTML += '<div class="event-indicators">';
+                    dayEvents.slice(0, 3).forEach(e => {
+                        calendarHTML += `<span class="event-dot" style="background: ${e.color || getCategoryColor(e.category)}"></span>`;
+                    });
+                    if (dayEvents.length > 3) {
+                        calendarHTML += `<span style="font-size: 0.6rem;">+${dayEvents.length-3}</span>`;
+                    }
+                    calendarHTML += '</div>';
+                }
+                
+                calendarHTML += '</div>';
+            }
+            
+            // Jours du mois suivant
+            const totalCells = 42; // 6 semaines
+            const remainingCells = totalCells - (startDay - 1 + daysInMonth);
+            for (let d = 1; d <= remainingCells; d++) {
+                calendarHTML += `<div class="calendar-day other-month" data-date="${currentYear}-${String(currentMonth + 2).padStart(2,'0')}-${String(d).padStart(2,'0')}">${d}</div>`;
+            }
+            
+            calendarDaysEl.innerHTML = calendarHTML;
+            
+            // Mettre à jour le résumé du jour
+            updateDaySummary(selectedDate);
+        }
+
+        // Mettre à jour le résumé du jour
+        function updateDaySummary(date) {
+            const dayEvents = eventsData.filter(e => e.datetime.startsWith(date));
+            const summaryEl = document.getElementById('daySummary');
+            
+            if (dayEvents.length === 0) {
+                summaryEl.innerHTML = `
+                    <h4><i class="fas fa-calendar-day"></i> ${new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</h4>
+                    <p style="color: #94a3b8; text-align: center; padding: 1rem;">Aucun événement ce jour</p>
+                `;
+            } else {
+                let html = `<h4><i class="fas fa-calendar-day"></i> ${new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</h4>`;
+                
+                dayEvents.forEach(e => {
+                    const time = formatTime(e.datetime);
+                    html += `
+                        <div class="day-event-item">
+                            <span>
+                                <i class="fas fa-circle" style="color: ${e.color || getCategoryColor(e.category)}; font-size: 0.5rem;"></i>
+                                ${time} - ${e.name}
+                            </span>
+                            ${e.amount ? `<span style="color: #10b981;">$${e.amount.toFixed(2)}</span>` : ''}
+                        </div>
+                    `;
+                });
+                
+                summaryEl.innerHTML = html;
+            }
+        }
+
+        // Sélectionner une date
+        window.selectDate = function(date) {
+            selectedDate = date;
+            renderCalendar();
+            renderEventsList();
+        };
+
+        // Afficher la liste des événements
+        function renderEventsList() {
+            // Filtrer les événements
+            let filtered = [...eventsData];
+            
+            // Filtre par recherche
+            if (searchTerm) {
+                const term = searchTerm.toLowerCase();
+                filtered = filtered.filter(e => 
+                    e.name.toLowerCase().includes(term) ||
+                    (e.description && e.description.toLowerCase().includes(term))
+                );
+            }
+            
+            // Filtre par catégorie
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'upcoming') {
+                    const today = new Date().toISOString().split('T')[0];
+                    filtered = filtered.filter(e => e.datetime >= today);
+                } else {
+                    filtered = filtered.filter(e => e.category === currentFilter);
+                }
+            }
+            
+            if (filtered.length === 0) {
+                eventsListEl.innerHTML = `
+                    <div style="text-align: center; padding: 2rem; color: #94a3b8;">
+                        <i class="fas fa-calendar-times" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                        <p>Aucun événement trouvé</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Trier par date
+            filtered.sort((a, b) => new Date(a.datetime) - new Date(b.datetime));
+            
+            let html = '';
+            filtered.forEach(event => {
+                const date = formatDate(event.datetime);
+                const time = formatTime(event.datetime);
+                const categoryLabel = getCategoryLabel(event.category);
+                const categoryColor = event.color || getCategoryColor(event.category);
+                
+                html += `
+                    <div class="event-row" data-id="${event.id}">
+                        <div class="event-name-cell">
+                            <span class="event-category-badge" style="background: ${categoryColor};"></span>
+                            ${event.name}
+                        </div>
+                        <div class="event-date-cell">
+                            <i class="far fa-calendar" style="color: #94a3b8;"></i>
+                            ${date}<br><small style="color: #94a3b8;">${time}</small>
+                        </div>
+                        <div>
+                            <span class="event-category-badge" style="background: ${categoryColor}; display: inline-block; width: auto; padding: 0.2rem 0.8rem; border-radius: 40px; color: white; font-size: 0.7rem;">
+                                ${categoryLabel}
+                            </span>
+                        </div>
+                        <div class="event-goal-cell">
+                            ${event.goalName ? 
+                                `<i class="fas fa-flag-checkered" style="color: #8b5cf6;"></i> ${event.goalName}` : 
+                                '<span style="color: #94a3b8;">—</span>'}
+                        </div>
+                        <div class="event-amount-cell">
+                            ${event.amount ? `$${event.amount.toFixed(2)}` : '-'}
+                        </div>
+                        <div class="event-actions-cell">
+                            <button class="event-action-btn" onclick="editEvent(${event.id})" title="Modifier">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            ${event.amount > 0 ? `
+                                <button class="event-action-btn add-expense" onclick="addExpenseFromEvent(${event.id})" title="Ajouter une dépense">
+                                    <i class="fas fa-plus-circle"></i>
+                                </button>
+                            ` : ''}
+                            <button class="event-action-btn delete" onclick="deleteEvent(${event.id})" title="Supprimer">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            eventsListEl.innerHTML = html;
+        }
+
+        // Gestion du formulaire
+        document.getElementById('showAddFormBtn').addEventListener('click', () => {
+            editingId = null;
+            document.getElementById('formTitle').innerHTML = '<i class="fas fa-plus-circle"></i> Ajouter un événement';
+            document.getElementById('eventId').value = '';
+            document.getElementById('eventName').value = '';
+            document.getElementById('eventDateTime').value = '';
+            document.getElementById('eventCategory').value = 'payment';
+            document.getElementById('eventGoal').value = '';
+            document.getElementById('eventAmount').value = '';
+            document.getElementById('eventLocation').value = '';
+            document.getElementById('eventDescription').value = '';
+            eventForm.style.display = 'block';
+        });
+
+        document.getElementById('closeFormBtn').addEventListener('click', () => {
+            eventForm.style.display = 'none';
+        });
+
+        document.getElementById('cancelFormBtn').addEventListener('click', () => {
+            eventForm.style.display = 'none';
+        });
+
+        // Sauvegarde du formulaire
+        document.getElementById('eventFormElement').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const eventData = {
+                id: editingId || Date.now(),
+                name: document.getElementById('eventName').value,
+                datetime: document.getElementById('eventDateTime').value,
+                category: document.getElementById('eventCategory').value,
+                goal: document.getElementById('eventGoal').value,
+                goalName: document.getElementById('eventGoal').selectedOptions[0]?.text.split(' ')[0] || null,
+                amount: parseFloat(document.getElementById('eventAmount').value) || 0,
+                location: document.getElementById('eventLocation').value,
+                description: document.getElementById('eventDescription').value,
+                color: getCategoryColor(document.getElementById('eventCategory').value)
+            };
+            
+            if (editingId) {
+                // Modification
+                const index = eventsData.findIndex(e => e.id === editingId);
+                if (index !== -1) {
+                    eventsData[index] = { ...eventsData[index], ...eventData };
+                }
+            } else {
+                // Ajout
+                eventsData.push(eventData);
+            }
+            
+            eventForm.style.display = 'none';
+            renderCalendar();
+            renderEventsList();
+        });
+
+        // Édition d'un événement
+        window.editEvent = function(id) {
+            const event = eventsData.find(e => e.id === id);
+            if (event) {
+                editingId = id;
+                document.getElementById('formTitle').innerHTML = '<i class="fas fa-edit"></i> Modifier l\'événement';
+                document.getElementById('eventId').value = event.id;
+                document.getElementById('eventName').value = event.name;
+                document.getElementById('eventDateTime').value = event.datetime;
+                document.getElementById('eventCategory').value = event.category;
+                document.getElementById('eventGoal').value = event.goal || '';
+                document.getElementById('eventAmount').value = event.amount;
+                document.getElementById('eventLocation').value = event.location || '';
+                document.getElementById('eventDescription').value = event.description || '';
+                eventForm.style.display = 'block';
+            }
+        };
+
+        // Suppression d'un événement
+        window.deleteEvent = function(id) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet événement ?')) {
+                eventsData = eventsData.filter(e => e.id !== id);
+                renderCalendar();
+                renderEventsList();
+            }
+        };
+
+        // Ajouter une dépense liée à un événement
+        window.addExpenseFromEvent = function(id) {
+            const event = eventsData.find(e => e.id === id);
+            if (event) {
+                alert(`Dépense créée à partir de l'événement "${event.name}" pour $${event.amount}`);
+                // Ici on pourrait rediriger vers le formulaire de dépense avec les champs pré-remplis
+            }
+        };
+
+        // Gestion des filtres
+        document.querySelectorAll('.event-filter').forEach(filter => {
+            filter.addEventListener('click', function() {
+                document.querySelectorAll('.event-filter').forEach(f => f.classList.remove('active'));
+                this.classList.add('active');
+                currentFilter = this.dataset.filter;
+                renderEventsList();
+            });
+        });
+
+        // Gestion de la recherche
+        document.getElementById('searchEventsBtn').addEventListener('click', () => {
+            searchTerm = document.getElementById('searchEvents').value;
+            renderEventsList();
+        });
+
+        document.getElementById('searchEvents').addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchTerm = e.target.value;
+                renderEventsList();
+            }
+        });
+
+        // Navigation mois
+        document.getElementById('prevMonth').addEventListener('click', () => {
+            currentMonth--;
+            if (currentMonth < 0) {
+                currentMonth = 11;
+                currentYear--;
+            }
+            renderCalendar();
+        });
+
+        document.getElementById('nextMonth').addEventListener('click', () => {
+            currentMonth++;
+            if (currentMonth > 11) {
+                currentMonth = 0;
+                currentYear++;
+            }
+            renderCalendar();
+        });
+
+        // Simuler une erreur de chargement (démo)
+        // setTimeout(() => {
+        //     loadingError.style.display = 'flex';
+        // }, 2000);
+
+        // Initialisation
+        renderCalendar();
+        renderEventsList();
+    </script>
+</body>
+</html>

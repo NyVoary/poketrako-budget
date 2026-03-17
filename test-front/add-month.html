@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cemdash · Nouveau mois</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Awesome 6 (gratuit) pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- MENU LATÉRAL (inspiré des trois maquettes) -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <!-- On peut mettre un petit icone ou nom -->
+        <i class="fas fa-regular fa-calendar-alt"></i> <span>Cemdash</span>
+      </div>
+      <nav class="nav">
+        <ul>
+          <li class="active"><i class="fas fa-chart-pie"></i> Dashboard</li>
+          <li><i class="fas fa-box"></i> Product</li>
+          <li><i class="fas fa-shopping-cart"></i> Order</li>
+          <li><i class="fas fa-users"></i> Customer</li>
+          <li><i class="fas fa-envelope"></i> Message</li>
+          <li><i class="fas fa-chart-line"></i> Report & Analytics</li>
+          <li><i class="fas fa-paper-plane"></i> Email</li>
+          <li><i class="fas fa-plug"></i> Integration</li>
+          <li><i class="fas fa-life-ring"></i> Help Center</li>
+          <li><i class="fas fa-star"></i> Feedback</li>
+          <li><i class="fas fa-cog"></i> Settings</li>
+        </ul>
+      </nav>
+      <div class="user-tag">
+        <i class="fas fa-user-circle"></i> Mikolin Stavana
+      </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="main-content">
+      <!-- En‑tête façon "Dashboard / General" -->
+      <header class="page-header">
+        <div class="header-left">
+          <h1>Mois de travail</h1>
+          <p class="breadcrumb"><i class="fas fa-calendar-plus"></i>  Ajouter un nouveau mois</p>
+        </div>
+        <div class="header-right">
+          <i class="fas fa-bell"></i>
+          <i class="fas fa-search"></i>
+          <div class="avatar">GS</div>
+        </div>
+      </header>
+
+      <!-- ZONE DE FORMULAIRE (inspirée des cartes, couleurs, espacements) -->
+      <div class="form-card">
+        <!-- Bouton retour en haut à droite dans la carte (ou tu peux le mettre ailleurs) -->
+        <div class="form-header">
+          <h2><i class="fas fa-plus-circle"></i> Nouveau mois</h2>
+          <button class="btn-back" onclick="history.back()"><i class="fas fa-arrow-left"></i> Retour</button>
+        </div>
+
+        <!-- Message d'erreur simulé (visible uniquement si besoin) -->
+        <div class="error-message" id="errorMessage" style="display: none;">
+          <i class="fas fa-exclamation-triangle"></i> Impossible de créer le mois. Vérifiez les champs.
+        </div>
+
+        <!-- Formulaire -->
+        <form id="addMonthForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="monthName"><i class="far fa-calendar-alt"></i> Nom du mois <span class="required">*</span></label>
+              <input type="text" id="monthName" placeholder="ex: Janvier, Février ..." value="Octobre">
+            </div>
+            <div class="form-group">
+              <label for="year"><i class="far fa-calendar"></i> Année <span class="required">*</span></label>
+              <input type="number" id="year" placeholder="2025" value="2025">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group full-width">
+              <label for="initialIncome"><i class="fas fa-coins"></i> Revenu initial (€) <span class="required">*</span></label>
+              <input type="number" id="initialIncome" placeholder="ex: 3500.00" value="4250.00">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="reset" class="btn-secondary"><i class="fas fa-undo-alt"></i> Effacer</button>
+            <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Créer le mois</button>
+          </div>
+        </form>
+
+        <!-- Exemple de “widget” inspiré des cartes de stats (déco) -->
+        <div class="month-preview">
+          <h4>Aperçu des derniers mois</h4>
+          <div class="preview-badges">
+            <span><i class="far fa-circle"></i> Septembre 2025 · 3 850 €</span>
+            <span><i class="far fa-circle"></i> Août 2025 · 4 120 €</span>
+            <span><i class="far fa-circle"></i> Juillet 2025 · 3 980 €</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Petite section inspiration "Upcoming / Cashflow" pour donner vie -->
+      <div class="dashboard-mini">
+        <div class="stat-blocks">
+          <div class="stat income">
+            <span>Revenu total (est.)</span>
+            <strong>€ 8.910,34</strong>
+            <small><i class="fas fa-arrow-up"></i> +12%</small>
+          </div>
+          <div class="stat expense">
+            <span>Dépenses moyennes</span>
+            <strong>€ 4.827,92</strong>
+            <small><i class="fas fa-arrow-down"></i> -9%</small>
+          </div>
+          <div class="stat balance">
+            <span>Balance</span>
+            <strong>€ 38.072,00</strong>
+          </div>
+        </div>
+        <!-- Graphique simplifié tout en CSS (juste pour le style) -->
+        <div class="tiny-chart">
+          <span>Jan</span><span>Fév</span><span>Mar</span><span>Avr</span><span>Mai</span><span>Juin</span>
+          <div class="bars">
+            <div style="height: 20px;"></div><div style="height: 40px;"></div><div style="height: 30px;"></div>
+            <div style="height: 60px;"></div><div style="height: 55px;"></div><div style="height: 70px;"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Petit script pour gérer l'affichage du message d'erreur -->
+  <script>
+    const form = document.getElementById('addMonthForm');
+    const errorDiv = document.getElementById('errorMessage');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();  // On empêche l'envoi réel pour la démo
+
+      // Simuler une erreur (par exemple si le champ nom est vide)
+      const monthName = document.getElementById('monthName').value.trim();
+      const year = document.getElementById('year').value.trim();
+      const income = document.getElementById('initialIncome').value.trim();
+
+      if (!monthName || !year || !income) {
+        // afficher le message d'erreur
+        errorDiv.style.display = 'flex';
+        // le faire disparaitre après 4 secondes (optionnel)
+        setTimeout(() => {
+          errorDiv.style.display = 'none';
+        }, 4000);
+      } else {
+        // Ici tu pourrais rediriger ou faire un vrai submit
+        alert('Mois créé avec succès (démo) !');
+        errorDiv.style.display = 'none';
+      }
+    });
+
+    // Pour le bouton "Effacer" (reset) on cache aussi le message d'erreur
+    form.addEventListener('reset', () => {
+      errorDiv.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

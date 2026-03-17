@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cemdash · Nouvel événement</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- MENU LATÉRAL (identique) -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <i class="fas fa-calendar-alt"></i> <span>Cemdash</span>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><i class="fas fa-chart-pie"></i> Dashboard</li>
+                    <li><i class="fas fa-box"></i> Product</li>
+                    <li><i class="fas fa-shopping-cart"></i> Order</li>
+                    <li><i class="fas fa-users"></i> Customer</li>
+                    <li class="active"><i class="fas fa-calendar-check"></i> Événements</li>
+                    <li><i class="fas fa-file-invoice"></i> Billing</li>
+                    <li><i class="fas fa-paper-plane"></i> Email</li>
+                    <li><i class="fas fa-plug"></i> Integration</li>
+                    <li><i class="fas fa-flag-checkered"></i> Objectifs</li>
+                    <li><i class="fas fa-life-ring"></i> Help Center</li>
+                    <li><i class="fas fa-star"></i> Feedback</li>
+                    <li><i class="fas fa-cog"></i> Settings</li>
+                </ul>
+            </nav>
+            <div class="user-tag">
+                <i class="fas fa-user-circle"></i> Mikolin Stavana
+            </div>
+        </aside>
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+            <!-- En-tête -->
+            <header class="page-header">
+                <div class="header-left">
+                    <h1>Événements</h1>
+                    <p class="breadcrumb"><i class="fas fa-calendar-plus"></i> Planifier un événement</p>
+                </div>
+                <div class="header-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-search"></i>
+                    <div class="avatar">GS</div>
+                </div>
+            </header>
+
+            <!-- FORMULAIRE DE CRÉATION D'ÉVÉNEMENT -->
+            <div class="event-card">
+                <!-- Bouton retour et titre -->
+                <div class="event-header">
+                    <h2><i class="fas fa-plus-circle"></i> Nouvel événement</h2>
+                    <button class="btn-back" onclick="history.back()"><i class="fas fa-arrow-left"></i> Retour</button>
+                </div>
+
+                <!-- Message d'erreur -->
+                <div class="error-message" id="eventError" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i> Impossible de créer l'événement. Vérifiez tous les champs obligatoires.
+                </div>
+
+                <!-- Formulaire -->
+                <form id="addEventForm">
+                    <div class="event-form-row">
+                        <div class="event-form-group">
+                            <label for="eventName"><i class="fas fa-tag"></i> Nom de l'événement <span class="required">*</span></label>
+                            <input type="text" id="eventName" placeholder="ex: Réunion d'équipe, Anniversaire, etc." value="Dribbble Subscription">
+                        </div>
+                        <div class="event-form-group">
+                            <label for="eventDate"><i class="far fa-calendar"></i> Date et heure <span class="required">*</span></label>
+                            <input type="datetime-local" id="eventDate" value="2025-10-31T09:00">
+                        </div>
+                    </div>
+
+                    <div class="event-form-row">
+                        <div class="event-form-group">
+                            <label for="eventCategory"><i class="fas fa-folder"></i> Catégorie <span class="required">*</span></label>
+                            <select id="eventCategory">
+                                <option value="meeting" selected>Réunion</option>
+                                <option value="deadline">Date limite</option>
+                                <option value="payment">Paiement</option>
+                                <option value="reminder">Rappel</option>
+                                <option value="goal">Objectif</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                        <div class="event-form-group">
+                            <label for="eventGoal"><i class="fas fa-flag-checkered"></i> Objectif lié</label>
+                            <select id="eventGoal">
+                                <option value="">-- Aucun objectif lié --</option>
+                                <option value="dream-house" selected>Dream House ($80,500)</option>
+                                <option value="holiday">Holiday ($20,000)</option>
+                                <option value="car">Nouvelle voiture ($25,000)</option>
+                                <option value="emergency">Fonds d'urgence ($10,000)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Sélecteur de couleur (catégorie visuelle) -->
+                    <div class="event-form-group full-width">
+                        <label><i class="fas fa-palette"></i> Couleur de l'événement</label>
+                        <div class="color-options">
+                            <div class="color-option color-purple selected" data-color="purple" title="Violet"></div>
+                            <div class="color-option color-blue" data-color="blue" title="Bleu"></div>
+                            <div class="color-option color-green" data-color="green" title="Vert"></div>
+                            <div class="color-option color-orange" data-color="orange" title="Orange"></div>
+                            <div class="color-option color-red" data-color="red" title="Rouge"></div>
+                            <div class="color-option color-pink" data-color="pink" title="Rose"></div>
+                        </div>
+                    </div>
+
+                    <!-- Options de rappel -->
+                    <div class="event-form-group full-width">
+                        <label><i class="fas fa-bell"></i> Rappels</label>
+                        <div class="event-reminder">
+                            <div class="event-reminder-item">
+                                <input type="checkbox" id="reminder1" checked>
+                                <label for="reminder1" style="margin-bottom: 0;">15 min avant</label>
+                            </div>
+                            <div class="event-reminder-item">
+                                <input type="checkbox" id="reminder2">
+                                <label for="reminder2" style="margin-bottom: 0;">1 heure avant</label>
+                            </div>
+                            <div class="event-reminder-item">
+                                <input type="checkbox" id="reminder3" checked>
+                                <label for="reminder3" style="margin-bottom: 0;">1 jour avant</label>
+                            </div>
+                            <div class="event-reminder-item">
+                                <input type="checkbox" id="reminder4">
+                                <label for="reminder4" style="margin-bottom: 0;">1 semaine avant</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="event-form-row">
+                        <div class="event-form-group full-width">
+                            <label for="eventDescription"><i class="fas fa-align-left"></i> Description (optionnel)</label>
+                            <textarea id="eventDescription" placeholder="Ajoutez des détails sur l'événement...">Paiement mensuel abonnement Dribbble</textarea>
+                        </div>
+                    </div>
+
+                    <div class="event-form-row">
+                        <div class="event-form-group">
+                            <label for="eventLocation"><i class="fas fa-map-marker-alt"></i> Lieu (optionnel)</label>
+                            <input type="text" id="eventLocation" placeholder="ex: Salle de réunion, URL, etc." value="En ligne">
+                        </div>
+                        <div class="event-form-group">
+                            <label for="eventRepeat"><i class="fas fa-repeat"></i> Répétition</label>
+                            <select id="eventRepeat">
+                                <option value="none" selected>Ne pas répéter</option>
+                                <option value="daily">Tous les jours</option>
+                                <option value="weekly">Toutes les semaines</option>
+                                <option value="monthly">Tous les mois</option>
+                                <option value="yearly">Tous les ans</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Boutons d'action -->
+                    <div class="event-actions">
+                        <button type="reset" class="btn-event-secondary"><i class="fas fa-undo-alt"></i> Effacer</button>
+                        <button type="submit" class="btn-event-primary"><i class="fas fa-save"></i> Créer l'événement</button>
+                    </div>
+                </form>
+
+                <!-- Calendrier miniature et événements à venir -->
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; margin-top: 2.5rem;">
+                    <!-- Mini calendrier -->
+                    <div class="mini-calendar">
+                        <div class="mini-calendar-header">
+                            <h4><i class="fas fa-calendar-alt"></i> Octobre 2025</h4>
+                            <div>
+                                <i class="fas fa-chevron-left" style="color: #94a3b8; margin-right: 10px; cursor: pointer;"></i>
+                                <i class="fas fa-chevron-right" style="color: #94a3b8; cursor: pointer;"></i>
+                            </div>
+                        </div>
+                        <div class="mini-calendar-days">
+                            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                        </div>
+                        <div class="mini-calendar-grid">
+                            <span class="calendar-day">29</span>
+                            <span class="calendar-day">30</span>
+                            <span class="calendar-day has-event">31</span>
+                            <span class="calendar-day">1</span>
+                            <span class="calendar-day">2</span>
+                            <span class="calendar-day">3</span>
+                            <span class="calendar-day">4</span>
+                            <span class="calendar-day">5</span>
+                            <span class="calendar-day">6</span>
+                            <span class="calendar-day">7</span>
+                            <span class="calendar-day">8</span>
+                            <span class="calendar-day">9</span>
+                            <span class="calendar-day">10</span>
+                            <span class="calendar-day">11</span>
+                            <span class="calendar-day">12</span>
+                            <span class="calendar-day">13</span>
+                            <span class="calendar-day">14</span>
+                            <span class="calendar-day has-event">15</span>
+                            <span class="calendar-day">16</span>
+                            <span class="calendar-day">17</span>
+                            <span class="calendar-day">18</span>
+                            <span class="calendar-day">19</span>
+                            <span class="calendar-day">20</span>
+                            <span class="calendar-day">21</span>
+                            <span class="calendar-day">22</span>
+                            <span class="calendar-day">23</span>
+                            <span class="calendar-day">24</span>
+                            <span class="calendar-day">25</span>
+                            <span class="calendar-day">26</span>
+                            <span class="calendar-day">27</span>
+                            <span class="calendar-day">28</span>
+                            <span class="calendar-day">29</span>
+                            <span class="calendar-day">30</span>
+                            <span class="calendar-day">31</span>
+                            <span class="calendar-day">1</span>
+                        </div>
+                    </div>
+
+                    <!-- Événements à venir -->
+                    <div class="events-preview" style="margin-top: 0;">
+                        <h4><i class="fas fa-history"></i> Événements à venir</h4>
+                        
+                        <div class="event-preview-item">
+                            <div class="event-preview-date">
+                                <div class="day">31</div>
+                                <div class="month">OCT</div>
+                            </div>
+                            <div class="event-preview-info">
+                                <h5>
+                                    Dribbble Subscription
+                                    <span class="event-preview-tag payment">Paiement</span>
+                                </h5>
+                                <p>
+                                    <i class="far fa-clock"></i> 09:00
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-flag-checkered"></i> Dream House
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="event-preview-item">
+                            <div class="event-preview-date">
+                                <div class="day">2</div>
+                                <div class="month">NOV</div>
+                            </div>
+                            <div class="event-preview-info">
+                                <h5>
+                                    iCloud Storage
+                                    <span class="event-preview-tag payment">Paiement</span>
+                                </h5>
+                                <p>
+                                    <i class="far fa-clock"></i> 10:30
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-flag-checkered"></i> Holiday
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="event-preview-item">
+                            <div class="event-preview-date">
+                                <div class="day">2</div>
+                                <div class="month">NOV</div>
+                            </div>
+                            <div class="event-preview-info">
+                                <h5>
+                                    Spotify Premium
+                                    <span class="event-preview-tag payment">Paiement</span>
+                                </h5>
+                                <p>
+                                    <i class="far fa-clock"></i> 14:00
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-flag-checkered"></i> Holiday
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="event-preview-item">
+                            <div class="event-preview-date">
+                                <div class="day">3</div>
+                                <div class="month">NOV</div>
+                            </div>
+                            <div class="event-preview-info">
+                                <h5>
+                                    Figma Subscription
+                                    <span class="event-preview-tag payment">Paiement</span>
+                                </h5>
+                                <p>
+                                    <i class="far fa-clock"></i> 09:00
+                                    <i class="fas fa-circle"></i>
+                                    <i class="fas fa-flag-checkered"></i> Dream House
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistiques rapides -->
+            <div class="dashboard-mini">
+                <div class="stat-blocks">
+                    <div class="stat">
+                        <span>Événements ce mois</span>
+                        <strong>12</strong>
+                        <small><i class="fas fa-arrow-up" style="color: #8b5cf6;"></i> +4</small>
+                    </div>
+                    <div class="stat">
+                        <span>Prochains paiements</span>
+                        <strong>4</strong>
+                        <small style="color: #8b5cf6;">cette semaine</small>
+                    </div>
+                    <div class="stat">
+                        <span>Objectifs liés</span>
+                        <strong>3</strong>
+                        <small>sur 8 objectifs</small>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script pour la gestion d'erreur et interactions -->
+    <script>
+        const eventForm = document.getElementById('addEventForm');
+        const eventError = document.getElementById('eventError');
+
+        eventForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Récupération des champs obligatoires
+            const eventName = document.getElementById('eventName').value.trim();
+            const eventDate = document.getElementById('eventDate').value;
+            const eventCategory = document.getElementById('eventCategory').value;
+
+            // Vérification simple
+            if (!eventName || !eventDate || !eventCategory) {
+                eventError.style.display = 'flex';
+                setTimeout(() => {
+                    eventError.style.display = 'none';
+                }, 4000);
+            } else {
+                alert('Événement créé avec succès ! (démo)');
+                eventError.style.display = 'none';
+                
+                console.log('Événement créé:', {
+                    name: eventName,
+                    date: eventDate,
+                    category: eventCategory
+                });
+            }
+        });
+
+        // Cacher l'erreur au reset
+        eventForm.addEventListener('reset', () => {
+            eventError.style.display = 'none';
+        });
+
+        // Gestionnaire de sélection des couleurs
+        const colorOptions = document.querySelectorAll('.color-option');
+        colorOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                colorOptions.forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Prévisualisation de la date dans le mini-calendrier (simulation)
+        const dateInput = document.getElementById('eventDate');
+        dateInput.addEventListener('change', function() {
+            if (this.value) {
+                const date = new Date(this.value);
+                const day = date.getDate();
+                console.log('Date sélectionnée:', day);
+                // Ici on pourrait ajouter une classe au jour correspondant dans le calendrier
+            }
+        });
+    </script>
+</body>
+</html>

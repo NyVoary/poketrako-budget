@@ -29,6 +29,15 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
+
+      {/* Animated background orbs */}
+      <div className="login-bg">
+        <div className="login-bg-orb" />
+        <div className="login-bg-orb" />
+        <div className="login-bg-orb" />
+        <div className="login-bg-orb" />
+      </div>
+
       <div className="login-card">
 
         <div className="login-logo">
