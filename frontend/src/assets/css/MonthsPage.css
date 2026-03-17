@@ -1,15 +1,18 @@
 /* ══════════════════════════════════════════════════════════════
-   Months Page — Glass Month Cards
+   Months Page — Clean Month Cards
    ══════════════════════════════════════════════════════════════ */
 
 .months-page {}
 
 /* ── Month Form ─────────────────────────────────────────────── */
 .month-form .month-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  display: flex;
+  gap: 1.8rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.month-form .month-form-row .form-field {
+  flex: 1 1 200px;
 }
 
 /* ── Month List ─────────────────────────────────────────────── */
@@ -20,34 +23,20 @@
 }
 
 .month-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-3xl);
   padding: var(--space-5) var(--space-6);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   transition: all var(--transition-base);
-  position: relative;
-  overflow: hidden;
 }
 .month-card:hover {
   border-color: var(--color-primary);
-  box-shadow: var(--shadow-lg), var(--shadow-glow-sm);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
 }
 .month-active {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 1px var(--color-primary), var(--shadow-sm), var(--shadow-glow-sm);
-}
-.month-active::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient-primary);
+  border-left: 5px solid var(--color-primary);
 }
 
 .month-card-header {
@@ -59,8 +48,8 @@
 }
 
 .month-name {
-  font-weight: 700;
-  font-size: 1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
   color: var(--color-dark);
 }
 
@@ -73,15 +62,15 @@
 
 .month-stat-label {
   display: block;
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--color-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 .month-stat-value {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 .month-stat-value.negative {
   color: var(--color-error);
@@ -94,6 +83,7 @@
 
 @media (max-width: 640px) {
   .month-form .month-form-row {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 1rem;
   }
 }

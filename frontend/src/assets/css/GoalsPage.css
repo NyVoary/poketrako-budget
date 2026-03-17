@@ -1,34 +1,22 @@
 /* ══════════════════════════════════════════════════════════════
-   Goals Page — Glass Cards with Gradient Progress
+   Goals Page — Amber Accent, Progress Cards
    ══════════════════════════════════════════════════════════════ */
 
 .goals-page {}
 
 /* ── Summary ───────────────────────────────────────────────── */
 .goals-summary {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-goals);
+  border-radius: var(--radius-3xl);
   padding: var(--space-6);
   margin-bottom: var(--space-8);
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
-}
-.goals-summary::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--gradient-primary);
+  box-shadow: var(--shadow-card);
 }
 .goals-summary p {
   margin-bottom: 0.3rem;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
@@ -39,10 +27,13 @@
 }
 .goals-form-section h2,
 .goals-list-section h2 {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   margin-bottom: var(--space-4);
   color: var(--color-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .goals-list-section {
   margin-bottom: var(--space-8);
@@ -50,42 +41,51 @@
 
 /* ── Goal Form ─────────────────────────────────────────────── */
 .goal-form .goal-form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
+  display: flex;
+  gap: 1.8rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.goal-form .goal-form-row .form-field {
+  flex: 1 1 200px;
 }
 
 .goal-form-actions {
   display: flex;
   gap: var(--space-3);
+  justify-content: flex-end;
+  border-top: 1px solid var(--color-border);
+  padding-top: 2rem;
 }
 
 /* ── Fund Goal Form ────────────────────────────────────────── */
 .fund-goal-form {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-goals);
+  border-radius: var(--radius-3xl);
   padding: var(--space-6);
-  box-shadow: var(--shadow-sm), var(--shadow-glow-sm);
+  box-shadow: var(--shadow-card);
 }
 .fund-goal-form h3 {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 600;
   margin-bottom: var(--space-3);
+  color: var(--color-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 .fund-goal-info {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   margin-bottom: var(--space-4);
   color: var(--color-muted);
-  font-weight: 500;
+  font-weight: 400;
 }
 .fund-goal-row {
   display: flex;
   align-items: flex-end;
-  gap: var(--space-3);
+  gap: var(--space-4);
 }
 .fund-goal-row .form-field {
   flex: 1;
@@ -93,25 +93,42 @@
 
 /* ── Goal Card ─────────────────────────────────────────────── */
 .goal-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-3xl);
   padding: var(--space-6);
   margin-bottom: var(--space-4);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-card);
   transition: all var(--transition-base);
-  position: relative;
-  overflow: hidden;
 }
 .goal-card:hover {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-lg), var(--shadow-glow-sm);
-  transform: translateY(-2px);
+  border-color: var(--color-goals);
+  box-shadow: 0 4px 10px rgba(245, 158, 11, 0.08);
 }
 .goal-card.completed {
   opacity: 0.6;
+}
+
+.goal-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.goal-card-progress-ring {
+  flex-shrink: 0;
+}
+
+.goal-card-pct {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-goals);
+}
+
+.goal-card-info {
+  flex: 1;
+  min-width: 0;
 }
 
 .goal-card-header {
@@ -121,15 +138,16 @@
   margin-bottom: var(--space-4);
 }
 .goal-card-name {
-  font-size: 1rem;
-  font-weight: 700;
-  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+  color: var(--color-dark);
 }
 .goal-deadline {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--color-muted);
   display: block;
-  font-weight: 500;
+  font-weight: 400;
 }
 .goal-card-actions {
   display: flex;
@@ -139,45 +157,49 @@
 .goal-card-amounts {
   display: flex;
   gap: var(--space-3);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   margin-bottom: var(--space-3);
 }
-.goal-card-amounts span:first-child {
-  font-weight: 800;
-  background: var(--gradient-primary);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.goal-amount-current {
+  font-weight: 700;
+  color: var(--color-goals);
+  font-size: 1.1rem;
+}
+.goal-amount-sep {
+  color: var(--color-subtle);
+}
+.goal-amount-target {
+  color: var(--color-muted);
 }
 
 /* ── Progress bar ──────────────────────────────────────────── */
 .goal-progress-bar {
   width: 100%;
-  height: 0.55rem;
-  background: var(--color-primary-50);
+  height: 8px;
+  background: #e2e8f0;
   border-radius: var(--radius-full);
   overflow: hidden;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.5rem;
 }
 .goal-progress-fill {
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--color-goals);
   border-radius: var(--radius-full);
   transition: width var(--transition-slow);
 }
 .goal-card.completed .goal-progress-fill {
-  background: var(--gradient-fresh);
+  background: var(--color-success);
 }
 
 .goal-progress-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--color-muted);
   margin-bottom: 0.2rem;
 }
 
 .goal-recommendation {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   color: var(--color-muted);
   margin: 0;
   font-style: italic;
@@ -185,6 +207,7 @@
 
 @media (max-width: 640px) {
   .goal-form .goal-form-row {
-    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 1rem;
   }
 }
