@@ -101,11 +101,11 @@ class DashboardController extends Controller
             ->with('category')
             ->get();
 
-        $categories = collect();
+        $categories = [];
 
         foreach ($fixedCharges as $fc) {
             $catName = $fc->category?->name ?? 'Sans catégorie';
-            if (!$categories->has($catName)) {
+            if (!isset($categories[$catName])) {
                 $categories[$catName] = ['name' => $catName, 'planned' => 0, 'actual' => 0];
             }
             $categories[$catName]['planned'] += $fc->amount;
@@ -113,13 +113,13 @@ class DashboardController extends Controller
 
         foreach ($expenses as $exp) {
             $catName = $exp->category?->name ?? 'Sans catégorie';
-            if (!$categories->has($catName)) {
+            if (!isset($categories[$catName])) {
                 $categories[$catName] = ['name' => $catName, 'planned' => 0, 'actual' => 0];
             }
             $categories[$catName]['actual'] += $exp->amount;
         }
 
-        $result = $categories->map(fn ($item) => [
+        $result = collect($categories)->map(fn ($item) => [
             'name'    => $item['name'],
             'planned' => round($item['planned'], 2),
             'actual'  => round($item['actual'], 2),
