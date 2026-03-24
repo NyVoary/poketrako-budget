@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\EventResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -37,6 +38,30 @@ class DashboardController extends Controller
             ->where('is_active', true)
             ->sum('amount');
 
+        // Event forecasts: upcoming/in_progress events with budget
+        $upcomingEvents = $request->user()->events()
+            ->whereIn('status', ['upcoming', 'in_progress'])
+            ->whereNotNull('estimated_budget')
+            ->where('estimated_budget', '>', 0)
+            ->with(['category'])
+            ->withSum('transactions', 'amount')
+            ->orderBy('start_date')
+            ->get();
+
+        $eventForecasts = $upcomingEvents->map(fn ($event) => [
+            'id'                  => $event->id,
+            'name'                => $event->name,
+            'start_date'          => $event->start_date->format('Y-m-d'),
+            'end_date'            => $event->end_date?->format('Y-m-d'),
+            'estimated_budget'    => (float) $event->estimated_budget,
+            'actual_spent'        => (float) ($event->transactions_sum_amount ?? 0),
+            'monthly_reservation' => $event->monthly_reservation,
+            'category'            => $event->category ? ['id' => $event->category->id, 'name' => $event->category->name] : null,
+            'status'              => $event->status,
+        ])->filter(fn ($f) => $f['monthly_reservation'] > 0)->values();
+
+        $totalReserved = $eventForecasts->sum('monthly_reservation');
+
         return response()->json([
             'month' => [
                 'id'      => $month->id,
@@ -50,6 +75,9 @@ class DashboardController extends Controller
             'transaction_count'   => $transactions->count(),
             'fixed_charges_total' => round($fixedChargesTotal, 2),
             'by_category'         => $byCategory,
+            'event_forecasts'     => $eventForecasts,
+            'total_reserved'      => round($totalReserved, 2),
+            'available_balance'   => round($month->balance - $totalReserved, 2),
         ]);
     }
 
