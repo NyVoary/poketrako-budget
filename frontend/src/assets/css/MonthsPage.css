@@ -31,12 +31,12 @@
   transition: all var(--transition-base);
 }
 .month-card:hover {
-  border-color: rgba(108, 92, 231, 0.3);
+  border-color: rgba(30, 41, 59, 0.15);
   box-shadow: var(--shadow-lg);
 }
 .month-active {
-  border-color: var(--color-primary);
-  background: rgba(108, 92, 231, 0.02);
+  border-color: #1e293b;
+  background: rgba(30, 41, 59, 0.02);
 }
 
 .month-card-header {

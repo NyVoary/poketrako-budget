@@ -47,8 +47,8 @@
   color: var(--color-error);
 }
 .stat-icon.balance {
-  background: #f0edff;
-  color: var(--color-primary);
+  background: #f1f5f9;
+  color: #1e293b;
 }
 .stat-icon.count {
   background: #ecfeff;
@@ -105,22 +105,22 @@
   gap: 8px;
 }
 .evolution-header select {
-  padding: 0.5rem 1rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  background: #faf8ff;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f1f5f9;
   color: var(--color-text);
-  font-size: 0.9rem;
+  font-size: 14px;
   font-weight: 500;
   outline: none;
-  transition: all var(--transition-base);
+  transition: all 0.2s;
 }
 .evolution-header select:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-accent);
 }
 .evolution-header select:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-light);
 }
 
 .dashboard-evolution-section .chart-container {

@@ -31,17 +31,17 @@
 .inline-edit input {
   width: 140px;
   padding: 0.5rem 0.8rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
   font-size: 0.9rem;
   outline: none;
-  background: #faf8ff;
+  background: #f1f5f9;
   color: var(--color-text);
-  transition: all var(--transition-base);
+  transition: all 0.2s;
 }
 .inline-edit input:focus {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.12);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-light);
 }
 
 /* ── Transactions section ──────────────────────────────────── */
@@ -95,7 +95,7 @@
   transition: all var(--transition-base);
 }
 .transaction-item:hover {
-  border-color: rgba(108, 92, 231, 0.3);
+  border-color: rgba(30, 41, 59, 0.15);
   box-shadow: var(--shadow-md);
 }
 
@@ -140,8 +140,8 @@
 .transaction-category {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #7c3aed;
-  background: #f5f3ff;
+  color: #475569;
+  background: #f1f5f9;
   padding: 0.25rem 0.85rem;
   border-radius: var(--radius-full);
   white-space: nowrap;

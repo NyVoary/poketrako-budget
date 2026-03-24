@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import '../assets/css/LoginPage.css';
 
 export default function LoginPage() {
-  const { login }  = useAuth();
+  const { user, login }  = useAuth();
   const navigate   = useNavigate();
 
   const [email,     setEmail]     = useState('');
@@ -13,13 +13,15 @@ export default function LoginPage() {
   const [error,     setError]     = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
+  if (user) return <Navigate to="/dashboard" replace />;
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
     setIsLoading(true);
     try {
       await login(email, password);
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       setError(err.message ?? 'Identifiants invalides.');
     } finally {
