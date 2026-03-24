@@ -19,24 +19,24 @@ export default function CategoryForm({ initial, onSave, onCancel, isLoading }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
+    <form onSubmit={handleSubmit} className="category-form">
       <input
         name="name"
         placeholder="Nom de la catégorie"
         value={form.name}
         onChange={handleChange}
         required
-        style={{ flex: 1, minWidth: '160px' }}
+        className="category-form-input"
       />
-      <select name="type" value={form.type} onChange={handleChange}>
+      <select name="type" value={form.type} onChange={handleChange} className="category-form-select">
         <option value="variable">Variable</option>
         <option value="fixe">Fixe</option>
       </select>
-      <button type="submit" disabled={isLoading}>
+      <button type="submit" className="btn btn-primary btn-sm" disabled={isLoading}>
         {initial ? 'Enregistrer' : 'Ajouter'}
       </button>
       {onCancel && (
-        <button type="button" onClick={onCancel} disabled={isLoading}>
+        <button type="button" className="btn btn-sm" onClick={onCancel} disabled={isLoading}>
           Annuler
         </button>
       )}

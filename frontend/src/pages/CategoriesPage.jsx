@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import CategoryForm from '../components/categories/CategoryForm';
+import { Link } from 'react-router-dom';
 import CategoryList from '../components/categories/CategoryList';
-import { useAuth } from '../hooks/useAuth';
 import { categoriesService } from '../services/categories';
+import '../assets/css/CategoriesPage.css';
 
 export default function CategoriesPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
-
   const [categories, setCategories] = useState([]);
   const [editingId,  setEditingId]  = useState(null);
   const [isSaving,   setIsSaving]   = useState(false);
@@ -19,18 +15,6 @@ export default function CategoriesPage() {
       .then(data => setCategories(data.data))
       .catch(() => setError('Impossible de charger les catégories.'));
   }, []);
-
-  async function handleCreate(data) {
-    setIsSaving(true);
-    try {
-      const res = await categoriesService.create(data);
-      setCategories(prev => [...prev, res.data]);
-    } catch {
-      setError('Erreur lors de la création.');
-    } finally {
-      setIsSaving(false);
-    }
-  }
 
   async function handleUpdate(id, data) {
     setIsSaving(true);
@@ -56,22 +40,13 @@ export default function CategoriesPage() {
   }
 
   return (
-    <div style={{ maxWidth: '600px', margin: '2rem auto', padding: '0 1rem' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+    <div className="categories-page">
+      <div className="page-header">
         <h1>Catégories</h1>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
+        <Link to="/categories/new" className="btn btn-primary">Nouvelle catégorie</Link>
       </div>
 
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-
-      <section style={{ marginBottom: '1.5rem' }}>
-        <h2 style={{ fontSize: '1rem', marginBottom: '0.5rem' }}>Nouvelle catégorie</h2>
-        <CategoryForm onSave={handleCreate} isLoading={isSaving} />
-      </section>
+      {error && <p className="error-message">{error}</p>}
 
       <CategoryList
         categories={categories}

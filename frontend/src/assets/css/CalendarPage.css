@@ -1,0 +1,162 @@
+/* ══════════════════════════════════════════════════════════════
+   Calendar Page — Year Overview
+   ══════════════════════════════════════════════════════════════ */
+
+.calendar-page {}
+
+/* ── Year stats ──────────────────────────────────────────────── */
+.calendar-year-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+
+/* ── Grid ────────────────────────────────────────────────────── */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+/* ── Cell ────────────────────────────────────────────────────── */
+.calendar-cell {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-5);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-card);
+}
+
+.calendar-cell.has-data {
+  cursor: pointer;
+}
+.calendar-cell.has-data:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.calendar-cell.active {
+  border-color: var(--color-success);
+  border-width: 2px;
+}
+
+.calendar-cell.current:not(.has-data) {
+  border-color: var(--color-accent);
+  border-style: dashed;
+  border-width: 2px;
+}
+
+.calendar-cell.past:not(.has-data) {
+  opacity: 0.5;
+}
+
+/* ── Cell header ──────────────────────────────────────────────── */
+.calendar-cell-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.calendar-month-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.calendar-badge-active {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #059669;
+  background: #ecfdf5;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+.calendar-badge-closed {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  background: #f1f5f9;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-full);
+}
+
+/* ── Cell body ────────────────────────────────────────────────── */
+.calendar-cell-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.calendar-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.calendar-stat-label {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.calendar-stat-value {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-dark);
+}
+.calendar-stat-value.income   { color: var(--color-success); }
+.calendar-stat-value.expense  { color: var(--color-error); }
+.calendar-stat-value.negative { color: var(--color-error); }
+
+.calendar-stat-balance {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Empty cell ───────────────────────────────────────────────── */
+.calendar-cell-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-subtle);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .calendar-year-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .calendar-year-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .calendar-grid {
+    grid-template-columns: 1fr;
+  }
+}

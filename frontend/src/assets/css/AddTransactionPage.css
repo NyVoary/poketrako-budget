@@ -1,0 +1,40 @@
+/* ══════════════════════════════════════════════════════════════
+   Add Transaction / Revenue Page
+   ══════════════════════════════════════════════════════════════ */
+
+.add-transaction-page {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.add-transaction-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.success-message {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-success-light);
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-xl);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  font-size: 0.9rem;
+  animation: fadeInUp 0.3s ease;
+}
+
+.link-accent {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link-accent:hover {
+  color: var(--color-primary);
+}

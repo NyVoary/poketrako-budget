@@ -1,18 +1,13 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import MonthForm from '../components/months/MonthForm';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import MonthList from '../components/months/MonthList';
-import { useAuth } from '../hooks/useAuth';
 import { monthsService } from '../services/months';
-import './MonthsPage.css';
+import '../assets/css/MonthsPage.css';
 
 export default function MonthsPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
-
-  const [months,   setMonths]   = useState([]);
-  const [isSaving, setIsSaving] = useState(false);
-  const [error,    setError]    = useState('');
+  const [months,       setMonths]       = useState([]);
+  const [error,        setError]        = useState('');
+  const [selectedYear, setSelectedYear] = useState(String(new Date().getFullYear()));
 
   useEffect(() => {
     monthsService.list()
@@ -20,22 +15,15 @@ export default function MonthsPage() {
       .catch(() => setError('Impossible de charger les mois.'));
   }, []);
 
-  async function handleCreate(data) {
-    setIsSaving(true);
-    setError('');
-    try {
-      const res = await monthsService.create(data);
-      // Le nouveau mois est actif, les anciens passent à "closed"
-      setMonths(prev => [
-        res.data,
-        ...prev.map(m => m.status === 'active' ? { ...m, status: 'closed' } : m),
-      ]);
-    } catch (err) {
-      setError(err.data?.message || 'Erreur lors de la création.');
-    } finally {
-      setIsSaving(false);
-    }
-  }
+  const years = useMemo(() => {
+    const set = new Set(months.map(m => m.year));
+    return [...set].sort((a, b) => b - a);
+  }, [months]);
+
+  const filteredMonths = useMemo(() => {
+    if (selectedYear === 'all') return months;
+    return months.filter(m => String(m.year) === selectedYear);
+  }, [months, selectedYear]);
 
   async function handleDelete(id) {
     if (!confirm('Supprimer ce mois ?')) return;
@@ -49,23 +37,28 @@ export default function MonthsPage() {
 
   return (
     <div className="months-page">
-      <div className="months-header">
+      <div className="page-header">
         <h1>Mes mois</h1>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
+        <div className="page-header-actions">
+          {years.length > 0 && (
+            <select
+              className="year-filter"
+              value={selectedYear}
+              onChange={e => setSelectedYear(e.target.value)}
+            >
+              <option value="all">Toutes les années</option>
+              {years.map(y => (
+                <option key={y} value={String(y)}>{y}</option>
+              ))}
+            </select>
+          )}
+          <Link to="/months/new" className="btn btn-primary">Nouveau mois</Link>
+        </div>
       </div>
 
       {error && <p className="error-message">{error}</p>}
 
-      <section className="months-new">
-        <h2>Nouveau mois</h2>
-        <MonthForm onSave={handleCreate} isLoading={isSaving} />
-      </section>
-
-      <MonthList months={months} onDelete={handleDelete} />
+      <MonthList months={filteredMonths} onDelete={handleDelete} />
     </div>
   );
 }

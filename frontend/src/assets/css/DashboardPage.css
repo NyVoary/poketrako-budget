@@ -1,0 +1,152 @@
+/* ══════════════════════════════════════════════════════════════
+   Dashboard Page — Luminous Airy Stats & Charts
+   ══════════════════════════════════════════════════════════════ */
+
+.dashboard-page {}
+
+.dashboard-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ── Stats Cards ───────────────────────────────────────────── */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+
+.dashboard-stats .stat-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-stats .stat-value.income   { color: var(--color-success); }
+.dashboard-stats .stat-value.expense  { color: var(--color-error); }
+.dashboard-stats .stat-value.negative { color: var(--color-error); }
+
+/* ── Stat icon backgrounds ───────────────────────────────────── */
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.stat-icon.income {
+  background: #ecfdf5;
+  color: var(--color-success);
+}
+.stat-icon.expense {
+  background: #fef2f2;
+  color: var(--color-error);
+}
+.stat-icon.balance {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+.stat-icon.count {
+  background: #ecfeff;
+  color: #0891b2;
+}
+
+/* ── Charts Row ────────────────────────────────────────────── */
+.dashboard-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  margin-bottom: var(--space-10);
+}
+
+/* ── Chart Container ───────────────────────────────────────── */
+.chart-container {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+  transition: all var(--transition-base);
+}
+.chart-container:hover {
+  box-shadow: var(--shadow-lg);
+}
+.chart-container h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Evolution Section ─────────────────────────────────────── */
+.dashboard-evolution-section {
+  margin-bottom: var(--space-10);
+}
+.evolution-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+.evolution-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.evolution-header select {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s;
+}
+.evolution-header select:hover {
+  border-color: var(--color-accent);
+}
+.evolution-header select:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px var(--color-accent-light);
+}
+
+.dashboard-evolution-section .chart-container {
+  padding-top: var(--space-3);
+}
+.dashboard-evolution-section .chart-container h3 {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dashboard-charts-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+}

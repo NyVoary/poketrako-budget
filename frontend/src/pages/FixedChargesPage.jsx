@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import FixedChargeForm from '../components/fixedCharges/FixedChargeForm';
 import FixedChargeList from '../components/fixedCharges/FixedChargeList';
-import { useAuth } from '../hooks/useAuth';
+import ExportButton from '../components/common/ExportButton';
+import { exportsService } from '../services/exports';
 import { fixedChargesService } from '../services/fixedCharges';
-import './FixedChargesPage.css';
+import '../assets/css/FixedChargesPage.css';
 
 export default function FixedChargesPage() {
-  const { user, logout } = useAuth();
-  const navigate         = useNavigate();
 
   const [charges,  setCharges]  = useState([]);
   const [editing,  setEditing]  = useState(null);
@@ -20,19 +19,6 @@ export default function FixedChargesPage() {
       .then(data => setCharges(data.data))
       .catch(() => setError('Impossible de charger les charges fixes.'));
   }, []);
-
-  async function handleCreate(data) {
-    setIsSaving(true);
-    setError('');
-    try {
-      const res = await fixedChargesService.create(data);
-      setCharges(prev => [...prev, res.data]);
-    } catch (err) {
-      setError(err.data?.message || 'Erreur lors de la création.');
-    } finally {
-      setIsSaving(false);
-    }
-  }
 
   async function handleUpdate(data) {
     if (!editing) return;
@@ -65,13 +51,12 @@ export default function FixedChargesPage() {
 
   return (
     <div className="fixed-charges-page">
-      <div className="fixed-charges-header">
+      <div className="page-header">
         <h1>Charges fixes</h1>
-        <span>
-          {user?.name} —{' '}
-          <button onClick={logout}>Déconnexion</button>{' '}
-          <button onClick={() => navigate('/')}>Accueil</button>
-        </span>
+        <div className="page-header-actions">
+          <ExportButton onClick={() => exportsService.chargesFixes()} label="Export PDF" />
+          <Link to="/fixed-charges/new" className="btn btn-primary">Nouvelle charge</Link>
+        </div>
       </div>
 
       {error && <p className="error-message">{error}</p>}
@@ -81,15 +66,17 @@ export default function FixedChargesPage() {
         <p className="hint">Ces charges seront automatiquement ajoutées comme dépenses à chaque nouveau mois.</p>
       </div>
 
-      <section className="fixed-charges-new">
-        <h2>{editing ? 'Modifier la charge' : 'Nouvelle charge fixe'}</h2>
-        <FixedChargeForm
-          onSave={editing ? handleUpdate : handleCreate}
-          isLoading={isSaving}
-          editing={editing}
-          onCancelEdit={() => setEditing(null)}
-        />
-      </section>
+      {editing && (
+        <section className="fixed-charges-edit">
+          <h2 className="section-title">Modifier la charge</h2>
+          <FixedChargeForm
+            onSave={handleUpdate}
+            isLoading={isSaving}
+            editing={editing}
+            onCancelEdit={() => setEditing(null)}
+          />
+        </section>
+      )}
 
       <FixedChargeList
         charges={charges}

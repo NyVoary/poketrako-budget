@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\FixedChargeController;
 use App\Http\Controllers\Api\GoalController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EventController;
+use App\Http\Controllers\Api\ExportController;
 use App\Http\Controllers\Api\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,4 +34,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('dashboard/current-month', [DashboardController::class, 'currentMonth']);
     Route::get('dashboard/evolution', [DashboardController::class, 'evolution']);
     Route::get('dashboard/comparison', [DashboardController::class, 'comparison']);
+
+    Route::prefix('exports')->group(function () {
+        Route::get('months/{month}/etat-caisse', [ExportController::class, 'etatDeCaisse']);
+        Route::get('months/{month}/depenses', [ExportController::class, 'depensesMensuelles']);
+        Route::get('charges-fixes', [ExportController::class, 'chargesFixes']);
+    });
 });
