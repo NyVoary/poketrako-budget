@@ -110,6 +110,8 @@ class TestDataSeeder extends Seeder
             'estimated_budget' => 600000,
             'start_date'       => '2025-12-20',
             'end_date'         => '2025-12-27',
+            'status'           => 'completed',
+            'completed_at'     => '2025-12-28',
         ]);
         $evPaques = Event::create([
             'user_id'          => $user->id,
@@ -120,6 +122,7 @@ class TestDataSeeder extends Seeder
             'estimated_budget' => 200000,
             'start_date'       => '2026-04-05',
             'end_date'         => '2026-04-06',
+            'status'           => 'upcoming',
         ]);
         $evFeteMeres = Event::create([
             'user_id'          => $user->id,
@@ -130,6 +133,7 @@ class TestDataSeeder extends Seeder
             'estimated_budget' => 150000,
             'start_date'       => '2026-05-31',
             'end_date'         => '2026-05-31',
+            'status'           => 'upcoming',
         ]);
         $evFeteMg = Event::create([
             'user_id'          => $user->id,
@@ -140,6 +144,7 @@ class TestDataSeeder extends Seeder
             'estimated_budget' => 100000,
             'start_date'       => '2026-06-26',
             'end_date'         => '2026-06-26',
+            'status'           => 'upcoming',
         ]);
         $evRentree = Event::create([
             'user_id'          => $user->id,
@@ -150,6 +155,7 @@ class TestDataSeeder extends Seeder
             'estimated_budget' => 1200000,
             'start_date'       => '2026-10-01',
             'end_date'         => '2026-10-15',
+            'status'           => 'upcoming',
         ]);
         $evVoyageFianara = Event::create([
             'user_id'          => $user->id,
@@ -160,6 +166,7 @@ class TestDataSeeder extends Seeder
             'estimated_budget' => 250000,
             'start_date'       => '2026-01-15',
             'end_date'         => '2026-12-15',
+            'status'           => 'in_progress',
         ]);
 
         // ══════════════════════════════════════════════════════════════
