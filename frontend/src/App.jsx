@@ -15,6 +15,7 @@ import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
 import MonthDetailPage from './pages/MonthDetailPage';
 import FixedChargesPage from './pages/FixedChargesPage';
+import EventDetailPage from './pages/EventDetailPage';
 import EventsPage from './pages/EventsPage';
 import GoalsPage from './pages/GoalsPage';
 import MonthsPage from './pages/MonthsPage';
@@ -39,6 +40,7 @@ export default function App() {
               <Route path="/goals/new" element={<AddGoalPage />} />
               <Route path="/events" element={<EventsPage />} />
               <Route path="/events/new" element={<AddEventPage />} />
+              <Route path="/events/:id" element={<EventDetailPage />} />
               <Route path="/transactions/new" element={<AddTransactionPage />} />
               <Route path="/revenus/new" element={<AddRevenuePage />} />
               <Route path="/calendar" element={<CalendarPage />} />
