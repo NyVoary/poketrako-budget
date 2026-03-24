@@ -7,6 +7,9 @@ import AddEventPage from './pages/AddEventPage';
 import AddFixedChargePage from './pages/AddFixedChargePage';
 import AddGoalPage from './pages/AddGoalPage';
 import AddMonthPage from './pages/AddMonthPage';
+import AddRevenuePage from './pages/AddRevenuePage';
+import AddTransactionPage from './pages/AddTransactionPage';
+import CalendarPage from './pages/CalendarPage';
 import CategoriesPage from './pages/CategoriesPage';
 import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
@@ -36,6 +39,9 @@ export default function App() {
               <Route path="/goals/new" element={<AddGoalPage />} />
               <Route path="/events" element={<EventsPage />} />
               <Route path="/events/new" element={<AddEventPage />} />
+              <Route path="/transactions/new" element={<AddTransactionPage />} />
+              <Route path="/revenus/new" element={<AddRevenuePage />} />
+              <Route path="/calendar" element={<CalendarPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/login" replace />} />
