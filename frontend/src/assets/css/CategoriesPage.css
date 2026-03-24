@@ -10,7 +10,6 @@
   gap: var(--space-4);
   align-items: flex-end;
   flex-wrap: wrap;
-  margin-bottom: var(--space-8);
 }
 
 .category-form-input {

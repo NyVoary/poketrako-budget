@@ -126,7 +126,75 @@ a           { text-decoration: none; color: inherit; }
 
 /* ── Global reusable: Add page ────────────────────────────────── */
 .add-page {
-  max-width: 640px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.add-page > form,
+.add-page > .transaction-form,
+.add-transaction-page > form,
+.add-transaction-page > .transaction-form {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: 2rem 2.2rem;
+  box-shadow: var(--shadow-card);
+}
+
+.add-page .page-header,
+.add-transaction-page .page-header {
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-2);
+  margin-bottom: 2rem;
+}
+
+.add-page .page-header h1,
+.add-transaction-page .page-header h1 {
+  font-size: 1.6rem;
+}
+
+.add-page .page-header .btn,
+.add-transaction-page .page-header .btn {
+  margin-top: var(--space-2);
+}
+
+/* Full-width submit buttons inside add-page forms */
+.add-page .goal-form-actions,
+.add-page .fixed-charge-form-actions,
+.add-page .transaction-form-actions,
+.add-transaction-page .transaction-form-actions {
+  justify-content: center;
+}
+
+.add-page .goal-form-actions .btn-primary,
+.add-page .fixed-charge-form-actions .btn-primary,
+.add-page .transaction-form-actions .btn-primary,
+.add-transaction-page .transaction-form-actions .btn-primary {
+  flex: 1;
+  justify-content: center;
+  max-width: 320px;
+  padding: 0.9rem;
+  border-radius: var(--radius-lg);
+}
+
+/* Category form special card treatment in add-page */
+.add-page .category-form {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-4);
+}
+.add-page .category-form .category-form-input,
+.add-page .category-form .category-form-select {
+  width: 100%;
+}
+.add-page .category-form .btn-primary {
+  width: 100%;
+  justify-content: center;
+  padding: 0.9rem;
+  border-radius: var(--radius-lg);
 }
 
 /* ── Global reusable: Section title ───────────────────────────── */
