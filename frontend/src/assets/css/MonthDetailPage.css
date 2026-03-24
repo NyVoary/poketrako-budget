@@ -58,7 +58,97 @@
   gap: 8px;
 }
 
-/* ── Transaction Form ──────────────────────────────────────── */
+/* ── View toggle ──────────────────────────────────────────── */
+.month-view-toggle {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+/* ── Transaction Calendar ─────────────────────────────────── */
+.month-detail-calendar {
+  margin-bottom: var(--space-8);
+}
+
+.transaction-calendar {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+
+.transaction-calendar .fc {
+  font-family: inherit;
+}
+.transaction-calendar .fc .fc-toolbar-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-dark);
+}
+.transaction-calendar .fc .fc-button {
+  background: var(--color-primary);
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  transition: all var(--transition-base);
+}
+.transaction-calendar .fc .fc-button:hover {
+  background: var(--color-primary-dk);
+}
+.transaction-calendar .fc .fc-daygrid-event {
+  border: none;
+  border-radius: var(--radius-xs);
+  padding: 0.1rem 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.transaction-calendar .fc .fc-daygrid-event.tx-expense {
+  background: var(--color-error-light);
+  color: var(--color-error);
+}
+.transaction-calendar .fc .fc-daygrid-event.tx-income {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+.transaction-calendar .fc .fc-day-today {
+  background: rgba(30, 41, 59, 0.04);
+}
+.transaction-calendar .fc .fc-daygrid-day {
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.transaction-calendar .fc .fc-daygrid-day:hover {
+  background: rgba(30, 41, 59, 0.03);
+}
+
+/* ── Day detail ──────────────────────────────────────────── */
+.month-detail-day {
+  margin-bottom: var(--space-8);
+  animation: fadeInUp 0.3s ease;
+}
+
+.month-day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.month-day-count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-muted);
+  background: #f1f5f9;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--radius-full);
+  margin-left: var(--space-2);
+}
+
+/* ── Transaction Form (kept for AddTransactionPage) ─────── */
 .transaction-form .transaction-form-row {
   display: flex;
   gap: 1.8rem;
