@@ -31,6 +31,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('goals', GoalController::class);
     Route::post('goals/{goal}/fund', [GoalController::class, 'addFunds']);
     Route::apiResource('events', EventController::class);
+    Route::post('events/{event}/complete', [EventController::class, 'complete']);
     Route::get('dashboard/current-month', [DashboardController::class, 'currentMonth']);
     Route::get('dashboard/evolution', [DashboardController::class, 'evolution']);
     Route::get('dashboard/comparison', [DashboardController::class, 'comparison']);

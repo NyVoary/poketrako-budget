@@ -10,16 +10,20 @@ class EventResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'               => $this->id,
-            'name'             => $this->name,
-            'description'      => $this->description,
-            'estimated_budget' => $this->estimated_budget,
-            'start_date'       => $this->start_date?->format('Y-m-d'),
-            'end_date'         => $this->end_date?->format('Y-m-d'),
-            'actual_spent'     => $this->when(isset($this->transactions_sum_amount), $this->transactions_sum_amount ?? 0),
-            'goal'             => new GoalResource($this->whenLoaded('goal')),
-            'category'         => new CategoryResource($this->whenLoaded('category')),
-            'created_at'       => $this->created_at,
+            'id'                   => $this->id,
+            'name'                 => $this->name,
+            'description'          => $this->description,
+            'estimated_budget'     => $this->estimated_budget,
+            'start_date'           => $this->start_date?->format('Y-m-d'),
+            'end_date'             => $this->end_date?->format('Y-m-d'),
+            'status'               => $this->status,
+            'completed_at'         => $this->completed_at?->toISOString(),
+            'actual_spent'         => $this->when(isset($this->transactions_sum_amount), $this->transactions_sum_amount ?? 0),
+            'monthly_reservation'  => $this->when(isset($this->transactions_sum_amount), $this->monthly_reservation),
+            'goal'                 => new GoalResource($this->whenLoaded('goal')),
+            'category'             => new CategoryResource($this->whenLoaded('category')),
+            'transactions'         => TransactionResource::collection($this->whenLoaded('transactions')),
+            'created_at'           => $this->created_at,
         ];
     }
 }

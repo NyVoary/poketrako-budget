@@ -35,9 +35,22 @@ class EventController extends Controller
     public function show(Request $request, int $id): EventResource
     {
         $event = $request->user()->events()
-            ->with(['goal', 'category'])
+            ->with(['goal', 'category', 'transactions.category'])
             ->withSum('transactions', 'amount')
             ->findOrFail($id);
+
+        return new EventResource($event);
+    }
+
+    public function complete(Request $request, int $id): EventResource
+    {
+        $event = $request->user()->events()->findOrFail($id);
+        $event->update([
+            'status'       => 'completed',
+            'completed_at' => now(),
+        ]);
+        $event->load(['goal', 'category']);
+        $event->loadSum('transactions', 'amount');
 
         return new EventResource($event);
     }
