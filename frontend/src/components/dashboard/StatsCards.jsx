@@ -2,12 +2,13 @@ function formatMoney(amount) {
   return Number(amount).toLocaleString('fr-FR', { minimumFractionDigits: 2 });
 }
 
-export default function StatsCards({ data }) {
+export default function StatsCards({ data, totalReserved = 0, availableBalance }) {
   if (!data) return null;
 
   const balance = Number(data.month.balance);
   const revenue = Number(data.month.revenue);
   const expenses = Number(data.total_expenses);
+  const hasReservations = totalReserved > 0;
 
   const cards = [
     {
@@ -47,11 +48,16 @@ export default function StatsCards({ data }) {
       ),
     },
     {
-      label: 'Transactions',
-      value: data.transaction_count,
-      valueClass: '',
-      iconClass: 'count',
-      icon: (
+      label: hasReservations ? 'Solde disponible' : 'Transactions',
+      value: hasReservations ? `${formatMoney(availableBalance ?? balance)} Ar` : data.transaction_count,
+      valueClass: hasReservations ? (availableBalance < 0 ? 'negative' : 'reserved') : '',
+      iconClass: hasReservations ? 'count' : 'count',
+      icon: hasReservations ? (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="7" width="20" height="14" rx="2" />
+          <path d="M16 7V5a4 4 0 0 0-8 0v2" />
+        </svg>
+      ) : (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
           <polyline points="14 2 14 8 20 8" />

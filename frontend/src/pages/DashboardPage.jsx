@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import CategoryChart from '../components/dashboard/CategoryChart';
 import ComparisonChart from '../components/dashboard/ComparisonChart';
 import EvolutionChart from '../components/dashboard/EvolutionChart';
+import EventForecastCards from '../components/dashboard/EventForecastCards';
 import StatsCards from '../components/dashboard/StatsCards';
 import { dashboardService } from '../services/dashboard';
+import { transactionsService } from '../services/transactions';
 import '../assets/css/DashboardPage.css';
 
 const MONTH_NAMES = [
@@ -17,11 +19,17 @@ export default function DashboardPage() {
   const [evolution,    setEvolution]    = useState([]);
   const [comparison,   setComparison]   = useState([]);
   const [monthCount,   setMonthCount]   = useState(6);
+  const [deferredIds,  setDeferredIds]  = useState([]);
   const [error,        setError]        = useState('');
   const [loading,      setLoading]      = useState(true);
 
   useEffect(() => {
     loadDashboard();
+    // Load deferred forecasts from localStorage
+    try {
+      const stored = localStorage.getItem('deferred_forecasts');
+      if (stored) setDeferredIds(JSON.parse(stored));
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -48,9 +56,37 @@ export default function DashboardPage() {
     }
   }
 
+  async function handleSetAside(forecast) {
+    if (!currentMonth) return;
+    const today = new Date().toISOString().split('T')[0];
+    try {
+      await transactionsService.create(currentMonth.month.id, {
+        type: 'expense',
+        amount: forecast.monthly_reservation,
+        category_id: forecast.category?.id || null,
+        event_id: forecast.id,
+        description: `Réservation : ${forecast.name}`,
+        date: today,
+      });
+      loadDashboard();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de la réservation.');
+    }
+  }
+
+  function handleDefer(eventId) {
+    const updated = [...deferredIds, eventId];
+    setDeferredIds(updated);
+    localStorage.setItem('deferred_forecasts', JSON.stringify(updated));
+  }
+
   const monthLabel = currentMonth
     ? `${MONTH_NAMES[currentMonth.month.month - 1]} ${currentMonth.month.year}`
     : '';
+
+  const forecasts      = currentMonth?.event_forecasts || [];
+  const totalReserved  = currentMonth?.total_reserved || 0;
+  const availBalance   = currentMonth?.available_balance;
 
   return (
     <div className="dashboard-page">
@@ -69,7 +105,16 @@ export default function DashboardPage() {
         <p className="empty-message">Aucun mois actif. Créez un mois pour voir vos statistiques.</p>
       ) : (
         <>
-          <StatsCards data={currentMonth} />
+          <StatsCards data={currentMonth} totalReserved={totalReserved} availableBalance={availBalance} />
+
+          {forecasts.length > 0 && (
+            <EventForecastCards
+              forecasts={forecasts}
+              onSetAside={handleSetAside}
+              onDefer={handleDefer}
+              deferredIds={deferredIds}
+            />
+          )}
 
           <div className="dashboard-charts-row">
             <CategoryChart data={currentMonth.by_category} />

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import '../../assets/css/EventDetailPage.css';
 
 const STATUS_BADGES = {
   upcoming:    <span className="badge-upcoming">À venir</span>,
