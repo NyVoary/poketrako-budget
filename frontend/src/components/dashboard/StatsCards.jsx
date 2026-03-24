@@ -13,7 +13,6 @@ export default function StatsCards({ data }) {
     {
       label: 'Revenus',
       value: `${formatMoney(revenue)} Ar`,
-      sub: 'Ce mois',
       valueClass: 'income',
       iconClass: 'income',
       icon: (
@@ -26,7 +25,6 @@ export default function StatsCards({ data }) {
     {
       label: 'Dépenses',
       value: `${formatMoney(expenses)} Ar`,
-      sub: `${data.transaction_count} transactions`,
       valueClass: 'expense',
       iconClass: 'expense',
       icon: (
@@ -39,7 +37,6 @@ export default function StatsCards({ data }) {
     {
       label: 'Solde',
       value: `${formatMoney(balance)} Ar`,
-      sub: balance >= 0 ? 'Positif' : 'Négatif',
       valueClass: balance < 0 ? 'negative' : '',
       iconClass: 'balance',
       icon: (
@@ -52,7 +49,6 @@ export default function StatsCards({ data }) {
     {
       label: 'Transactions',
       value: data.transaction_count,
-      sub: 'Total',
       valueClass: '',
       iconClass: 'count',
       icon: (
@@ -76,7 +72,6 @@ export default function StatsCards({ data }) {
           <div className="stat-card-content">
             <span className="stat-label">{card.label}</span>
             <span className={`stat-value ${card.valueClass}`}>{card.value}</span>
-            <span className="stat-sub">{card.sub}</span>
           </div>
         </div>
       ))}
