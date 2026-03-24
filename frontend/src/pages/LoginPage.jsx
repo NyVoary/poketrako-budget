@@ -13,8 +13,6 @@ export default function LoginPage() {
   const [error,     setError]     = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
-  if (user) return <Navigate to="/dashboard" replace />;
-
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
@@ -28,6 +26,8 @@ export default function LoginPage() {
       setIsLoading(false);
     }
   }
+
+  if (user) return <Navigate to="/dashboard" replace />;
 
   return (
     <div className="login-page">
