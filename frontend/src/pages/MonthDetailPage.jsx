@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import ExpenseForm from '../components/transactions/ExpenseForm';
+import IncomeForm from '../components/transactions/IncomeForm';
 import SettleForm from '../components/transactions/SettleForm';
 import TransactionCalendar from '../components/transactions/TransactionCalendar';
 import TransactionList from '../components/transactions/TransactionList';
@@ -29,8 +31,10 @@ export default function MonthDetailPage() {
 
   const [month,        setMonth]        = useState(null);
   const [transactions, setTransactions] = useState([]);
-  const [view,         setView]         = useState('calendar'); // 'calendar' | 'list'
+  const [view,         setView]         = useState('calendar');
   const [selectedDate, setSelectedDate] = useState(null);
+  const [showForm,     setShowForm]     = useState(null); // null | 'expense' | 'income'
+  const [editing,      setEditing]      = useState(null);
   const [isEditingRev, setIsEditingRev] = useState(false);
   const [newRevenue,   setNewRevenue]   = useState('');
   const [settling,     setSettling]     = useState(null);
@@ -68,6 +72,37 @@ export default function MonthDetailPage() {
     }
   }
 
+  async function handleCreateTransaction(data) {
+    setIsSaving(true);
+    setError('');
+    try {
+      const res = await transactionsService.create(id, data);
+      setTransactions(prev => [res.data, ...prev]);
+      setShowForm(null);
+      loadMonth();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de l\'ajout.');
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function handleUpdateTransaction(data) {
+    if (!editing) return;
+    setIsSaving(true);
+    setError('');
+    try {
+      const res = await transactionsService.update(id, editing.id, data);
+      setTransactions(prev => prev.map(t => t.id === editing.id ? res.data : t));
+      setEditing(null);
+      loadMonth();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de la modification.');
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
   async function handleDeleteTransaction(transactionId) {
     if (!confirm('Supprimer cette transaction ?')) return;
     try {
@@ -92,6 +127,16 @@ export default function MonthDetailPage() {
     } finally {
       setIsSaving(false);
     }
+  }
+
+  function handleEdit(transaction) {
+    setEditing(transaction);
+    setShowForm(transaction.type === 'expense' ? 'expense' : 'income');
+  }
+
+  function handleCancelEdit() {
+    setEditing(null);
+    setShowForm(null);
   }
 
   function handleDateClick(dateStr) {
@@ -127,6 +172,8 @@ export default function MonthDetailPage() {
     return <div className="month-detail-page"><div className="loading-spinner" /></div>;
   }
 
+  const isClosed = month.status === 'closed';
+
   return (
     <div className="month-detail-page">
       <div className="page-header">
@@ -149,7 +196,7 @@ export default function MonthDetailPage() {
       <div className="month-detail-stats">
         <div className="stat-card">
           <span className="stat-label">Revenu</span>
-          {isEditingRev ? (
+          {isEditingRev && !isClosed ? (
             <form onSubmit={handleUpdateRevenue} className="inline-edit">
               <input
                 type="number"
@@ -165,7 +212,7 @@ export default function MonthDetailPage() {
           ) : (
             <span className="stat-value">
               {formatMoney(month.revenue)} Ar
-              <button className="btn btn-sm" onClick={() => setIsEditingRev(true)}>Modifier</button>
+              {!isClosed && <button className="btn btn-sm" onClick={() => setIsEditingRev(true)}>Modifier</button>}
             </span>
           )}
         </div>
@@ -188,35 +235,78 @@ export default function MonthDetailPage() {
         </div>
       </div>
 
-      {/* View toggle */}
+      {/* View toggle + Add buttons */}
       <div className="month-view-toggle">
-        <button
-          className={`btn btn-sm ${view === 'calendar' ? 'btn-primary' : ''}`}
-          onClick={() => { setView('calendar'); setSelectedDate(null); }}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
-            <line x1="16" y1="2" x2="16" y2="6" />
-            <line x1="8" y1="2" x2="8" y2="6" />
-            <line x1="3" y1="10" x2="21" y2="10" />
-          </svg>
-          Calendrier
-        </button>
-        <button
-          className={`btn btn-sm ${view === 'list' ? 'btn-primary' : ''}`}
-          onClick={() => { setView('list'); setSelectedDate(null); }}
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="8" y1="6" x2="21" y2="6" />
-            <line x1="8" y1="12" x2="21" y2="12" />
-            <line x1="8" y1="18" x2="21" y2="18" />
-            <line x1="3" y1="6" x2="3.01" y2="6" />
-            <line x1="3" y1="12" x2="3.01" y2="12" />
-            <line x1="3" y1="18" x2="3.01" y2="18" />
-          </svg>
-          Liste
-        </button>
+        <div className="month-view-toggle-left">
+          <button
+            className={`btn btn-sm ${view === 'calendar' ? 'btn-primary' : ''}`}
+            onClick={() => { setView('calendar'); setSelectedDate(null); }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            Calendrier
+          </button>
+          <button
+            className={`btn btn-sm ${view === 'list' ? 'btn-primary' : ''}`}
+            onClick={() => { setView('list'); setSelectedDate(null); }}
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6" />
+              <line x1="8" y1="12" x2="21" y2="12" />
+              <line x1="8" y1="18" x2="21" y2="18" />
+              <line x1="3" y1="6" x2="3.01" y2="6" />
+              <line x1="3" y1="12" x2="3.01" y2="12" />
+              <line x1="3" y1="18" x2="3.01" y2="18" />
+            </svg>
+            Liste
+          </button>
+        </div>
+        {!isClosed && (
+          <div className="month-view-toggle-right">
+            <button
+              className={`btn btn-sm ${showForm === 'expense' && !editing ? 'btn-primary' : ''}`}
+              onClick={() => { setEditing(null); setShowForm(showForm === 'expense' ? null : 'expense'); }}
+            >
+              + Dépense
+            </button>
+            <button
+              className={`btn btn-sm ${showForm === 'income' && !editing ? 'btn-primary' : ''}`}
+              onClick={() => { setEditing(null); setShowForm(showForm === 'income' ? null : 'income'); }}
+            >
+              + Revenu
+            </button>
+          </div>
+        )}
       </div>
+
+      {/* Inline form (add or edit) */}
+      {showForm === 'expense' && (
+        <section className="month-detail-form-section">
+          <h2 className="section-title">{editing ? 'Modifier la dépense' : 'Nouvelle dépense'}</h2>
+          <ExpenseForm
+            onSave={editing ? handleUpdateTransaction : handleCreateTransaction}
+            isLoading={isSaving}
+            editing={editing?.type === 'expense' ? editing : null}
+            onCancelEdit={handleCancelEdit}
+          />
+        </section>
+      )}
+
+      {showForm === 'income' && (
+        <section className="month-detail-form-section">
+          <h2 className="section-title">{editing ? 'Modifier le revenu' : 'Nouveau revenu'}</h2>
+          <IncomeForm
+            onSave={editing ? handleUpdateTransaction : handleCreateTransaction}
+            isLoading={isSaving}
+            editing={editing?.type === 'income' ? editing : null}
+            onCancelEdit={handleCancelEdit}
+          />
+        </section>
+      )}
 
       {settling && (
         <section className="month-detail-transactions">
@@ -251,9 +341,9 @@ export default function MonthDetailPage() {
               {dayTransactions.length > 0 ? (
                 <TransactionList
                   transactions={dayTransactions}
-                  onEdit={() => {}}
-                  onDelete={handleDeleteTransaction}
-                  onSettle={setSettling}
+                  onEdit={isClosed ? null : handleEdit}
+                  onDelete={isClosed ? null : handleDeleteTransaction}
+                  onSettle={isClosed ? null : setSettling}
                 />
               ) : (
                 <p className="empty-message">Aucune transaction ce jour.</p>
@@ -268,9 +358,9 @@ export default function MonthDetailPage() {
           <h2 className="section-title">Transactions ({transactions.length})</h2>
           <TransactionList
             transactions={transactions}
-            onEdit={() => {}}
-            onDelete={handleDeleteTransaction}
-            onSettle={setSettling}
+            onEdit={isClosed ? null : handleEdit}
+            onDelete={isClosed ? null : handleDeleteTransaction}
+            onSettle={isClosed ? null : setSettling}
           />
         </section>
       )}

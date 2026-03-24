@@ -61,8 +61,33 @@
 /* ── View toggle ──────────────────────────────────────────── */
 .month-view-toggle {
   display: flex;
-  gap: var(--space-2);
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
   margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+.month-view-toggle-left,
+.month-view-toggle-right {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ── Inline form section ──────────────────────────────────── */
+.month-detail-form-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.3s ease;
+}
+.month-detail-form-section h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: var(--space-4);
 }
 
 /* ── Transaction Calendar ─────────────────────────────────── */

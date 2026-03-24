@@ -8,7 +8,9 @@ class StoreTransactionRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        $month = $this->user()->months()->find($this->route('month'));
+
+        return $month && $month->status !== 'closed';
     }
 
     public function rules(): array

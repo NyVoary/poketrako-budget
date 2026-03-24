@@ -22,7 +22,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, onSett
             <th>Catégorie</th>
             <th>Statut</th>
             <th className="text-right">Montant</th>
-            <th className="text-right">Actions</th>
+            {(onEdit || onDelete || onSettle) && <th className="text-right">Actions</th>}
           </tr>
         </thead>
         <tbody>
@@ -48,6 +48,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, onSett
               <td className={`text-right font-bold ${t.type === 'expense' ? 'text-error' : 'text-success'}`}>
                 {t.type === 'expense' ? '-' : '+'}{formatMoney(t.amount)} Ar
               </td>
+              {(onEdit || onDelete || onSettle) && (
               <td className="text-right">
                 <div className="action-btns">
                   {t.is_unexpected && !t.is_settled && onSettle && (
@@ -57,12 +58,15 @@ export default function TransactionList({ transactions, onEdit, onDelete, onSett
                       </svg>
                     </button>
                   )}
+                  {onEdit && (
                   <button className="icon-btn" onClick={() => onEdit(t)} title="Modifier">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                       <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
                     </svg>
                   </button>
+                  )}
+                  {onDelete && (
                   <button className="icon-btn icon-btn-danger" onClick={() => onDelete(t.id)} title="Supprimer">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="3 6 5 6 21 6" />
@@ -71,8 +75,10 @@ export default function TransactionList({ transactions, onEdit, onDelete, onSett
                       <path d="M14 11v6" />
                     </svg>
                   </button>
+                  )}
                 </div>
               </td>
+              )}
             </tr>
           ))}
         </tbody>

@@ -52,6 +52,11 @@ class TransactionController extends Controller
     public function destroy(Request $request, int $monthId, int $id): JsonResponse
     {
         $month = $request->user()->months()->findOrFail($monthId);
+
+        if ($month->status === 'closed') {
+            return response()->json(['message' => 'Ce mois est clôturé, aucune modification possible.'], 403);
+        }
+
         $month->transactions()->findOrFail($id)->delete();
         $month->recalculateBalance();
 
@@ -65,6 +70,11 @@ class TransactionController extends Controller
         ]);
 
         $month = $request->user()->months()->findOrFail($monthId);
+
+        if ($month->status === 'closed') {
+            return response()->json(['message' => 'Ce mois est clôturé, aucune modification possible.'], 403);
+        }
+
         $transaction = $month->transactions()->findOrFail($id);
 
         if (!$transaction->is_unexpected || $transaction->is_settled) {
