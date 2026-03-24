@@ -101,18 +101,22 @@
 .transaction-calendar .fc .fc-daygrid-event {
   border: none;
   border-radius: var(--radius-xs);
-  padding: 0.1rem 0.3rem;
-  font-size: 0.7rem;
-  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
   cursor: pointer;
+  transition: opacity var(--transition-fast);
+}
+.transaction-calendar .fc .fc-daygrid-event:hover {
+  opacity: 0.85;
 }
 .transaction-calendar .fc .fc-daygrid-event.tx-expense {
-  background: var(--color-error-light);
-  color: var(--color-error);
+  background: #ef4444;
+  color: #ffffff;
 }
 .transaction-calendar .fc .fc-daygrid-event.tx-income {
-  background: var(--color-success-light);
-  color: var(--color-success);
+  background: #10b981;
+  color: #ffffff;
 }
 .transaction-calendar .fc .fc-day-today {
   background: rgba(30, 41, 59, 0.04);
