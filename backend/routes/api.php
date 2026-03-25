@@ -8,6 +8,7 @@ use App\Http\Controllers\Api\GoalController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EventController;
 use App\Http\Controllers\Api\ExportController;
+use App\Http\Controllers\Api\MonthFixedChargeController;
 use App\Http\Controllers\Api\TransactionController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,6 +25,11 @@ Route::prefix('auth')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('categories', CategoryController::class)->except(['show']);
+    Route::post('months/activate', [MonthController::class, 'activate']);
+    Route::post('months/{month}/close', [MonthController::class, 'close']);
+    Route::get('months/{month}/fixed-charges', [MonthFixedChargeController::class, 'index']);
+    Route::post('months/{month}/fixed-charges/{fixedCharge}/pay', [MonthFixedChargeController::class, 'pay']);
+    Route::post('months/{month}/fixed-charges/{fixedCharge}/unpay', [MonthFixedChargeController::class, 'unpay']);
     Route::apiResource('months', MonthController::class);
     Route::apiResource('months.transactions', TransactionController::class)->except(['show']);
     Route::post('months/{month}/transactions/{transaction}/settle', [TransactionController::class, 'settle']);

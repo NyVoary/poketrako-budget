@@ -38,6 +38,51 @@ class DashboardController extends Controller
             ->where('is_active', true)
             ->sum('amount');
 
+        // Unpaid fixed charges for this month
+        $unpaidChargesTotal = 0;
+        $monthFixedCharges = $month->monthFixedCharges()
+            ->with('fixedCharge')
+            ->get();
+        if ($monthFixedCharges->isNotEmpty()) {
+            $unpaidChargesTotal = $monthFixedCharges
+                ->where('is_paid', false)
+                ->sum(fn ($mfc) => (float) $mfc->fixedCharge->amount);
+        }
+
+        // Goal recommendations
+        $activeGoals = $request->user()->goals()
+            ->where('status', 'active')
+            ->get();
+        $goalRecommendations = $activeGoals->map(fn ($goal) => [
+            'id'                     => $goal->id,
+            'name'                   => $goal->name,
+            'target_amount'          => (float) $goal->target_amount,
+            'current_amount'         => (float) $goal->current_amount,
+            'progress'               => $goal->progress,
+            'monthly_recommendation' => $goal->monthly_recommendation,
+            'deadline'               => $goal->deadline?->format('Y-m-d'),
+        ])->filter(fn ($g) => $g['monthly_recommendation'] > 0)->values();
+
+        // Check which goals are already funded this month
+        $fundedGoalIds = $transactions
+            ->where('type', 'expense')
+            ->filter(fn ($t) => str_starts_with($t->description ?? '', 'Épargne :'))
+            ->pluck('description')
+            ->map(fn ($d) => trim(str_replace('Épargne :', '', $d)))
+            ->toArray();
+
+        $unfundedGoalsTotal = $goalRecommendations
+            ->filter(fn ($g) => !in_array($g['name'], $fundedGoalIds))
+            ->sum('monthly_recommendation');
+
+        // Check which events already have reservations this month
+        $fundedEventIds = $transactions
+            ->where('type', 'expense')
+            ->whereNotNull('event_id')
+            ->pluck('event_id')
+            ->unique()
+            ->toArray();
+
         // Event forecasts: upcoming/in_progress events with budget
         $upcomingEvents = $request->user()->events()
             ->whereIn('status', ['upcoming', 'in_progress'])
@@ -75,9 +120,13 @@ class DashboardController extends Controller
             'transaction_count'   => $transactions->count(),
             'fixed_charges_total' => round($fixedChargesTotal, 2),
             'by_category'         => $byCategory,
-            'event_forecasts'     => $eventForecasts,
-            'total_reserved'      => round($totalReserved, 2),
-            'available_balance'   => round($month->balance - $totalReserved, 2),
+            'event_forecasts'      => $eventForecasts,
+            'total_reserved'       => round($totalReserved, 2),
+            'available_balance'    => round($month->balance - $totalReserved - $unpaidChargesTotal - $unfundedGoalsTotal, 2),
+            'unpaid_charges_total' => round($unpaidChargesTotal, 2),
+            'goal_recommendations' => $goalRecommendations,
+            'unfunded_goals_total' => round($unfundedGoalsTotal, 2),
+            'funded_event_ids'     => array_values($fundedEventIds),
         ]);
     }
 
