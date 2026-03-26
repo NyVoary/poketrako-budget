@@ -12,10 +12,14 @@
 
 /* ── Stats ──────────────────────────────────────────────────── */
 .month-detail-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-5);
+  display: flex;
+  gap: var(--space-4);
   margin-bottom: var(--space-10);
+  flex-wrap: wrap;
+}
+.month-detail-stats .stat-card {
+  flex: 1 1 0;
+  min-width: 150px;
 }
 
 .stat-value.negative { color: var(--color-error); }
@@ -136,7 +140,7 @@
   opacity: 0.85;
 }
 .transaction-calendar .fc .fc-daygrid-event.tx-expense {
-  background: #C13C2C;
+  background: #C25B3F;
   color: #ffffff;
 }
 .transaction-calendar .fc .fc-daygrid-event.tx-income {
@@ -304,7 +308,7 @@
 .badge-unsettled {
   font-size: 0.7rem;
   font-weight: 600;
-  color: #b91c1c;
+  color: #9B4530;
   background: var(--color-error-light);
   padding: 0.25rem 0.85rem;
   border-radius: var(--radius-full);
@@ -691,8 +695,8 @@
    Responsive
    ══════════════════════════════════════════════════════════════ */
 @media (max-width: 768px) {
-  .month-detail-stats {
-    grid-template-columns: 1fr 1fr;
+  .month-detail-stats .stat-card {
+    min-width: 120px;
   }
   .event-reservation-item,
   .goal-savings-item {
@@ -707,7 +711,7 @@
 
 @media (max-width: 640px) {
   .month-detail-stats {
-    grid-template-columns: 1fr;
+    flex-direction: column;
   }
   .transaction-form .transaction-form-row {
     flex-direction: column;

@@ -283,9 +283,25 @@ export default function MonthDetailPage() {
           }
         </div>
         <span className="month-detail-actions">
+          {!isClosed && (
+            <>
+              <button
+                className={`btn btn-sm btn-primary ${showForm === 'expense' && !editing ? 'active' : ''}`}
+                onClick={() => { setEditing(null); setShowForm(showForm === 'expense' ? null : 'expense'); }}
+              >
+                <i className="fas fa-minus-circle" /> Dépense
+              </button>
+              <button
+                className={`btn btn-sm btn-primary ${showForm === 'income' && !editing ? 'active' : ''}`}
+                onClick={() => { setEditing(null); setShowForm(showForm === 'income' ? null : 'income'); }}
+              >
+                <i className="fas fa-plus-circle" /> Revenu
+              </button>
+            </>
+          )}
           <ExportButton onClick={() => exportsService.etatDeCaisse(id)} label="Export état de caisse" />
           <ExportButton onClick={() => exportsService.depensesMensuelles(id)} label="Export dépenses" />
-          <button className="btn btn-sm" onClick={() => navigate('/months')}>Mes mois</button>
+          <button className="btn btn-sm" onClick={() => navigate('/calendar')}>Calendrier</button>
         </span>
       </div>
 
@@ -402,22 +418,6 @@ export default function MonthDetailPage() {
             Liste
           </button>
         </div>
-        {!isClosed && (
-          <div className="month-view-toggle-right">
-            <button
-              className={`btn btn-sm ${showForm === 'expense' && !editing ? 'btn-primary' : ''}`}
-              onClick={() => { setEditing(null); setShowForm(showForm === 'expense' ? null : 'expense'); }}
-            >
-              + Dépense
-            </button>
-            <button
-              className={`btn btn-sm ${showForm === 'income' && !editing ? 'btn-primary' : ''}`}
-              onClick={() => { setEditing(null); setShowForm(showForm === 'income' ? null : 'income'); }}
-            >
-              + Revenu
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Inline form (add or edit) */}

@@ -126,7 +126,7 @@
 }
 .input-wrapper input.has-error {
   border-color: var(--color-error);
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+  box-shadow: 0 0 0 3px rgba(194, 91, 63, 0.08);
 }
 
 /* show/hide password toggle */
@@ -163,7 +163,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #fee2e2;
+  background: #FAE0D6;
   color: var(--color-error);
   border-radius: 12px;
   padding: 12px;

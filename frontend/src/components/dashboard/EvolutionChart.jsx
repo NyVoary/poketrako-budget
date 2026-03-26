@@ -42,12 +42,12 @@ export default function EvolutionChart({ data }) {
               <stop offset="95%" stopColor="#2D6A4F" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="gradExpenses" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#C13C2C" stopOpacity={0.15} />
-              <stop offset="95%" stopColor="#C13C2C" stopOpacity={0} />
+              <stop offset="5%" stopColor="#C25B3F" stopOpacity={0.15} />
+              <stop offset="95%" stopColor="#C25B3F" stopOpacity={0} />
             </linearGradient>
             <linearGradient id="gradBalance" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="#6366F1" stopOpacity={0.2} />
-              <stop offset="95%" stopColor="#6366F1" stopOpacity={0} />
+              <stop offset="5%" stopColor="#2B7A78" stopOpacity={0.2} />
+              <stop offset="95%" stopColor="#2B7A78" stopOpacity={0} />
             </linearGradient>
           </defs>
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(45,106,79,0.06)" />
@@ -56,8 +56,8 @@ export default function EvolutionChart({ data }) {
           <Tooltip content={<CustomTooltip />} />
           <Legend iconType="circle" wrapperStyle={{ fontSize: '0.8rem', fontWeight: 600 }} />
           <Area type="monotone" dataKey="revenue" name="Revenus" stroke="#2D6A4F" strokeWidth={2.5} fill="url(#gradRevenue)" dot={{ r: 4, strokeWidth: 2, fill: '#fff' }} activeDot={{ r: 6 }} />
-          <Area type="monotone" dataKey="total_expenses" name="Dépenses" stroke="#C13C2C" strokeWidth={2.5} fill="url(#gradExpenses)" dot={{ r: 4, strokeWidth: 2, fill: '#fff' }} activeDot={{ r: 6 }} />
-          <Area type="monotone" dataKey="balance" name="Solde" stroke="#6366F1" strokeWidth={2.5} fill="url(#gradBalance)" dot={{ r: 4, strokeWidth: 2, fill: '#fff' }} activeDot={{ r: 6 }} />
+          <Area type="monotone" dataKey="total_expenses" name="Dépenses" stroke="#C25B3F" strokeWidth={2.5} fill="url(#gradExpenses)" dot={{ r: 4, strokeWidth: 2, fill: '#fff' }} activeDot={{ r: 6 }} />
+          <Area type="monotone" dataKey="balance" name="Solde" stroke="#2B7A78" strokeWidth={2.5} fill="url(#gradBalance)" dot={{ r: 4, strokeWidth: 2, fill: '#fff' }} activeDot={{ r: 6 }} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

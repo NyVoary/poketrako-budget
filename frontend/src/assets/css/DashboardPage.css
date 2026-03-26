@@ -43,7 +43,7 @@
   color: #2D6A4F;
 }
 .stat-icon.expense {
-  background: #fef2f2;
+  background: #FDF1ED;
   color: var(--color-error);
 }
 .stat-icon.balance {
@@ -146,7 +146,7 @@
   font-size: 14px;
 }
 .recent-tx-icon.expense {
-  background: #FEF2F2;
+  background: #FDF1ED;
   color: var(--color-error);
 }
 .recent-tx-icon.income {
@@ -196,7 +196,7 @@
 
 /* ── Available balance stat ────────────────────────────────── */
 .stat-value.reserved {
-  color: #7c3aed;
+  color: #1F5E5C;
 }
 
 @media (max-width: 1024px) {
