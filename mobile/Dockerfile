@@ -13,5 +13,5 @@ COPY . .
 
 EXPOSE 8100
 
-# Start Ionic dev server, binding to all interfaces so Docker can expose it
-CMD ["npx", "ionic", "serve", "--host", "0.0.0.0", "--port", "8100", "--no-open"]
+# Start Vite dev server directly (no need for Ionic CLI wrapper)
+CMD ["npx", "vite", "--host", "0.0.0.0", "--port", "8100"]
