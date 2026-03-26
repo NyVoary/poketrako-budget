@@ -6,7 +6,6 @@ import AddCategoryPage from './pages/AddCategoryPage';
 import AddEventPage from './pages/AddEventPage';
 import AddFixedChargePage from './pages/AddFixedChargePage';
 import AddGoalPage from './pages/AddGoalPage';
-import AddMonthPage from './pages/AddMonthPage';
 import AddRevenuePage from './pages/AddRevenuePage';
 import AddTransactionPage from './pages/AddTransactionPage';
 import CalendarPage from './pages/CalendarPage';
@@ -32,7 +31,7 @@ export default function App() {
               <Route path="/categories" element={<CategoriesPage />} />
               <Route path="/categories/new" element={<AddCategoryPage />} />
               <Route path="/months" element={<MonthsPage />} />
-              <Route path="/months/new" element={<AddMonthPage />} />
+              <Route path="/months/new" element={<Navigate to="/calendar" replace />} />
               <Route path="/months/:id" element={<MonthDetailPage />} />
               <Route path="/fixed-charges" element={<FixedChargesPage />} />
               <Route path="/fixed-charges/new" element={<AddFixedChargePage />} />
