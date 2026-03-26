@@ -1,6 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
-const COLORS = ['#2D6A4F', '#40916C', '#52B788', '#74C69D', '#95D5B2', '#1B4332', '#B7E4C7', '#D8F3DC'];
+const COLORS = ['#2D6A4F', '#B8965A', '#2B7A78', '#C25B3F', '#4A5580', '#74C69D', '#D4A76A', '#95D5B2'];
 
 function formatMoney(value) {
   return Number(value).toLocaleString('fr-FR');

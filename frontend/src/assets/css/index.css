@@ -13,41 +13,46 @@
   --color-accent:        #2D6A4F;
   --color-accent-light:  rgba(45, 106, 79, 0.10);
 
+  /* ── Gold accent (luxury) ── */
+  --color-gold:          #B8965A;
+  --color-gold-light:    rgba(184, 150, 90, 0.10);
+  --color-gold-bg:       #FBF8F2;
+
   /* ── Section accent colors ── */
-  --color-goals:         #f59e0b;
-  --color-goals-light:   rgba(245, 158, 11, 0.08);
+  --color-goals:         #B8965A;
+  --color-goals-light:   rgba(184, 150, 90, 0.08);
   --color-charges:       #C25B3F;
   --color-charges-light: rgba(194, 91, 63, 0.08);
   --color-events:        #2B7A78;
   --color-events-light:  rgba(43, 122, 120, 0.08);
 
   /* ── Neutrals ── */
-  --color-bg:            #F5F9FF;
+  --color-bg:            #F7F8FA;
   --color-surface:       #ffffff;
   --color-surface-solid: #ffffff;
-  --color-border:        #EDF2F9;
-  --color-border-strong: #D0DAE6;
-  --color-text:          #1A2C3E;
-  --color-dark:          #14212B;
-  --color-muted:         #6C7A91;
-  --color-subtle:        #8A99B4;
+  --color-border:        #ECEEF3;
+  --color-border-strong: #D0D5DE;
+  --color-text:          #1B2541;
+  --color-dark:          #0F1A2E;
+  --color-muted:         #6B7B99;
+  --color-subtle:        #8C9AB5;
 
   /* ── Semantic colors ── */
   --color-error:         #C25B3F;
   --color-error-light:   #FDF1ED;
-  --color-warning:       #f59e0b;
-  --color-warning-light: #fffbeb;
+  --color-warning:       #B8965A;
+  --color-warning-light: #FBF8F2;
   --color-info:          #2D6A4F;
   --color-success:       #2D6A4F;
   --color-success-light: #E9F5F0;
 
-  /* ── Shadows (very soft, diffused) ── */
-  --shadow-xs:  0 1px 3px rgba(0, 0, 0, 0.03);
-  --shadow-sm:  0 2px 6px rgba(0, 0, 0, 0.02);
-  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.04);
-  --shadow-lg:  0 12px 30px rgba(0, 0, 0, 0.04);
-  --shadow-xl:  0 12px 40px rgba(0, 0, 0, 0.08);
-  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.02);
+  /* ── Shadows (warm, premium) ── */
+  --shadow-xs:  0 1px 3px rgba(15, 26, 46, 0.04);
+  --shadow-sm:  0 2px 8px rgba(15, 26, 46, 0.03);
+  --shadow-md:  0 4px 16px rgba(15, 26, 46, 0.05);
+  --shadow-lg:  0 12px 32px rgba(15, 26, 46, 0.06);
+  --shadow-xl:  0 16px 48px rgba(15, 26, 46, 0.10);
+  --shadow-card: 0 2px 8px rgba(15, 26, 46, 0.03);
 
   /* ── Border radius ── */
   --radius-xs:   6px;
@@ -117,8 +122,8 @@ a           { text-decoration: none; color: inherit; }
 .page-header h1 {
   font-size: 28px;
   font-weight: 700;
-  color: #14212B;
-  letter-spacing: -0.3px;
+  color: #0F1A2E;
+  letter-spacing: -0.5px;
 }
 .page-header-actions {
   display: flex;
@@ -437,15 +442,16 @@ a           { text-decoration: none; color: inherit; }
 /* ── Global reusable: Stat card ───────────────────────────────── */
 .stat-card {
   background: white;
-  border: 1px solid #EDF2F9;
+  border: 1px solid #ECEEF3;
   border-radius: 28px;
   padding: 20px 24px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
-  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(15, 26, 46, 0.03);
+  transition: all 0.25s ease;
 }
 .stat-card:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 24px rgba(15, 26, 46, 0.06);
   transform: translateY(-2px);
+  border-color: rgba(184, 150, 90, 0.2);
 }
 
 .stat-card-icon {
@@ -483,8 +489,9 @@ a           { text-decoration: none; color: inherit; }
 .stat-value {
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--color-dark);
+  color: #0F1A2E;
   line-height: 1.2;
+  letter-spacing: -0.5px;
 }
 .stat-sub {
   font-size: 0.8rem;
@@ -619,12 +626,14 @@ select {
   border-radius: var(--radius-full);
 }
 .badge-active {
-  background: #2D6A4F;
+  background: linear-gradient(135deg, #2D6A4F, #1F543E);
   color: white;
+  box-shadow: 0 2px 6px rgba(45, 106, 79, 0.2);
 }
 .badge-closed {
-  background: #FEF3E2;
-  color: #B45309;
+  background: #FBF8F2;
+  color: #96793E;
+  border: 1px solid rgba(184, 150, 90, 0.2);
 }
 .badge-primary {
   background: #E9F5F0;
@@ -642,10 +651,10 @@ select {
 /* ── Global reusable: Year filter ─────────────────────────────── */
 .year-filter {
   padding: 8px 20px;
-  border: none;
+  border: 1px solid rgba(184, 150, 90, 0.2);
   border-radius: 40px;
-  background: #E9F5F0;
-  color: #2D6A4F;
+  background: #FBF8F2;
+  color: #96793E;
   font-size: 14px;
   font-weight: 600;
   transition: all 0.2s;
@@ -699,19 +708,21 @@ select {
   margin-bottom: var(--space-6);
 }
 .month-badge {
-  background: #E9F5F0;
+  background: linear-gradient(135deg, #E9F5F0, #FBF8F2);
   padding: 8px 20px;
   border-radius: 40px;
   font-size: 14px;
   font-weight: 600;
-  color: #2D6A4F;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+  color: #1B2541;
+  box-shadow: 0 2px 8px rgba(15, 26, 46, 0.04);
+  border: 1px solid rgba(184, 150, 90, 0.15);
   display: flex;
   align-items: center;
   gap: 8px;
   margin-right: auto;
 }
 .month-badge i {
+  color: #B8965A;
   font-size: 14px;
 }
 .navbar-right {
@@ -795,8 +806,8 @@ select {
   background: #ffffff;
   border-radius: 32px;
   padding: 20px 16px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(45, 106, 79, 0.08);
+  box-shadow: 0 12px 32px rgba(15, 26, 46, 0.06);
+  border: 1px solid rgba(15, 26, 46, 0.06);
   color: var(--color-text);
   display: flex;
   flex-direction: column;
@@ -830,18 +841,18 @@ select {
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.3px;
-  background: linear-gradient(135deg, #1F543E, #2D6A4F);
+  background: linear-gradient(135deg, #1F543E, #B8965A);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .sidebar-section-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #8E9AAB;
+  letter-spacing: 1.2px;
+  color: #B8965A;
   padding: 14px 16px 4px 16px;
 }
 
@@ -859,18 +870,19 @@ select {
   border-radius: 16px;
   font-size: 14px;
   font-weight: 500;
-  color: #5A6A85;
+  color: #4A5568;
   transition: all 0.2s ease;
   border: none;
 }
 .sidebar-link:hover {
-  background: #F8FBF9;
-  color: #2C4B3E;
+  background: #F5F6F9;
+  color: #1B2541;
 }
 .sidebar-link.active {
-  background: #E9F5F0;
+  background: linear-gradient(135deg, #E9F5F0, #F0F7F4);
   color: #2D6A4F;
   font-weight: 600;
+  box-shadow: 0 2px 8px rgba(45, 106, 79, 0.08);
 }
 .sidebar-link.active i {
   color: #2D6A4F;
@@ -878,12 +890,12 @@ select {
 .sidebar-link i {
   width: 24px;
   font-size: 1.2rem;
-  color: #8A99B4;
+  color: #8C9AB5;
   transition: color 0.2s ease;
   text-align: center;
 }
 .sidebar-link:hover i {
-  color: #2C4B3E;
+  color: #1B2541;
 }
 
 .sidebar-footer {

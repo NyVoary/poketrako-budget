@@ -41,7 +41,7 @@ export default function ComparisonChart({ data }) {
           <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 12, fill: '#1E1B4B', fontWeight: 600 }} axisLine={false} tickLine={false} />
           <Tooltip content={<CustomTooltip />} />
           <Legend iconType="circle" wrapperStyle={{ fontSize: '0.8rem', fontWeight: 600 }} />
-          <Bar dataKey="planned" name="Prévu" fill="#95D5B2" radius={[0, 8, 8, 0]} barSize={16} />
+          <Bar dataKey="planned" name="Prévu" fill="#D4A76A" radius={[0, 8, 8, 0]} barSize={16} />
           <Bar dataKey="actual" name="Réel" fill="#2D6A4F" radius={[0, 8, 8, 0]} barSize={16} />
         </BarChart>
       </ResponsiveContainer>

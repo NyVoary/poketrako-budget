@@ -36,7 +36,7 @@
 .login-bg-orb:nth-child(2) {
   width: 350px;
   height: 350px;
-  background: #D4EDDA;
+  background: #F5EDD8;
   bottom: 5%;
   right: 5%;
   animation-delay: -5s;
@@ -49,8 +49,8 @@
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   border-radius: 32px;
-  border: 1px solid rgba(45, 106, 79, 0.08);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(15, 26, 46, 0.06);
+  box-shadow: 0 16px 48px rgba(15, 26, 46, 0.08);
   padding: 40px;
   width: 100%;
   max-width: 400px;
@@ -105,7 +105,7 @@
 .input-wrapper input {
   width: 100%;
   padding: 12px 16px;
-  border: 1px solid #E9F5F0;
+  border: 1px solid #ECEEF3;
   border-radius: 12px;
   background: #F9FCFE;
   color: var(--color-text);
