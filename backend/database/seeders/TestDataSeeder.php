@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\FixedCharge;
 use App\Models\Goal;
 use App\Models\Month;
+use App\Models\MonthFixedCharge;
 use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -49,16 +50,16 @@ class TestDataSeeder extends Seeder
         // CHARGES FIXES MENSUELLES
         // ══════════════════════════════════════════════════════════════
 
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catLoyer->id,     'name' => 'Loyer maison Tana',           'amount' => 350000, 'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catLoyer->id,     'name' => 'Loyer maison Fianara',        'amount' => 150000, 'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catJirama->id,    'name' => 'JIRAMA Tana',                 'amount' => 85000,  'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catJirama->id,    'name' => 'JIRAMA Fianara',              'amount' => 45000,  'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catInternet->id,  'name' => 'Blueline Fibre Tana',         'amount' => 69000,  'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catTelma->id,     'name' => 'Forfait Telma Be',            'amount' => 25000,  'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catScolarite->id, 'name' => 'Écolage 2 enfants (Tana)',    'amount' => 200000, 'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catScolarite->id, 'name' => 'Écolage 1 enfant (Fianara)',  'amount' => 80000,  'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catAssurance->id, 'name' => 'Mutuelle santé NY HAVANA',    'amount' => 35000,  'is_active' => true]);
-        FixedCharge::create(['user_id' => $user->id, 'category_id' => $catEglise->id,    'name' => 'Dîme mensuelle',              'amount' => 150000, 'is_active' => true]);
+        $fcLoyerTana   = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catLoyer->id,     'name' => 'Loyer maison Tana',           'amount' => 350000, 'is_active' => true]);
+        $fcLoyerFiana  = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catLoyer->id,     'name' => 'Loyer maison Fianara',        'amount' => 150000, 'is_active' => true]);
+        $fcJiramaTana  = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catJirama->id,    'name' => 'JIRAMA Tana',                 'amount' => 85000,  'is_active' => true]);
+        $fcJiramaFiana = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catJirama->id,    'name' => 'JIRAMA Fianara',              'amount' => 45000,  'is_active' => true]);
+        $fcInternet    = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catInternet->id,  'name' => 'Blueline Fibre Tana',         'amount' => 69000,  'is_active' => true]);
+        $fcTelma       = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catTelma->id,     'name' => 'Forfait Telma Be',            'amount' => 25000,  'is_active' => true]);
+        $fcEcolageTana = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catScolarite->id, 'name' => 'Écolage 2 enfants (Tana)',    'amount' => 200000, 'is_active' => true]);
+        $fcEcolageFia  = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catScolarite->id, 'name' => 'Écolage 1 enfant (Fianara)',  'amount' => 80000,  'is_active' => true]);
+        $fcMutuelle    = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catAssurance->id, 'name' => 'Mutuelle santé NY HAVANA',    'amount' => 35000,  'is_active' => true]);
+        $fcDime        = FixedCharge::create(['user_id' => $user->id, 'category_id' => $catEglise->id,    'name' => 'Dîme mensuelle',              'amount' => 150000, 'is_active' => true]);
 
         // ══════════════════════════════════════════════════════════════
         // OBJECTIFS D'ÉPARGNE
@@ -526,11 +527,8 @@ class TestDataSeeder extends Seeder
             ['expense', 85000,   'JIRAMA Tana',                '2026-03-05', $catJirama->id],
             ['expense', 43000,   'JIRAMA Fianara',             '2026-03-05', $catJirama->id],
             ['expense', 69000,   'Blueline Internet',          '2026-03-06', $catInternet->id],
-            ['expense', 25000,   'Forfait Telma',              '2026-03-06', $catTelma->id],
             ['expense', 200000,  'Écolage enfants Tana',       '2026-03-02', $catScolarite->id],
             ['expense', 80000,   'Écolage enfant Fianara',     '2026-03-02', $catScolarite->id],
-            ['expense', 35000,   'Mutuelle NY HAVANA',         '2026-03-07', $catAssurance->id],
-            ['expense', 150000,  'Dîme',                       '2026-03-05', $catEglise->id],
             ['expense', 48000,   'Vary 50kg',                  '2026-03-04', $catVary->id],
             ['expense', 37000,   'PPN (huile, sucre, café)',   '2026-03-04', $catVary->id],
             ['expense', 35000,   'Marché Analakely légumes',   '2026-03-09', $catMarche->id],
@@ -544,6 +542,38 @@ class TestDataSeeder extends Seeder
             ['expense', 15000,   'Charbon + bois',             '2026-03-20', $catEntretien->id],
         ]);
         $m->recalculateBalance();
+
+        // ── MonthFixedCharge records for March 2026 (active month) ──
+        // Map fixed charges to their matching transaction descriptions
+        $chargeToTxDesc = [
+            $fcLoyerTana->id   => 'Loyer Tana',
+            $fcLoyerFiana->id  => 'Loyer Fianara',
+            $fcJiramaTana->id  => 'JIRAMA Tana',
+            $fcJiramaFiana->id => 'JIRAMA Fianara',
+            $fcInternet->id    => 'Blueline Internet',
+            $fcEcolageTana->id => 'Écolage enfants Tana',
+            $fcEcolageFia->id  => 'Écolage enfant Fianara',
+        ];
+        $marchTx = $m->transactions()->where('type', 'expense')->get()->keyBy('description');
+
+        foreach ($chargeToTxDesc as $fcId => $desc) {
+            $tx = $marchTx->get($desc);
+            MonthFixedCharge::create([
+                'month_id'        => $m->id,
+                'fixed_charge_id' => $fcId,
+                'transaction_id'  => $tx?->id,
+                'is_paid'         => $tx !== null,
+            ]);
+        }
+        // Unpaid charges (Forfait Telma, Mutuelle, Dîme) — no transaction yet
+        foreach ([$fcTelma->id, $fcMutuelle->id, $fcDime->id] as $fcId) {
+            MonthFixedCharge::create([
+                'month_id'        => $m->id,
+                'fixed_charge_id' => $fcId,
+                'transaction_id'  => null,
+                'is_paid'         => false,
+            ]);
+        }
     }
 
     /**
