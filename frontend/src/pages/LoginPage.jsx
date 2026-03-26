@@ -43,12 +43,10 @@ export default function LoginPage() {
       <div className="login-card">
 
         <div className="login-logo">
-          <div className="sidebar-logo-icon">P</div>
-          <span>Poketrako</span>
+          <img src="/logo-name.png" alt="Poketrako" className="login-logo-img" />
         </div>
 
         <h1 className="login-title">Connexion</h1>
-        <p className="login-subtitle">Bon retour parmi nous</p>
 
         <form className="login-form" onSubmit={handleSubmit} noValidate>
 
