@@ -1,5 +1,7 @@
 {
-  "name": "ionic-app-base",
-  "integrations": {},
+  "name": "mobile",
+  "integrations": {
+    "capacitor": {}
+  },
   "type": "vue-vite"
 }
