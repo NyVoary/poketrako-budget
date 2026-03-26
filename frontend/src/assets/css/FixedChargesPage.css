@@ -76,7 +76,7 @@
   transition: all var(--transition-base);
 }
 .fixed-charge-item:hover {
-  border-color: rgba(30, 41, 59, 0.15);
+  border-color: rgba(45, 106, 79, 0.15);
   box-shadow: var(--shadow-md);
 }
 .fixed-charge-item.inactive {
@@ -98,7 +98,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--color-muted);
-  background: #f1f5f9;
+  background: #F0F4F9;
   padding: 0.25rem 0.85rem;
   border-radius: var(--radius-full);
 }

@@ -100,7 +100,7 @@
   transition: all var(--transition-base);
 }
 .goal-card:hover {
-  border-color: rgba(245, 158, 11, 0.3);
+  border-color: rgba(45, 106, 79, 0.2);
   box-shadow: var(--shadow-lg);
 }
 .goal-card.completed {
@@ -174,7 +174,7 @@
 .goal-progress-bar {
   width: 100%;
   height: 8px;
-  background: #f1f5f9;
+  background: #EFF3F6;
   border-radius: var(--radius-full);
   overflow: hidden;
   margin-bottom: 0.5rem;

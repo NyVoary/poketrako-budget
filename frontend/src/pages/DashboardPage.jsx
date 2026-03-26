@@ -93,7 +93,6 @@ export default function DashboardPage() {
       <div className="page-header">
         <div>
           <h1>Dashboard</h1>
-          {monthLabel && <p className="dashboard-subtitle">Mois actif : {monthLabel}</p>}
         </div>
       </div>
 
