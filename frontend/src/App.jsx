@@ -6,7 +6,6 @@ import AddCategoryPage from './pages/AddCategoryPage';
 import AddEventPage from './pages/AddEventPage';
 import AddFixedChargePage from './pages/AddFixedChargePage';
 import AddGoalPage from './pages/AddGoalPage';
-import AddMonthPage from './pages/AddMonthPage';
 import AddRevenuePage from './pages/AddRevenuePage';
 import AddTransactionPage from './pages/AddTransactionPage';
 import CalendarPage from './pages/CalendarPage';
@@ -15,6 +14,7 @@ import DashboardPage from './pages/DashboardPage';
 import LoginPage from './pages/LoginPage';
 import MonthDetailPage from './pages/MonthDetailPage';
 import FixedChargesPage from './pages/FixedChargesPage';
+import EventDetailPage from './pages/EventDetailPage';
 import EventsPage from './pages/EventsPage';
 import GoalsPage from './pages/GoalsPage';
 import MonthsPage from './pages/MonthsPage';
@@ -31,7 +31,7 @@ export default function App() {
               <Route path="/categories" element={<CategoriesPage />} />
               <Route path="/categories/new" element={<AddCategoryPage />} />
               <Route path="/months" element={<MonthsPage />} />
-              <Route path="/months/new" element={<AddMonthPage />} />
+              <Route path="/months/new" element={<Navigate to="/calendar" replace />} />
               <Route path="/months/:id" element={<MonthDetailPage />} />
               <Route path="/fixed-charges" element={<FixedChargesPage />} />
               <Route path="/fixed-charges/new" element={<AddFixedChargePage />} />
@@ -39,6 +39,7 @@ export default function App() {
               <Route path="/goals/new" element={<AddGoalPage />} />
               <Route path="/events" element={<EventsPage />} />
               <Route path="/events/new" element={<AddEventPage />} />
+              <Route path="/events/:id" element={<EventDetailPage />} />
               <Route path="/transactions/new" element={<AddTransactionPage />} />
               <Route path="/revenus/new" element={<AddRevenuePage />} />
               <Route path="/calendar" element={<CalendarPage />} />

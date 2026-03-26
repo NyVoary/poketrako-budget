@@ -1,18 +1,30 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import MonthList from '../components/months/MonthList';
 import { monthsService } from '../services/months';
 import '../assets/css/MonthsPage.css';
 
 export default function MonthsPage() {
+  const navigate = useNavigate();
   const [months,       setMonths]       = useState([]);
   const [error,        setError]        = useState('');
   const [selectedYear, setSelectedYear] = useState(String(new Date().getFullYear()));
+  const [checked,      setChecked]      = useState(false);
 
   useEffect(() => {
     monthsService.list()
-      .then(data => setMonths(data.data))
-      .catch(() => setError('Impossible de charger les mois.'));
+      .then(data => {
+        const list = data.data;
+        setMonths(list);
+        // Redirect to active month if one exists
+        const active = list.find(m => m.status === 'active');
+        if (active) {
+          navigate(`/months/${active.id}`, { replace: true });
+        } else {
+          setChecked(true);
+        }
+      })
+      .catch(() => { setError('Impossible de charger les mois.'); setChecked(true); });
   }, []);
 
   const years = useMemo(() => {
@@ -33,6 +45,10 @@ export default function MonthsPage() {
     } catch {
       setError('Erreur lors de la suppression.');
     }
+  }
+
+  if (!checked) {
+    return <div className="months-page"><div className="loading-spinner" /></div>;
   }
 
   return (

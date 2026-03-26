@@ -36,6 +36,11 @@ class Month extends Model
         return $this->hasMany(Transaction::class);
     }
 
+    public function monthFixedCharges(): HasMany
+    {
+        return $this->hasMany(MonthFixedCharge::class);
+    }
+
     public function recalculateBalance(): void
     {
         $incomes  = $this->transactions()->where('type', 'income')->sum('amount');

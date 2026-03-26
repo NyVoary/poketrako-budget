@@ -1,0 +1,173 @@
+/* ══════════════════════════════════════════════════════════════
+   Event Detail Page
+   ══════════════════════════════════════════════════════════════ */
+
+.event-detail-page {}
+
+.event-detail-header-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.badge-upcoming {
+  background: rgba(99, 102, 241, 0.1);
+  color: #4f46e5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+.badge-in-progress {
+  background: rgba(245, 158, 11, 0.1);
+  color: #B45309;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+.badge-completed {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.85rem;
+  border-radius: var(--radius-full);
+}
+
+/* ── Stats ──────────────────────────────────────────────────── */
+.event-detail-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+/* ── Progress bar ──────────────────────────────────────────── */
+.event-detail-progress {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-5) var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
+}
+.event-detail-progress h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: var(--space-3);
+}
+.progress-bar-track {
+  width: 100%;
+  height: 10px;
+  background: #EFF3F6;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: #2B7A78;
+  transition: width var(--transition-slow);
+}
+.progress-bar-fill.over-budget {
+  background: var(--color-error);
+}
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+/* ── Event info card ───────────────────────────────────────── */
+.event-detail-info {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-5) var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+.event-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.event-info-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+.event-info-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-dark);
+}
+
+/* ── Actions row ───────────────────────────────────────────── */
+.event-detail-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+.event-detail-actions-left,
+.event-detail-actions-right {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ── Form section ──────────────────────────────────────────── */
+.event-detail-form-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  margin-bottom: var(--space-6);
+  box-shadow: var(--shadow-card);
+  animation: fadeInUp 0.3s ease;
+}
+.event-detail-form-section h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Transactions section ──────────────────────────────────── */
+.event-detail-transactions {
+  margin-top: var(--space-4);
+}
+.event-detail-transactions h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .event-detail-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .event-detail-stats {
+    grid-template-columns: 1fr;
+  }
+}

@@ -10,13 +10,14 @@ class MonthResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'         => $this->id,
-            'year'       => $this->year,
-            'month'      => $this->month,
-            'revenue'    => $this->revenue,
-            'balance'    => $this->balance,
-            'status'     => $this->status,
-            'created_at' => $this->created_at,
+            'id'            => $this->id,
+            'year'          => $this->year,
+            'month'         => $this->month,
+            'revenue'       => $this->revenue,
+            'balance'       => $this->balance,
+            'status'        => $this->status,
+            'fixed_charges' => MonthFixedChargeResource::collection($this->whenLoaded('monthFixedCharges')),
+            'created_at'    => $this->created_at,
         ];
     }
 }

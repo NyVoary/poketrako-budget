@@ -15,6 +15,15 @@ class PdfService
         9 => 'Septembre', 10 => 'Octobre', 11 => 'Novembre', 12 => 'Décembre',
     ];
 
+    private function logoBase64(): string
+    {
+        $path = public_path('logo.png');
+        if (file_exists($path)) {
+            return 'data:image/png;base64,' . base64_encode(file_get_contents($path));
+        }
+        return '';
+    }
+
     public function generateEtatDeCaisse(Month $month): \Barryvdh\DomPDF\PDF
     {
         $transactions = $month->transactions()->with('category')->orderBy('date')->get();
@@ -22,6 +31,7 @@ class PdfService
         $totalIncomes = $transactions->where('type', 'income')->sum('amount');
 
         return Pdf::loadView('pdf.etat-caisse', [
+            'logo'          => $this->logoBase64(),
             'monthName'     => self::MONTH_NAMES[$month->month],
             'year'          => $month->year,
             'status'        => $month->status,
@@ -52,6 +62,7 @@ class PdfService
         $totalExpenses = $expenses->sum('amount');
 
         return Pdf::loadView('pdf.depenses-mensuelles', [
+            'logo'          => $this->logoBase64(),
             'monthName'     => self::MONTH_NAMES[$month->month],
             'year'          => $month->year,
             'revenue'       => $month->revenue,
@@ -68,6 +79,7 @@ class PdfService
         $activeCharges = $charges->where('is_active', true);
 
         return Pdf::loadView('pdf.charges-fixes', [
+            'logo'        => $this->logoBase64(),
             'charges'     => $charges,
             'activeCount' => $activeCharges->count(),
             'totalActive' => $activeCharges->sum('amount'),

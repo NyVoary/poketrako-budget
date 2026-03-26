@@ -1,3 +1,12 @@
+import { Link } from 'react-router-dom';
+import '../../assets/css/EventDetailPage.css';
+
+const STATUS_BADGES = {
+  upcoming:    <span className="badge-upcoming">À venir</span>,
+  in_progress: <span className="badge-in-progress">En cours</span>,
+  completed:   <span className="badge-completed">Terminé</span>,
+};
+
 function formatMoney(amount) {
   return Number(amount).toLocaleString('fr-FR', { minimumFractionDigits: 2 });
 }
@@ -20,6 +29,7 @@ export default function EventList({ events, onEdit, onDelete, onAddExpense, hasA
           <tr>
             <th>Nom</th>
             <th>Dates</th>
+            <th>Statut</th>
             <th>Catégorie</th>
             <th className="text-right">Budget</th>
             <th className="text-right">Dépensé</th>
@@ -34,15 +44,18 @@ export default function EventList({ events, onEdit, onDelete, onAddExpense, hasA
             return (
               <tr key={evt.id}>
                 <td className="table-cell-main">
-                  <span>{evt.name}</span>
-                  {evt.description && (
-                    <span className="table-cell-sub">{evt.description}</span>
-                  )}
+                  <Link to={`/events/${evt.id}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                    <span style={{ fontWeight: 600 }}>{evt.name}</span>
+                    {evt.description && (
+                      <span className="table-cell-sub">{evt.description}</span>
+                    )}
+                  </Link>
                 </td>
                 <td className="text-sm text-muted">
                   {formatDate(evt.start_date)}
                   {evt.end_date && <><br />{formatDate(evt.end_date)}</>}
                 </td>
+                <td>{STATUS_BADGES[evt.status]}</td>
                 <td>
                   {evt.category && <span className="badge badge-category">{evt.category.name}</span>}
                   {evt.goal && <span className="badge badge-primary">{evt.goal.name}</span>}

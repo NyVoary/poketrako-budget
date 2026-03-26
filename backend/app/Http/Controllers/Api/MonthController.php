@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreMonthRequest;
 use App\Http\Requests\UpdateMonthRequest;
 use App\Http\Resources\MonthResource;
+use App\Models\Month;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -34,60 +35,106 @@ class MonthController extends Controller
             'balance' => $request->revenue,
         ]);
 
-        // Appliquer les charges fixes actives comme transactions
-        $fixedCharges = $request->user()->fixedCharges()
-            ->with('category')
-            ->where('is_active', true)
-            ->get();
-
-        foreach ($fixedCharges as $charge) {
-            $month->transactions()->create([
-                'category_id' => $charge->category_id,
-                'type'        => 'expense',
-                'amount'      => $charge->amount,
-                'description' => $charge->name . ' (charge fixe)',
-                'date'        => now()->format('Y-m-d'),
-            ]);
-        }
+        // Créer les MonthFixedCharge records
+        $this->createFixedChargeRecords($request->user(), $month);
 
         // Reporter les imprévus non réglés du dernier mois clôturé
-        $previousMonth = $request->user()->months()
-            ->where('status', 'closed')
-            ->where('id', '!=', $month->id)
-            ->orderByDesc('year')
-            ->orderByDesc('month')
-            ->first();
+        $this->carryForwardDebts($request->user(), $month);
 
-        if ($previousMonth) {
-            $debts = $previousMonth->transactions()
-                ->where('is_unexpected', true)
-                ->where('is_settled', false)
-                ->get();
-
-            foreach ($debts as $debt) {
-                $month->transactions()->create([
-                    'category_id'      => $debt->category_id,
-                    'type'             => 'expense',
-                    'amount'           => $debt->remaining_amount,
-                    'description'      => 'Report : ' . $debt->description,
-                    'date'             => now()->format('Y-m-d'),
-                    'is_unexpected'    => true,
-                    'is_settled'       => false,
-                    'remaining_amount' => $debt->remaining_amount,
-                ]);
-            }
-        }
-
-        if ($fixedCharges->isNotEmpty() || ($previousMonth && $previousMonth->transactions()->where('is_unexpected', true)->where('is_settled', false)->exists())) {
+        if ($month->transactions()->exists()) {
             $month->recalculateBalance();
         }
+
+        $month->load('monthFixedCharges.fixedCharge.category');
 
         return new MonthResource($month);
     }
 
+    public function activate(Request $request): MonthResource
+    {
+        $request->validate([
+            'year'    => 'required|integer',
+            'month'   => 'required|integer|min:1|max:12',
+            'revenue' => 'required|numeric|min:0',
+        ]);
+
+        // Vérifier qu'aucun mois actif n'existe
+        $hasActive = $request->user()->months()->where('status', 'active')->exists();
+        if ($hasActive) {
+            abort(422, 'Un mois actif existe déjà. Clôturez-le d\'abord.');
+        }
+
+        $month = $request->user()->months()->create([
+            'year'    => $request->year,
+            'month'   => $request->month,
+            'revenue' => $request->revenue,
+            'balance' => $request->revenue,
+            'status'  => 'active',
+        ]);
+
+        // Créer les MonthFixedCharge records
+        $this->createFixedChargeRecords($request->user(), $month);
+
+        // Reporter les imprévus non réglés du dernier mois clôturé
+        $this->carryForwardDebts($request->user(), $month);
+
+        if ($month->transactions()->exists()) {
+            $month->recalculateBalance();
+        }
+
+        $month->load('monthFixedCharges.fixedCharge.category');
+
+        return new MonthResource($month);
+    }
+
+    public function close(Request $request, int $id): MonthResource
+    {
+        $request->validate([
+            'revenue' => 'required|numeric|min:0',
+        ]);
+
+        $month = $request->user()->months()->findOrFail($id);
+
+        if ($month->status !== 'active') {
+            abort(422, 'Seul un mois actif peut être clôturé.');
+        }
+
+        // Clôturer le mois
+        $month->update(['status' => 'closed']);
+
+        // Calculer le mois suivant
+        $nextMonth = $month->month === 12 ? 1 : $month->month + 1;
+        $nextYear  = $month->month === 12 ? $month->year + 1 : $month->year;
+
+        // Créer le nouveau mois
+        $newMonth = $request->user()->months()->create([
+            'year'    => $nextYear,
+            'month'   => $nextMonth,
+            'revenue' => $request->revenue,
+            'balance' => $request->revenue,
+            'status'  => 'active',
+        ]);
+
+        // Créer les MonthFixedCharge records pour le nouveau mois
+        $this->createFixedChargeRecords($request->user(), $newMonth);
+
+        // Reporter les imprévus non réglés du mois qu'on vient de clôturer
+        $this->carryForwardDebts($request->user(), $newMonth, $month);
+
+        if ($newMonth->transactions()->exists()) {
+            $newMonth->recalculateBalance();
+        }
+
+        $newMonth->load('monthFixedCharges.fixedCharge.category');
+
+        return new MonthResource($newMonth);
+    }
+
     public function show(Request $request, int $id): MonthResource
     {
-        $month = $request->user()->months()->findOrFail($id);
+        $month = $request->user()->months()
+            ->with('monthFixedCharges.fixedCharge.category')
+            ->findOrFail($id);
 
         return new MonthResource($month);
     }
@@ -105,5 +152,51 @@ class MonthController extends Controller
         $request->user()->months()->findOrFail($id)->delete();
 
         return response()->json(null, 204);
+    }
+
+    private function createFixedChargeRecords($user, Month $month): void
+    {
+        $fixedCharges = $user->fixedCharges()
+            ->where('is_active', true)
+            ->get();
+
+        foreach ($fixedCharges as $charge) {
+            $month->monthFixedCharges()->create([
+                'fixed_charge_id' => $charge->id,
+                'is_paid'         => false,
+            ]);
+        }
+    }
+
+    private function carryForwardDebts($user, Month $newMonth, ?Month $fromMonth = null): void
+    {
+        $previousMonth = $fromMonth ?? $user->months()
+            ->where('status', 'closed')
+            ->where('id', '!=', $newMonth->id)
+            ->orderByDesc('year')
+            ->orderByDesc('month')
+            ->first();
+
+        if (!$previousMonth) {
+            return;
+        }
+
+        $debts = $previousMonth->transactions()
+            ->where('is_unexpected', true)
+            ->where('is_settled', false)
+            ->get();
+
+        foreach ($debts as $debt) {
+            $newMonth->transactions()->create([
+                'category_id'      => $debt->category_id,
+                'type'             => 'expense',
+                'amount'           => $debt->remaining_amount,
+                'description'      => 'Report : ' . $debt->description,
+                'date'             => now()->format('Y-m-d'),
+                'is_unexpected'    => true,
+                'is_settled'       => false,
+                'remaining_amount' => $debt->remaining_amount,
+            ]);
+        }
     }
 }

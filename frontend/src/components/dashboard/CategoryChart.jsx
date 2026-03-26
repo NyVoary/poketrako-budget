@@ -1,6 +1,6 @@
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from 'recharts';
 
-const COLORS = ['#6366F1', '#8B5CF6', '#D946EF', '#EC4899', '#10B981', '#06B6D4', '#F59E0B', '#3B82F6'];
+const COLORS = ['#2D6A4F', '#B8965A', '#2B7A78', '#C25B3F', '#4A5580', '#74C69D', '#D4A76A', '#95D5B2'];
 
 function formatMoney(value) {
   return Number(value).toLocaleString('fr-FR');
@@ -12,14 +12,14 @@ const CustomTooltip = ({ active, payload, label }) => {
     <div style={{
       background: 'rgba(255,255,255,0.95)',
       backdropFilter: 'blur(12px)',
-      border: '1px solid rgba(99,102,241,0.15)',
+      border: '1px solid rgba(45,106,79,0.15)',
       borderRadius: '12px',
       padding: '10px 14px',
-      boxShadow: '0 8px 24px rgba(99,102,241,0.12)',
+      boxShadow: '0 8px 24px rgba(45,106,79,0.12)',
       fontSize: '0.82rem',
     }}>
       <div style={{ fontWeight: 700, marginBottom: 4 }}>{label}</div>
-      <div style={{ color: payload[0]?.color || '#6366F1' }}>
+      <div style={{ color: payload[0]?.color || '#2D6A4F' }}>
         {formatMoney(payload[0].value)} Ar
       </div>
     </div>

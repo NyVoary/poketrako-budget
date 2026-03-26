@@ -5,10 +5,15 @@ import IncomeForm from '../components/transactions/IncomeForm';
 import SettleForm from '../components/transactions/SettleForm';
 import TransactionCalendar from '../components/transactions/TransactionCalendar';
 import TransactionList from '../components/transactions/TransactionList';
+import FixedChargesChecklist from '../components/months/FixedChargesChecklist';
+import GoalSavingsSection from '../components/months/GoalSavingsSection';
+import EventReservationsSection from '../components/months/EventReservationsSection';
 import ExportButton from '../components/common/ExportButton';
 import { exportsService } from '../services/exports';
 import { monthsService } from '../services/months';
 import { transactionsService } from '../services/transactions';
+import { dashboardService } from '../services/dashboard';
+import { goalsService } from '../services/goals';
 import '../assets/css/MonthDetailPage.css';
 
 const MONTH_NAMES = [
@@ -31,9 +36,12 @@ export default function MonthDetailPage() {
 
   const [month,        setMonth]        = useState(null);
   const [transactions, setTransactions] = useState([]);
+  const [fixedCharges, setFixedCharges] = useState([]);
+  const [goals,        setGoals]        = useState([]);
+  const [forecasts,    setForecasts]    = useState([]);
   const [view,         setView]         = useState('calendar');
   const [selectedDate, setSelectedDate] = useState(null);
-  const [showForm,     setShowForm]     = useState(null); // null | 'expense' | 'income'
+  const [showForm,     setShowForm]     = useState(null);
   const [editing,      setEditing]      = useState(null);
   const [isEditingRev, setIsEditingRev] = useState(false);
   const [newRevenue,   setNewRevenue]   = useState('');
@@ -44,6 +52,9 @@ export default function MonthDetailPage() {
   useEffect(() => {
     loadMonth();
     loadTransactions();
+    loadFixedCharges();
+    loadGoals();
+    loadForecasts();
   }, [id]);
 
   function loadMonth() {
@@ -59,6 +70,30 @@ export default function MonthDetailPage() {
     transactionsService.list(id)
       .then(data => setTransactions(data.data))
       .catch(() => {});
+  }
+
+  function loadFixedCharges() {
+    monthsService.fixedCharges(id)
+      .then(data => setFixedCharges(data.data))
+      .catch(() => {});
+  }
+
+  function loadGoals() {
+    goalsService.list()
+      .then(data => setGoals((data.data || []).filter(g => g.status === 'active' && g.monthly_recommendation > 0)))
+      .catch(() => {});
+  }
+
+  function loadForecasts() {
+    dashboardService.currentMonth()
+      .then(data => setForecasts(data.event_forecasts || []))
+      .catch(() => {});
+  }
+
+  function reloadAll() {
+    loadMonth();
+    loadTransactions();
+    loadFixedCharges();
   }
 
   async function handleUpdateRevenue(e) {
@@ -129,6 +164,47 @@ export default function MonthDetailPage() {
     }
   }
 
+  async function handleToggleCharge(chargeId, shouldPay) {
+    try {
+      if (shouldPay) {
+        await monthsService.payCharge(id, chargeId);
+      } else {
+        await monthsService.unpayCharge(id, chargeId);
+      }
+      reloadAll();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors du changement de statut.');
+    }
+  }
+
+  async function handleFundGoal(goalId, amount) {
+    try {
+      await goalsService.addFunds(goalId, amount);
+      reloadAll();
+      loadGoals();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de l\'épargne.');
+    }
+  }
+
+  async function handleSetAsideEvent(forecast) {
+    const today = new Date().toISOString().split('T')[0];
+    try {
+      await transactionsService.create(id, {
+        type: 'expense',
+        amount: forecast.monthly_reservation,
+        category_id: forecast.category?.id || null,
+        event_id: forecast.id,
+        description: `Réservation : ${forecast.name}`,
+        date: today,
+      });
+      reloadAll();
+      loadForecasts();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de la réservation.');
+    }
+  }
+
   function handleEdit(transaction) {
     setEditing(transaction);
     setShowForm(transaction.type === 'expense' ? 'expense' : 'income');
@@ -155,6 +231,27 @@ export default function MonthDetailPage() {
     .filter(t => t.type === 'income')
     .reduce((sum, t) => sum + Number(t.amount), 0);
 
+  // Compute unpaid charges total
+  const unpaidChargesTotal = fixedCharges
+    .filter(c => !c.is_paid)
+    .reduce((sum, c) => sum + Number(c.amount), 0);
+
+  // Compute unfunded event reservations
+  const fundedEventIds = transactions.filter(t => t.type === 'expense' && t.event_id).map(t => t.event_id);
+  const unfundedEventsTotal = forecasts
+    .filter(f => !fundedEventIds.includes(f.id))
+    .reduce((sum, f) => sum + Number(f.monthly_reservation || 0), 0);
+
+  // Compute unfunded goals
+  const fundedGoalNames = transactions
+    .filter(t => t.type === 'expense' && t.description?.startsWith('Épargne :'))
+    .map(t => t.description.replace('Épargne :', '').trim());
+  const unfundedGoalsTotal = goals
+    .filter(g => !fundedGoalNames.includes(g.name))
+    .reduce((sum, g) => sum + Number(g.monthly_recommendation || 0), 0);
+
+  const availableBalance = Number(month?.balance || 0) - unpaidChargesTotal - unfundedEventsTotal - unfundedGoalsTotal;
+
   const dayTransactions = selectedDate
     ? transactions.filter(t => t.date === selectedDate)
     : [];
@@ -173,6 +270,7 @@ export default function MonthDetailPage() {
   }
 
   const isClosed = month.status === 'closed';
+  const hasObligations = unpaidChargesTotal > 0 || unfundedEventsTotal > 0 || unfundedGoalsTotal > 0;
 
   return (
     <div className="month-detail-page">
@@ -185,15 +283,32 @@ export default function MonthDetailPage() {
           }
         </div>
         <span className="month-detail-actions">
+          {!isClosed && (
+            <>
+              <button
+                className={`btn btn-sm btn-primary ${showForm === 'expense' && !editing ? 'active' : ''}`}
+                onClick={() => { setEditing(null); setShowForm(showForm === 'expense' ? null : 'expense'); }}
+              >
+                <i className="fas fa-minus-circle" /> Dépense
+              </button>
+              <button
+                className={`btn btn-sm btn-primary ${showForm === 'income' && !editing ? 'active' : ''}`}
+                onClick={() => { setEditing(null); setShowForm(showForm === 'income' ? null : 'income'); }}
+              >
+                <i className="fas fa-plus-circle" /> Revenu
+              </button>
+            </>
+          )}
           <ExportButton onClick={() => exportsService.etatDeCaisse(id)} label="Export état de caisse" />
           <ExportButton onClick={() => exportsService.depensesMensuelles(id)} label="Export dépenses" />
-          <button className="btn btn-sm" onClick={() => navigate('/months')}>Mes mois</button>
+          <button className="btn btn-sm" onClick={() => navigate('/calendar')}>Calendrier</button>
         </span>
       </div>
 
       {error && <p className="error-message">{error}</p>}
 
-      <div className="month-detail-stats">
+      {/* Stats */}
+      <div className={`month-detail-stats ${hasObligations && !isClosed ? 'month-detail-stats--5' : ''}`}>
         <div className="stat-card">
           <span className="stat-label">Revenu</span>
           {isEditingRev && !isClosed ? (
@@ -233,7 +348,45 @@ export default function MonthDetailPage() {
             {formatMoney(month.balance)} Ar
           </span>
         </div>
+
+        {hasObligations && !isClosed && (
+          <div className="stat-card stat-card--available">
+            <span className="stat-label">Solde disponible</span>
+            <span className={`stat-value ${availableBalance < 0 ? 'negative' : 'reserved'}`}>
+              {formatMoney(availableBalance)} Ar
+            </span>
+          </div>
+        )}
       </div>
+
+      {/* Fixed Charges Checklist */}
+      {fixedCharges.length > 0 && (
+        <FixedChargesChecklist
+          charges={fixedCharges}
+          onToggle={handleToggleCharge}
+          isActive={!isClosed}
+        />
+      )}
+
+      {/* Event Reservations */}
+      {!isClosed && forecasts.length > 0 && (
+        <EventReservationsSection
+          forecasts={forecasts}
+          monthTransactions={transactions}
+          onSetAside={handleSetAsideEvent}
+          isActive={!isClosed}
+        />
+      )}
+
+      {/* Goal Savings */}
+      {!isClosed && goals.length > 0 && (
+        <GoalSavingsSection
+          goals={goals}
+          monthTransactions={transactions}
+          onFund={handleFundGoal}
+          isActive={!isClosed}
+        />
+      )}
 
       {/* View toggle + Add buttons */}
       <div className="month-view-toggle">
@@ -265,22 +418,6 @@ export default function MonthDetailPage() {
             Liste
           </button>
         </div>
-        {!isClosed && (
-          <div className="month-view-toggle-right">
-            <button
-              className={`btn btn-sm ${showForm === 'expense' && !editing ? 'btn-primary' : ''}`}
-              onClick={() => { setEditing(null); setShowForm(showForm === 'expense' ? null : 'expense'); }}
-            >
-              + Dépense
-            </button>
-            <button
-              className={`btn btn-sm ${showForm === 'income' && !editing ? 'btn-primary' : ''}`}
-              onClick={() => { setEditing(null); setShowForm(showForm === 'income' ? null : 'income'); }}
-            >
-              + Revenu
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Inline form (add or edit) */}

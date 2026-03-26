@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import RevenueModal from '../components/months/RevenueModal';
 import { monthsService } from '../services/months';
 import '../assets/css/CalendarPage.css';
 
@@ -21,18 +22,26 @@ export default function CalendarPage() {
   const navigate = useNavigate();
   const currentYear = new Date().getFullYear();
 
-  const [year, setYear]       = useState(currentYear);
-  const [months, setMonths]   = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError]     = useState('');
+  const [year, setYear]             = useState(currentYear);
+  const [months, setMonths]         = useState([]);
+  const [loading, setLoading]       = useState(true);
+  const [error, setError]           = useState('');
+  const [showModal, setShowModal]   = useState(false);
+  const [modalMode, setModalMode]   = useState(null); // 'activate' | 'close'
+  const [selectedCell, setSelectedCell] = useState(null); // { year, month }
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
+    loadMonths();
+  }, []);
+
+  function loadMonths() {
     setLoading(true);
     monthsService.list()
       .then(data => setMonths(data.data))
       .catch(() => setError('Impossible de charger les mois.'))
       .finally(() => setLoading(false));
-  }, []);
+  }
 
   const monthsByIndex = {};
   months.forEach(m => {
@@ -41,9 +50,15 @@ export default function CalendarPage() {
     }
   });
 
+  const activeMonth = months.find(m => m.status === 'active');
+  const hasActiveMonth = !!activeMonth;
+
   const availableYears = [...new Set(months.map(m => m.year))].sort((a, b) => b - a);
   if (!availableYears.includes(currentYear)) {
     availableYears.unshift(currentYear);
+  }
+  if (!availableYears.includes(currentYear + 1)) {
+    availableYears.push(currentYear + 1);
   }
 
   const yearTotals = {
@@ -56,6 +71,49 @@ export default function CalendarPage() {
     yearTotals.expenses += Number(m.total_expenses || 0);
     yearTotals.balance += Number(m.balance || 0);
   });
+
+  function handleActivateClick(monthNum, e) {
+    e.stopPropagation();
+    setSelectedCell({ year, month: monthNum });
+    setModalMode('activate');
+    setShowModal(true);
+  }
+
+  function handleCloseClick(e) {
+    e.stopPropagation();
+    setModalMode('close');
+    setShowModal(true);
+  }
+
+  async function handleConfirm(revenue) {
+    setIsSubmitting(true);
+    setError('');
+    try {
+      let res;
+      if (modalMode === 'activate') {
+        res = await monthsService.activate({
+          year: selectedCell.year,
+          month: selectedCell.month,
+          revenue,
+        });
+      } else {
+        res = await monthsService.close(activeMonth.id, { revenue });
+      }
+      setShowModal(false);
+      loadMonths();
+      navigate(`/months/${res.data.id}`);
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de l\'opération.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  // Compute next month label for close modal
+  const nextMonthLabel = activeMonth
+    ? MONTH_FULL[activeMonth.month === 12 ? 0 : activeMonth.month]
+      + ' ' + (activeMonth.month === 12 ? activeMonth.year + 1 : activeMonth.year)
+    : '';
 
   return (
     <div className="calendar-page">
@@ -126,11 +184,12 @@ export default function CalendarPage() {
               const m = monthsByIndex[monthNum];
               const isPast = year < currentYear || (year === currentYear && monthNum < new Date().getMonth() + 1);
               const isCurrent = year === currentYear && monthNum === new Date().getMonth() + 1;
+              const isActive = m?.status === 'active';
 
               return (
                 <div
                   key={monthNum}
-                  className={`calendar-cell${m ? ' has-data' : ''}${m?.status === 'active' ? ' active' : ''}${isCurrent ? ' current' : ''}${isPast && !m ? ' past' : ''}`}
+                  className={`calendar-cell${m ? ' has-data' : ''}${isActive ? ' active' : ''}${isCurrent ? ' current' : ''}${isPast && !m ? ' past' : ''}`}
                   onClick={() => m && navigate(`/months/${m.id}`)}
                   role={m ? 'button' : undefined}
                   tabIndex={m ? 0 : undefined}
@@ -138,7 +197,18 @@ export default function CalendarPage() {
                 >
                   <div className="calendar-cell-header">
                     <span className="calendar-month-name">{MONTH_NAMES[monthNum - 1]}</span>
-                    {m?.status === 'active' && <span className="calendar-badge-active">Actif</span>}
+                    {isActive && (
+                      <div className="calendar-cell-badges">
+                        <span className="calendar-badge-active">Actif</span>
+                        <button
+                          className="btn btn-sm calendar-close-btn"
+                          onClick={handleCloseClick}
+                          title="Clôturer ce mois"
+                        >
+                          Clôturer
+                        </button>
+                      </div>
+                    )}
                     {m?.status === 'closed' && <span className="calendar-badge-closed">Clôturé</span>}
                   </div>
 
@@ -162,6 +232,14 @@ export default function CalendarPage() {
                   ) : (
                     <div className="calendar-cell-empty">
                       <span>{MONTH_FULL[monthNum - 1]}</span>
+                      {!hasActiveMonth && (
+                        <button
+                          className="btn btn-sm btn-primary calendar-start-btn"
+                          onClick={(e) => handleActivateClick(monthNum, e)}
+                        >
+                          Commencer
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -170,6 +248,23 @@ export default function CalendarPage() {
           </div>
         </>
       )}
+
+      <RevenueModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        onConfirm={handleConfirm}
+        isLoading={isSubmitting}
+        title={
+          modalMode === 'activate'
+            ? `Démarrer ${selectedCell ? MONTH_FULL[selectedCell.month - 1] : ''} ${selectedCell?.year || ''}`
+            : `Clôturer et ouvrir ${nextMonthLabel}`
+        }
+        description={
+          modalMode === 'activate'
+            ? 'Renseignez le revenu pour ce mois.'
+            : 'Renseignez le revenu du mois suivant.'
+        }
+      />
     </div>
   );
 }

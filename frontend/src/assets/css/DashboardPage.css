@@ -39,20 +39,20 @@
   flex-shrink: 0;
 }
 .stat-icon.income {
-  background: #ecfdf5;
-  color: var(--color-success);
+  background: #E9F5F0;
+  color: #2D6A4F;
 }
 .stat-icon.expense {
-  background: #fef2f2;
+  background: #FDF1ED;
   color: var(--color-error);
 }
 .stat-icon.balance {
-  background: #f1f5f9;
-  color: #1e293b;
+  background: #F0EDE6;
+  color: #96793E;
 }
 .stat-icon.count {
-  background: #ecfeff;
-  color: #0891b2;
+  background: #EEF0F7;
+  color: #4A5580;
 }
 
 /* ── Charts Row ────────────────────────────────────────────── */
@@ -65,12 +65,12 @@
 
 /* ── Chart Container ───────────────────────────────────────── */
 .chart-container {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-6);
-  box-shadow: var(--shadow-card);
-  transition: all var(--transition-base);
+  background: white;
+  border: 1px solid #ECEEF3;
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(15, 26, 46, 0.04);
+  transition: all 0.25s ease;
 }
 .chart-container:hover {
   box-shadow: var(--shadow-lg);
@@ -85,17 +85,17 @@
   gap: 8px;
 }
 
-/* ── Evolution Section ─────────────────────────────────────── */
-.dashboard-evolution-section {
+/* ── Recent Transactions Section ──────────────────────────── */
+.dashboard-recent-section {
   margin-bottom: var(--space-10);
 }
-.evolution-header {
+.recent-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: var(--space-4);
 }
-.evolution-header h3 {
+.recent-header h3 {
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--color-dark);
@@ -104,30 +104,99 @@
   align-items: center;
   gap: 8px;
 }
-.evolution-header select {
-  padding: 8px 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  background: #f1f5f9;
-  color: var(--color-text);
+.recent-header h3 i {
+  color: #8A99B4;
+  font-size: 1rem;
+}
+.recent-transactions-list {
+  background: white;
+  border: 1px solid #ECEEF3;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 26, 46, 0.04);
+}
+.recent-transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid #F3F6FA;
+  transition: background 0.15s;
+}
+.recent-transaction-item:last-child {
+  border-bottom: none;
+}
+.recent-transaction-item:hover {
+  background: #FAFCFE;
+}
+.recent-tx-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.recent-tx-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.recent-tx-icon.expense {
+  background: #FDF1ED;
+  color: var(--color-error);
+}
+.recent-tx-icon.income {
+  background: #E9F5F0;
+  color: #2D6A4F;
+}
+.recent-tx-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.recent-tx-desc {
   font-size: 14px;
   font-weight: 500;
-  outline: none;
-  transition: all 0.2s;
+  color: var(--color-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.evolution-header select:hover {
-  border-color: var(--color-accent);
+.recent-tx-meta {
+  font-size: 12px;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.evolution-header select:focus {
-  border-color: var(--color-accent);
-  box-shadow: 0 0 0 4px var(--color-accent-light);
+.recent-tx-cat {
+  background: #F0F4F9;
+  padding: 1px 8px;
+  border-radius: 40px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.recent-tx-amount {
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.recent-tx-amount.expense {
+  color: var(--color-error);
+}
+.recent-tx-amount.income {
+  color: #2D6A4F;
 }
 
-.dashboard-evolution-section .chart-container {
-  padding-top: var(--space-3);
-}
-.dashboard-evolution-section .chart-container h3 {
-  display: none;
+/* ── Available balance stat ────────────────────────────────── */
+.stat-value.reserved {
+  color: #B8965A;
 }
 
 @media (max-width: 1024px) {

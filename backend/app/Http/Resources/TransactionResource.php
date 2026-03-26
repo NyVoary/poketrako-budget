@@ -20,6 +20,7 @@ class TransactionResource extends JsonResource
             'is_settled'       => $this->is_settled,
             'remaining_amount' => $this->remaining_amount,
             'event_id'         => $this->event_id,
+            'month_id'         => $this->month_id,
             'created_at'       => $this->created_at,
         ];
     }

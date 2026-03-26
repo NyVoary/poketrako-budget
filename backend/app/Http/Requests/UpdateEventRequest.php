@@ -21,6 +21,7 @@ class UpdateEventRequest extends FormRequest
             'end_date'    => 'nullable|date|after_or_equal:start_date',
             'goal_id'     => 'nullable|exists:goals,id',
             'category_id' => 'nullable|exists:categories,id',
+            'status'      => 'nullable|in:upcoming,in_progress,completed',
         ];
     }
 }

@@ -1,45 +1,48 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import CategoryChart from '../components/dashboard/CategoryChart';
 import ComparisonChart from '../components/dashboard/ComparisonChart';
-import EvolutionChart from '../components/dashboard/EvolutionChart';
 import StatsCards from '../components/dashboard/StatsCards';
 import { dashboardService } from '../services/dashboard';
+import { transactionsService } from '../services/transactions';
 import '../assets/css/DashboardPage.css';
 
-const MONTH_NAMES = [
-  'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-  'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
-];
+function formatMoney(amount) {
+  return Number(amount).toLocaleString('fr-FR', { minimumFractionDigits: 2 });
+}
+
+function formatDate(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+}
 
 export default function DashboardPage() {
+  const navigate = useNavigate();
 
-  const [currentMonth, setCurrentMonth] = useState(null);
-  const [evolution,    setEvolution]    = useState([]);
-  const [comparison,   setComparison]   = useState([]);
-  const [monthCount,   setMonthCount]   = useState(6);
-  const [error,        setError]        = useState('');
-  const [loading,      setLoading]      = useState(true);
+  const [currentMonth,  setCurrentMonth]  = useState(null);
+  const [comparison,    setComparison]    = useState([]);
+  const [transactions,  setTransactions]  = useState([]);
+  const [error,         setError]         = useState('');
+  const [loading,       setLoading]       = useState(true);
 
   useEffect(() => {
     loadDashboard();
   }, []);
 
-  useEffect(() => {
-    dashboardService.evolution(monthCount)
-      .then(data => setEvolution(data.data))
-      .catch(() => {});
-  }, [monthCount]);
-
   async function loadDashboard() {
     setLoading(true);
     try {
-      const [cm, evo, comp] = await Promise.all([
+      const [cm, comp] = await Promise.all([
         dashboardService.currentMonth().catch(() => null),
-        dashboardService.evolution(monthCount).catch(() => ({ data: [] })),
         dashboardService.comparison().catch(() => ({ data: [] })),
       ]);
-      if (cm) setCurrentMonth(cm);
-      setEvolution(evo?.data || []);
+      if (cm) {
+        setCurrentMonth(cm);
+        // Load recent transactions for the active month
+        transactionsService.list(cm.month.id)
+          .then(data => setTransactions((data.data || []).slice(0, 7)))
+          .catch(() => {});
+      }
       setComparison(comp?.data || []);
     } catch {
       setError('Impossible de charger le dashboard.');
@@ -48,16 +51,14 @@ export default function DashboardPage() {
     }
   }
 
-  const monthLabel = currentMonth
-    ? `${MONTH_NAMES[currentMonth.month.month - 1]} ${currentMonth.month.year}`
-    : '';
+  const totalReserved  = currentMonth?.total_reserved || 0;
+  const availBalance   = currentMonth?.available_balance;
 
   return (
     <div className="dashboard-page">
       <div className="page-header">
         <div>
           <h1>Dashboard</h1>
-          {monthLabel && <p className="dashboard-subtitle">Mois actif : {monthLabel}</p>}
         </div>
       </div>
 
@@ -69,23 +70,47 @@ export default function DashboardPage() {
         <p className="empty-message">Aucun mois actif. Créez un mois pour voir vos statistiques.</p>
       ) : (
         <>
-          <StatsCards data={currentMonth} />
+          <StatsCards data={currentMonth} totalReserved={totalReserved} availableBalance={availBalance} />
 
           <div className="dashboard-charts-row">
             <CategoryChart data={currentMonth.by_category} />
             <ComparisonChart data={comparison} />
           </div>
 
-          <div className="dashboard-evolution-section">
-            <div className="evolution-header">
-              <h3>Évolution</h3>
-              <select value={monthCount} onChange={e => setMonthCount(Number(e.target.value))}>
-                <option value={3}>3 mois</option>
-                <option value={6}>6 mois</option>
-                <option value={12}>12 mois</option>
-              </select>
+          <div className="dashboard-recent-section">
+            <div className="recent-header">
+              <h3><i className="fas fa-clock" /> Dernières transactions</h3>
+              <button className="btn btn-sm" onClick={() => navigate(`/months/${currentMonth.month.id}`)}>
+                Voir tout
+              </button>
             </div>
-            <EvolutionChart data={evolution} />
+            {transactions.length === 0 ? (
+              <p className="empty-message">Aucune transaction ce mois.</p>
+            ) : (
+              <div className="recent-transactions-list">
+                {transactions.map(t => (
+                  <div key={t.id} className="recent-transaction-item">
+                    <div className="recent-tx-left">
+                      <div className={`recent-tx-icon ${t.type}`}>
+                        <i className={t.type === 'expense' ? 'fas fa-arrow-down' : 'fas fa-arrow-up'} />
+                      </div>
+                      <div className="recent-tx-info">
+                        <span className="recent-tx-desc">
+                          {t.description || t.category?.name || (t.type === 'income' ? 'Revenu' : 'Dépense')}
+                        </span>
+                        <span className="recent-tx-meta">
+                          {formatDate(t.date)}
+                          {t.category && <span className="recent-tx-cat">{t.category.name}</span>}
+                        </span>
+                      </div>
+                    </div>
+                    <span className={`recent-tx-amount ${t.type}`}>
+                      {t.type === 'expense' ? '-' : '+'}{formatMoney(t.amount)} Ar
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </>
       )}
