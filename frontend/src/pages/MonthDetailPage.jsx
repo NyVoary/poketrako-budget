@@ -8,6 +8,7 @@ import TransactionList from '../components/transactions/TransactionList';
 import FixedChargesChecklist from '../components/months/FixedChargesChecklist';
 import GoalSavingsSection from '../components/months/GoalSavingsSection';
 import EventReservationsSection from '../components/months/EventReservationsSection';
+import PreviousDebtsSection from '../components/months/PreviousDebtsSection';
 import ExportButton from '../components/common/ExportButton';
 import { exportsService } from '../services/exports';
 import { monthsService } from '../services/months';
@@ -48,6 +49,7 @@ export default function MonthDetailPage() {
   const [settling,     setSettling]     = useState(null);
   const [isSaving,     setIsSaving]     = useState(false);
   const [error,        setError]        = useState('');
+  const [viewingTransaction, setViewingTransaction] = useState(null);
 
   useEffect(() => {
     loadMonth();
@@ -202,6 +204,27 @@ export default function MonthDetailPage() {
       loadForecasts();
     } catch (err) {
       setError(err.data?.message || 'Erreur lors de la réservation.');
+    }
+  }
+
+  async function handleSettleDebt(debt) {
+    const today = new Date().toISOString().split('T')[0];
+    try {
+      // Créer la transaction dans le mois courant
+      await transactionsService.create(id, {
+        type: 'expense',
+        amount: debt.remaining_amount,
+        category_id: debt.category?.id || null,
+        description: debt.description,
+        date: today,
+      });
+
+      // Marquer la transaction originale comme settled
+      await transactionsService.settle(debt.month_id, debt.id, debt.remaining_amount);
+
+      reloadAll();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors du règlement de la dette.');
     }
   }
 
@@ -368,6 +391,13 @@ export default function MonthDetailPage() {
         />
       )}
 
+      {/* Previous Debts Section */}
+      <PreviousDebtsSection
+        debts={month?.previous_debts}
+        onSettle={handleSettleDebt}
+        isActive={!isClosed}
+      />
+
       {/* Event Reservations */}
       {!isClosed && forecasts.length > 0 && (
         <EventReservationsSection
@@ -481,6 +511,7 @@ export default function MonthDetailPage() {
                   onEdit={isClosed ? null : handleEdit}
                   onDelete={isClosed ? null : handleDeleteTransaction}
                   onSettle={isClosed ? null : setSettling}
+                  onView={setViewingTransaction}
                 />
               ) : (
                 <p className="empty-message">Aucune transaction ce jour.</p>
@@ -498,7 +529,63 @@ export default function MonthDetailPage() {
             onEdit={isClosed ? null : handleEdit}
             onDelete={isClosed ? null : handleDeleteTransaction}
             onSettle={isClosed ? null : setSettling}
+            onView={setViewingTransaction}
           />
+        </section>
+      )}
+
+      {viewingTransaction && (
+        <section className="month-detail-day">
+          <div className="month-day-header">
+            <h2 className="section-title">Détail de la transaction</h2>
+            <button className="btn btn-sm" onClick={() => setViewingTransaction(null)}>Fermer</button>
+          </div>
+          <div className="transaction-detail-panel">
+            <div className="transaction-detail-grid">
+              <div className="detail-row">
+                <span className="detail-label">Date</span>
+                <span className="detail-value">{formatDateFull(viewingTransaction.date)}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Type</span>
+                <span className={`detail-value ${viewingTransaction.type === 'expense' ? 'text-error' : 'text-success'}`}>
+                  {viewingTransaction.type === 'expense' ? 'Dépense' : 'Revenu'}
+                </span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Montant</span>
+                <span className={`detail-value font-bold ${viewingTransaction.type === 'expense' ? 'text-error' : 'text-success'}`}>
+                  {viewingTransaction.type === 'expense' ? '-' : '+'}{formatMoney(viewingTransaction.amount)} Ar
+                </span>
+              </div>
+              {viewingTransaction.category && (
+                <div className="detail-row">
+                  <span className="detail-label">Catégorie</span>
+                  <span className="detail-value">{viewingTransaction.category.name}</span>
+                </div>
+              )}
+              {viewingTransaction.description && (
+                <div className="detail-row">
+                  <span className="detail-label">Description</span>
+                  <span className="detail-value">{viewingTransaction.description}</span>
+                </div>
+              )}
+              <div className="detail-row">
+                <span className="detail-label">Statut</span>
+                <span className="detail-value">
+                  {viewingTransaction.is_unexpected && !viewingTransaction.is_settled ? (
+                    <span className="badge badge-warning">
+                      Imprévu — {formatMoney(viewingTransaction.remaining_amount)} Ar
+                    </span>
+                  ) : viewingTransaction.is_unexpected && viewingTransaction.is_settled ? (
+                    <span className="badge badge-active">Réglé</span>
+                  ) : (
+                    <span className="badge badge-primary">Normal</span>
+                  )}
+                </span>
+              </div>
+            </div>
+          </div>
         </section>
       )}
     </div>
