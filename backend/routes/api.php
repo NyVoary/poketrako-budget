@@ -30,9 +30,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('months/{month}/fixed-charges', [MonthFixedChargeController::class, 'index']);
     Route::post('months/{month}/fixed-charges/{fixedCharge}/pay', [MonthFixedChargeController::class, 'pay']);
     Route::post('months/{month}/fixed-charges/{fixedCharge}/unpay', [MonthFixedChargeController::class, 'unpay']);
+    Route::post('months/{month}/fixed-charges/{fixedCharge}/ignore', [MonthFixedChargeController::class, 'ignore']);
     Route::apiResource('months', MonthController::class);
     Route::apiResource('months.transactions', TransactionController::class)->except(['show']);
     Route::post('months/{month}/transactions/{transaction}/settle', [TransactionController::class, 'settle']);
+    Route::post('months/{month}/transactions/{transaction}/ignore', [TransactionController::class, 'ignore']);
     Route::apiResource('fixed-charges', FixedChargeController::class)->except(['show']);
     Route::apiResource('goals', GoalController::class);
     Route::post('goals/{goal}/fund', [GoalController::class, 'addFunds']);

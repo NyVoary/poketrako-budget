@@ -102,9 +102,38 @@
   font-size: 0.8rem;
 }
 
-.debt-card .btn {
-  align-self: flex-start;
-  margin-top: var(--space-2);
+.debt-actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.debt-actions .btn {
+  font-size: 0.85rem;
+}
+
+.btn-outline-warning {
+  background: transparent;
+  color: #b45309;
+  border: 1px solid #d97706;
+}
+
+.btn-outline-warning:hover {
+  background: #fef3c7;
+  border-color: #b45309;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+}
+
+.btn-outline:hover {
+  background: var(--color-surface);
+  border-color: var(--color-text);
+  color: var(--color-text);
 }
 
 /* ── Responsive ────────────────────────────────────────────── */

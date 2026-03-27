@@ -11,4 +11,5 @@ export const monthsService = {
   fixedCharges:(id)                  => api.get(`/months/${id}/fixed-charges`),
   payCharge:   (monthId, chargeId)   => api.post(`/months/${monthId}/fixed-charges/${chargeId}/pay`),
   unpayCharge: (monthId, chargeId)   => api.post(`/months/${monthId}/fixed-charges/${chargeId}/unpay`),
+  ignoreCharge:(monthId, chargeId)   => api.post(`/months/${monthId}/fixed-charges/${chargeId}/ignore`),
 };

@@ -97,4 +97,24 @@ class TransactionController extends Controller
 
         return new TransactionResource($transaction);
     }
+
+    public function ignore(Request $request, int $monthId, int $id): TransactionResource|JsonResponse
+    {
+        $month = $request->user()->months()->findOrFail($monthId);
+
+        $transaction = $month->transactions()->findOrFail($id);
+
+        if (!$transaction->is_unexpected || $transaction->is_settled) {
+            return response()->json(['message' => 'Cette transaction ne peut pas être ignorée.'], 422);
+        }
+
+        // Marquer comme réglé sans créer de dépense
+        $transaction->is_settled = true;
+        $transaction->remaining_amount = 0;
+        $transaction->save();
+
+        $transaction->load('category');
+
+        return new TransactionResource($transaction);
+    }
 }

@@ -60,6 +60,27 @@ class MonthFixedChargeController extends Controller
         return new MonthFixedChargeResource($mfc);
     }
 
+    public function ignore(Request $request, int $monthId, int $fixedChargeId): MonthFixedChargeResource
+    {
+        $month = $request->user()->months()->findOrFail($monthId);
+
+        $mfc = $month->monthFixedCharges()
+            ->with('fixedCharge.category')
+            ->where('fixed_charge_id', $fixedChargeId)
+            ->firstOrFail();
+
+        if ($mfc->is_paid) {
+            abort(422, 'Cette charge est déjà réglée.');
+        }
+
+        // Marquer comme payé sans créer de transaction (ignorer la dette)
+        $mfc->update(['is_paid' => true]);
+
+        $mfc->load('fixedCharge.category');
+
+        return new MonthFixedChargeResource($mfc);
+    }
+
     public function unpay(Request $request, int $monthId, int $fixedChargeId): MonthFixedChargeResource
     {
         $month = $request->user()->months()->findOrFail($monthId);
