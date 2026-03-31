@@ -70,7 +70,7 @@ export default function DashboardPage() {
         <p className="empty-message">Aucun mois actif. Créez un mois pour voir vos statistiques.</p>
       ) : (
         <>
-          <StatsCards data={currentMonth} totalReserved={totalReserved} availableBalance={availBalance} />
+          <StatsCards data={currentMonth} totalReserved={totalReserved} availableBalance={availBalance} revenueDetails={currentMonth?.revenue_details} />
 
           <div className="dashboard-charts-row">
             <CategoryChart data={currentMonth.by_category} />
