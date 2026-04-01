@@ -8,6 +8,7 @@ import TransactionList from '../components/transactions/TransactionList';
 import FixedChargesChecklist from '../components/months/FixedChargesChecklist';
 import GoalSavingsSection from '../components/months/GoalSavingsSection';
 import EventReservationsSection from '../components/months/EventReservationsSection';
+import PreviousDebtsSection from '../components/months/PreviousDebtsSection';
 import ExportButton from '../components/common/ExportButton';
 import { exportsService } from '../services/exports';
 import { monthsService } from '../services/months';
@@ -48,6 +49,8 @@ export default function MonthDetailPage() {
   const [settling,     setSettling]     = useState(null);
   const [isSaving,     setIsSaving]     = useState(false);
   const [error,        setError]        = useState('');
+  const [viewingTransaction, setViewingTransaction] = useState(null);
+  const [showRevenueDetail, setShowRevenueDetail] = useState(false);
 
   useEffect(() => {
     loadMonth();
@@ -205,6 +208,51 @@ export default function MonthDetailPage() {
     }
   }
 
+  async function handleSettleDebt(debt) {
+    const today = new Date().toISOString().split('T')[0];
+    try {
+      if (debt.debt_type === 'fixed_charge') {
+        // Charge fixe impayée : créer une dépense dans le mois courant
+        await transactionsService.create(id, {
+          type: 'expense',
+          amount: debt.remaining_amount,
+          category_id: debt.category?.id || null,
+          description: debt.description,
+          date: today,
+        });
+        // Marquer la charge fixe comme payée dans son mois d'origine
+        await monthsService.payCharge(debt.month_id, debt.id);
+      } else {
+        // Imprévu non réglé : créer une dépense + marquer comme settled
+        await transactionsService.create(id, {
+          type: 'expense',
+          amount: debt.remaining_amount,
+          category_id: debt.category?.id || null,
+          description: debt.description,
+          date: today,
+        });
+        await transactionsService.settle(debt.month_id, debt.id, debt.remaining_amount);
+      }
+
+      reloadAll();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors du règlement de la dette.');
+    }
+  }
+
+  async function handleIgnoreDebt(debt) {
+    try {
+      if (debt.debt_type === 'fixed_charge') {
+        await monthsService.ignoreCharge(debt.month_id, debt.id);
+      } else {
+        await transactionsService.ignore(debt.month_id, debt.id);
+      }
+      reloadAll();
+    } catch (err) {
+      setError(err.data?.message || 'Erreur lors de l\'ignorement de la dette.');
+    }
+  }
+
   function handleEdit(transaction) {
     setEditing(transaction);
     setShowForm(transaction.type === 'expense' ? 'expense' : 'income');
@@ -309,10 +357,15 @@ export default function MonthDetailPage() {
 
       {/* Stats */}
       <div className={`month-detail-stats ${hasObligations && !isClosed ? 'month-detail-stats--5' : ''}`}>
-        <div className="stat-card">
-          <span className="stat-label">Revenu</span>
+        <div className="stat-card stat-card--clickable" onClick={() => !isEditingRev && setShowRevenueDetail(!showRevenueDetail)}>
+          <span className="stat-label">
+            Revenu
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: 4, opacity: 0.5 }}>
+              <polyline points={showRevenueDetail ? '18 15 12 9 6 15' : '6 9 12 15 18 9'} />
+            </svg>
+          </span>
           {isEditingRev && !isClosed ? (
-            <form onSubmit={handleUpdateRevenue} className="inline-edit">
+            <form onSubmit={handleUpdateRevenue} className="inline-edit" onClick={e => e.stopPropagation()}>
               <input
                 type="number"
                 min="0"
@@ -327,7 +380,7 @@ export default function MonthDetailPage() {
           ) : (
             <span className="stat-value">
               {formatMoney(month.revenue)} Ar
-              {!isClosed && <button className="btn btn-sm" onClick={() => setIsEditingRev(true)}>Modifier</button>}
+              {!isClosed && <button className="btn btn-sm" onClick={(e) => { e.stopPropagation(); setIsEditingRev(true); }}>Modifier</button>}
             </span>
           )}
         </div>
@@ -359,6 +412,76 @@ export default function MonthDetailPage() {
         )}
       </div>
 
+      {/* Revenue Detail Panel */}
+      {showRevenueDetail && month.revenue_details && (
+        <section className="revenue-detail-section">
+          <div className="revenue-detail-header">
+            <h2 className="section-title">Détail des revenus</h2>
+            <button className="btn btn-sm" onClick={() => setShowRevenueDetail(false)}>Fermer</button>
+          </div>
+
+          <div className="revenue-detail-list">
+            <div className="revenue-detail-item">
+              <span className="revenue-detail-label">Revenu de base</span>
+              <span className="revenue-detail-amount income">
+                {formatMoney(month.revenue_details.base_revenue)} Ar
+              </span>
+            </div>
+
+            {month.revenue_details.carry_forward.length > 0 && (
+              <>
+                <div className="revenue-detail-divider" />
+                <h3 className="revenue-detail-subtitle">Report du mois précédent</h3>
+                {month.revenue_details.carry_forward.map(item => (
+                  <div key={item.id} className="revenue-detail-item">
+                    <div className="revenue-detail-info">
+                      <span className="revenue-detail-label">{item.description}</span>
+                      {item.date && <span className="revenue-detail-date">{new Date(item.date + 'T00:00:00').toLocaleDateString('fr-FR')}</span>}
+                    </div>
+                    <span className="revenue-detail-amount income">
+                      +{formatMoney(item.amount)} Ar
+                    </span>
+                  </div>
+                ))}
+              </>
+            )}
+
+            {month.revenue_details.exceptional_incomes.length > 0 && (
+              <>
+                <div className="revenue-detail-divider" />
+                <h3 className="revenue-detail-subtitle">Revenus exceptionnels</h3>
+                {month.revenue_details.exceptional_incomes.map(item => (
+                  <div key={item.id} className="revenue-detail-item">
+                    <div className="revenue-detail-info">
+                      <span className="revenue-detail-label">{item.description || 'Revenu'}</span>
+                      <div className="revenue-detail-meta">
+                        {item.category && <span className="badge badge-category">{item.category.name}</span>}
+                        {item.date && <span className="revenue-detail-date">{new Date(item.date + 'T00:00:00').toLocaleDateString('fr-FR')}</span>}
+                      </div>
+                    </div>
+                    <span className="revenue-detail-amount income">
+                      +{formatMoney(item.amount)} Ar
+                    </span>
+                  </div>
+                ))}
+              </>
+            )}
+
+            <div className="revenue-detail-divider" />
+            <div className="revenue-detail-item revenue-detail-total">
+              <span className="revenue-detail-label">Total des revenus</span>
+              <span className="revenue-detail-amount income">
+                {formatMoney(
+                  Number(month.revenue_details.base_revenue)
+                  + month.revenue_details.carry_forward.reduce((sum, i) => sum + Number(i.amount), 0)
+                  + month.revenue_details.exceptional_incomes.reduce((sum, i) => sum + Number(i.amount), 0)
+                )} Ar
+              </span>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Fixed Charges Checklist */}
       {fixedCharges.length > 0 && (
         <FixedChargesChecklist
@@ -367,6 +490,14 @@ export default function MonthDetailPage() {
           isActive={!isClosed}
         />
       )}
+
+      {/* Previous Debts Section */}
+      <PreviousDebtsSection
+        debts={month?.previous_debts}
+        onSettle={handleSettleDebt}
+        onIgnore={handleIgnoreDebt}
+        isActive={!isClosed}
+      />
 
       {/* Event Reservations */}
       {!isClosed && forecasts.length > 0 && (
@@ -481,6 +612,7 @@ export default function MonthDetailPage() {
                   onEdit={isClosed ? null : handleEdit}
                   onDelete={isClosed ? null : handleDeleteTransaction}
                   onSettle={isClosed ? null : setSettling}
+                  onView={setViewingTransaction}
                 />
               ) : (
                 <p className="empty-message">Aucune transaction ce jour.</p>
@@ -498,7 +630,63 @@ export default function MonthDetailPage() {
             onEdit={isClosed ? null : handleEdit}
             onDelete={isClosed ? null : handleDeleteTransaction}
             onSettle={isClosed ? null : setSettling}
+            onView={setViewingTransaction}
           />
+        </section>
+      )}
+
+      {viewingTransaction && (
+        <section className="month-detail-day">
+          <div className="month-day-header">
+            <h2 className="section-title">Détail de la transaction</h2>
+            <button className="btn btn-sm" onClick={() => setViewingTransaction(null)}>Fermer</button>
+          </div>
+          <div className="transaction-detail-panel">
+            <div className="transaction-detail-grid">
+              <div className="detail-row">
+                <span className="detail-label">Date</span>
+                <span className="detail-value">{formatDateFull(viewingTransaction.date)}</span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Type</span>
+                <span className={`detail-value ${viewingTransaction.type === 'expense' ? 'text-error' : 'text-success'}`}>
+                  {viewingTransaction.type === 'expense' ? 'Dépense' : 'Revenu'}
+                </span>
+              </div>
+              <div className="detail-row">
+                <span className="detail-label">Montant</span>
+                <span className={`detail-value font-bold ${viewingTransaction.type === 'expense' ? 'text-error' : 'text-success'}`}>
+                  {viewingTransaction.type === 'expense' ? '-' : '+'}{formatMoney(viewingTransaction.amount)} Ar
+                </span>
+              </div>
+              {viewingTransaction.category && (
+                <div className="detail-row">
+                  <span className="detail-label">Catégorie</span>
+                  <span className="detail-value">{viewingTransaction.category.name}</span>
+                </div>
+              )}
+              {viewingTransaction.description && (
+                <div className="detail-row">
+                  <span className="detail-label">Description</span>
+                  <span className="detail-value">{viewingTransaction.description}</span>
+                </div>
+              )}
+              <div className="detail-row">
+                <span className="detail-label">Statut</span>
+                <span className="detail-value">
+                  {viewingTransaction.is_unexpected && !viewingTransaction.is_settled ? (
+                    <span className="badge badge-warning">
+                      Imprévu — {formatMoney(viewingTransaction.remaining_amount)} Ar
+                    </span>
+                  ) : viewingTransaction.is_unexpected && viewingTransaction.is_settled ? (
+                    <span className="badge badge-active">Réglé</span>
+                  ) : (
+                    <span className="badge badge-primary">Normal</span>
+                  )}
+                </span>
+              </div>
+            </div>
+          </div>
         </section>
       )}
     </div>

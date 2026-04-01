@@ -41,6 +41,9 @@ class MonthController extends Controller
         // Reporter les imprévus non réglés du dernier mois clôturé
         $this->carryForwardDebts($request->user(), $month);
 
+        // Reporter le solde positif du mois précédent
+        $this->carryForwardBalance($request->user(), $month);
+
         if ($month->transactions()->exists()) {
             $month->recalculateBalance();
         }
@@ -77,6 +80,9 @@ class MonthController extends Controller
 
         // Reporter les imprévus non réglés du dernier mois clôturé
         $this->carryForwardDebts($request->user(), $month);
+
+        // Reporter le solde positif du mois précédent
+        $this->carryForwardBalance($request->user(), $month);
 
         if ($month->transactions()->exists()) {
             $month->recalculateBalance();
@@ -120,6 +126,9 @@ class MonthController extends Controller
 
         // Reporter les imprévus non réglés du mois qu'on vient de clôturer
         $this->carryForwardDebts($request->user(), $newMonth, $month);
+
+        // Reporter le solde positif du mois qu'on vient de clôturer
+        $this->carryForwardBalance($request->user(), $newMonth, $month);
 
         if ($newMonth->transactions()->exists()) {
             $newMonth->recalculateBalance();
@@ -170,6 +179,13 @@ class MonthController extends Controller
 
     private function carryForwardDebts($user, Month $newMonth, ?Month $fromMonth = null): void
     {
+        // Dettes non réglées restent dans le mois précédent.
+        // Elles seront affichées comme notifications via previous_debts dans MonthResource.
+        // (Anciennes données: transactions "Report :" existantes resteront telles quelles.)
+    }
+
+    private function carryForwardBalance($user, Month $newMonth, ?Month $fromMonth = null): void
+    {
         $previousMonth = $fromMonth ?? $user->months()
             ->where('status', 'closed')
             ->where('id', '!=', $newMonth->id)
@@ -177,26 +193,22 @@ class MonthController extends Controller
             ->orderByDesc('month')
             ->first();
 
-        if (!$previousMonth) {
+        if (!$previousMonth || $previousMonth->balance <= 0) {
             return;
         }
 
-        $debts = $previousMonth->transactions()
-            ->where('is_unexpected', true)
-            ->where('is_settled', false)
-            ->get();
+        $monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
+                       'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+        $label = $monthNames[$previousMonth->month - 1] . ' ' . $previousMonth->year;
 
-        foreach ($debts as $debt) {
-            $newMonth->transactions()->create([
-                'category_id'      => $debt->category_id,
-                'type'             => 'expense',
-                'amount'           => $debt->remaining_amount,
-                'description'      => 'Report : ' . $debt->description,
-                'date'             => now()->format('Y-m-d'),
-                'is_unexpected'    => true,
-                'is_settled'       => false,
-                'remaining_amount' => $debt->remaining_amount,
-            ]);
-        }
+        $newMonth->transactions()->create([
+            'type'             => 'income',
+            'amount'           => $previousMonth->balance,
+            'description'      => 'Report : Solde ' . $label,
+            'date'             => now()->format('Y-m-d'),
+            'is_unexpected'    => false,
+            'is_settled'       => true,
+            'remaining_amount' => 0,
+        ]);
     }
 }

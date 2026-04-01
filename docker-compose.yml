@@ -82,9 +82,25 @@ services:
     networks:
       - poketrako-network
 
+  mobile:
+    build:
+      context: ./mobile
+      dockerfile: Dockerfile
+    container_name: poketrako-mobile
+    ports:
+      - "8100:8100"
+    volumes:
+      - ./mobile:/app
+      - mobile_node_modules:/app/node_modules
+    environment:
+      VITE_API_URL: http://localhost:8000/api
+    networks:
+      - poketrako-network
+
 volumes:
   postgres_data:
   frontend_node_modules:
+  mobile_node_modules:
   backend_vendor:
 
 networks:

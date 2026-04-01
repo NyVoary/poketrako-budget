@@ -499,6 +499,102 @@ a           { text-decoration: none; color: inherit; }
   margin-top: 4px;
 }
 
+/* ── Clickable stat card ──────────────────────────────────────── */
+.stat-card--clickable {
+  cursor: pointer;
+}
+.stat-card--clickable:hover {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 4px 16px rgba(45, 106, 79, 0.12) !important;
+}
+
+/* ── Revenue Detail Section (reusable) ────────────────────────── */
+.revenue-detail-section {
+  background: var(--color-surface, white);
+  border: 1px solid var(--color-border, #ECEEF3);
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: var(--space-6);
+  box-shadow: 0 4px 16px rgba(15, 26, 46, 0.04);
+  animation: fadeInUp 0.3s ease;
+}
+.revenue-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.revenue-detail-header .section-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin: 0;
+}
+.revenue-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.revenue-detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  gap: 16px;
+}
+.revenue-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.revenue-detail-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-dark);
+}
+.revenue-detail-date {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+.revenue-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.revenue-detail-amount {
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.revenue-detail-amount.income {
+  color: var(--color-success, #2D6A4F);
+}
+.revenue-detail-subtitle {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 4px 0;
+}
+.revenue-detail-divider {
+  height: 1px;
+  background: var(--color-border, #ECEEF3);
+  margin: 4px 0;
+}
+.revenue-detail-total {
+  padding-top: 12px;
+}
+.revenue-detail-total .revenue-detail-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.revenue-detail-total .revenue-detail-amount {
+  font-size: 1.1rem;
+}
+
 /* ── Global reusable: Form fields ─────────────────────────────── */
 .form-field {
   display: flex;

@@ -107,6 +107,23 @@ class DashboardController extends Controller
 
         $totalReserved = $eventForecasts->sum('monthly_reservation');
 
+        // Revenue details breakdown
+        $incomeTransactions = $transactions->where('type', 'income');
+        $carryForward = $incomeTransactions
+            ->filter(fn ($t) => str_starts_with($t->description ?? '', 'Report :'))
+            ->map(fn ($t) => [
+                'id' => $t->id, 'amount' => $t->amount,
+                'description' => $t->description, 'date' => $t->date,
+                'category' => $t->category ? ['id' => $t->category->id, 'name' => $t->category->name] : null,
+            ])->values();
+        $exceptionalIncomes = $incomeTransactions
+            ->filter(fn ($t) => !str_starts_with($t->description ?? '', 'Report :'))
+            ->map(fn ($t) => [
+                'id' => $t->id, 'amount' => $t->amount,
+                'description' => $t->description, 'date' => $t->date,
+                'category' => $t->category ? ['id' => $t->category->id, 'name' => $t->category->name] : null,
+            ])->values();
+
         return response()->json([
             'month' => [
                 'id'      => $month->id,
@@ -114,6 +131,11 @@ class DashboardController extends Controller
                 'month'   => $month->month,
                 'revenue' => $month->revenue,
                 'balance' => $month->balance,
+            ],
+            'revenue_details' => [
+                'base_revenue'        => $month->revenue,
+                'carry_forward'       => $carryForward,
+                'exceptional_incomes' => $exceptionalIncomes,
             ],
             'total_expenses'      => round($totalExpenses, 2),
             'total_incomes'       => round($totalIncomes, 2),

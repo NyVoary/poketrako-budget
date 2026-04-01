@@ -7,7 +7,7 @@ function formatDate(dateStr) {
   return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
 }
 
-export default function TransactionList({ transactions, onEdit, onDelete, onSettle }) {
+export default function TransactionList({ transactions, onEdit, onDelete, onSettle, onView }) {
   if (transactions.length === 0) {
     return <p className="empty-message">Aucune transaction pour ce mois.</p>;
   }
@@ -22,12 +22,12 @@ export default function TransactionList({ transactions, onEdit, onDelete, onSett
             <th>Catégorie</th>
             <th>Statut</th>
             <th className="text-right">Montant</th>
-            {(onEdit || onDelete || onSettle) && <th className="text-right">Actions</th>}
+            {(onEdit || onDelete || onSettle || onView) && <th className="text-right">Actions</th>}
           </tr>
         </thead>
         <tbody>
           {transactions.map(t => (
-            <tr key={t.id} className={t.is_unexpected && !t.is_settled ? 'row-warning' : ''}>
+            <tr key={t.id} className={`${t.is_unexpected && !t.is_settled ? 'row-warning' : ''} ${onView ? 'table-row-clickable' : ''}`} onClick={onView ? () => onView(t) : undefined}>
               <td className="text-muted text-sm">{formatDate(t.date)}</td>
               <td className="table-cell-main">
                 {t.description || t.category?.name || (t.type === 'income' ? 'Revenu' : 'Dépense')}
@@ -48,8 +48,8 @@ export default function TransactionList({ transactions, onEdit, onDelete, onSett
               <td className={`text-right font-bold ${t.type === 'expense' ? 'text-error' : 'text-success'}`}>
                 {t.type === 'expense' ? '-' : '+'}{formatMoney(t.amount)} Ar
               </td>
-              {(onEdit || onDelete || onSettle) && (
-              <td className="text-right">
+              {(onEdit || onDelete || onSettle || onView) && (
+              <td className="text-right" onClick={e => e.stopPropagation()}>
                 <div className="action-btns">
                   {t.is_unexpected && !t.is_settled && onSettle && (
                     <button className="icon-btn icon-btn-primary" onClick={() => onSettle(t)} title="Régler">
