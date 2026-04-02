@@ -2,270 +2,278 @@
   <ion-page>
     <ion-header>
       <ion-toolbar>
-        <ion-title>Tableau de bord</ion-title>
+        <ion-buttons slot="start">
+          <ion-menu-button menu="main-menu" />
+        </ion-buttons>
+
+        <!-- Month selector -->
+        <div class="month-selector" slot="default">
+          <button class="month-nav-btn" @click="prevMonth" :disabled="monthIndex <= 0">
+            <ion-icon :icon="chevronBackOutline" />
+          </button>
+          <span class="month-label">{{ currentMonthLabel }}</span>
+          <button class="month-nav-btn" @click="nextMonth" :disabled="monthIndex >= months.length - 1">
+            <ion-icon :icon="chevronForwardOutline" />
+          </button>
+        </div>
+
+        <ion-buttons slot="end">
+          <ion-badge v-if="currentMonthData?.status === 'active'" color="success" class="status-badge">Actif</ion-badge>
+          <ion-badge v-else-if="currentMonthData" color="medium" class="status-badge">Clôturé</ion-badge>
+        </ion-buttons>
       </ion-toolbar>
     </ion-header>
 
-    <ion-content :fullscreen="true" class="ion-padding">
-      <ion-refresher slot="fixed" @ionRefresh="doRefresh($event)">
-        <ion-refresher-content></ion-refresher-content>
+    <ion-content>
+      <ion-refresher slot="fixed" @ionRefresh="handleRefresh">
+        <ion-refresher-content />
       </ion-refresher>
 
-      <!-- Loading -->
-      <div v-if="store.loading" class="loading-container">
-        <ion-spinner name="crescent"></ion-spinner>
-        <p>Chargement...</p>
+      <div v-if="dashboardStore.loading" class="loading-center">
+        <ion-spinner />
       </div>
 
-      <!-- Error -->
-      <ion-card v-else-if="store.error" color="danger">
-        <ion-card-content>
-          <p>{{ store.error }}</p>
-          <ion-button fill="clear" color="light" @click="store.fetchCurrentMonth()">
-            Réessayer
-          </ion-button>
-        </ion-card-content>
-      </ion-card>
+      <div v-else-if="!dashboardStore.currentMonth" class="empty-state">
+        <ion-icon :icon="calendarOutline" class="empty-icon" />
+        <p>Aucun mois actif</p>
+      </div>
 
-      <!-- Dashboard Content -->
-      <template v-else-if="stats">
-        <!-- Month Header -->
-        <div class="month-header">
-          <h2>{{ monthName }} {{ stats.month.year }}</h2>
-          <ion-badge :color="stats.month.status === 'active' ? 'success' : 'medium'">
-            {{ stats.month.status === 'active' ? 'Actif' : 'Clôturé' }}
-          </ion-badge>
+      <div v-else class="dashboard-content">
+        <!-- Stats grid -->
+        <div class="section-title">Aperçu du mois</div>
+        <div class="stats-grid">
+          <StatCard
+            label="Revenus"
+            :value="formatMoney(dashboardStore.currentMonth.revenue)"
+            :icon="trendingUpOutline"
+            variant="income"
+          />
+          <StatCard
+            label="Dépenses"
+            :value="formatMoney((dashboardStore.currentMonth as any).total_expenses ?? 0)"
+            :icon="trendingDownOutline"
+            variant="expense"
+          />
+          <StatCard
+            label="Solde"
+            :value="formatMoney(dashboardStore.currentMonth.balance)"
+            :icon="walletOutline"
+            variant="balance"
+          />
+          <StatCard
+            label="Disponible"
+            :value="formatMoney(availableBalance)"
+            :icon="cardOutline"
+            variant="available"
+          />
         </div>
 
-        <!-- Stats Cards -->
-        <ion-grid>
-          <ion-row>
-            <ion-col size="6">
-              <ion-card class="stat-card revenue">
-                <ion-card-content>
-                  <ion-icon :icon="trendingUpOutline" color="success"></ion-icon>
-                  <p class="stat-label">Revenus</p>
-                  <p class="stat-value success">{{ formatMoney(stats.total_revenues) }}</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-            <ion-col size="6">
-              <ion-card class="stat-card expense">
-                <ion-card-content>
-                  <ion-icon :icon="trendingDownOutline" color="danger"></ion-icon>
-                  <p class="stat-label">Dépenses</p>
-                  <p class="stat-value danger">{{ formatMoney(stats.total_expenses) }}</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-          </ion-row>
-          <ion-row>
-            <ion-col size="6">
-              <ion-card class="stat-card balance">
-                <ion-card-content>
-                  <ion-icon :icon="walletOutline" color="primary"></ion-icon>
-                  <p class="stat-label">Solde</p>
-                  <p class="stat-value primary">{{ formatMoney(stats.balance) }}</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-            <ion-col size="6">
-              <ion-card class="stat-card transactions">
-                <ion-card-content>
-                  <ion-icon :icon="receiptOutline" color="tertiary"></ion-icon>
-                  <p class="stat-label">Transactions</p>
-                  <p class="stat-value tertiary">{{ stats.transaction_count }}</p>
-                </ion-card-content>
-              </ion-card>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
+        <!-- Category breakdown -->
+        <div v-if="categoryBreakdown.length > 0" class="section">
+          <div class="section-title">Dépenses par catégorie</div>
+          <div class="card-container">
+            <CategoryProgressList :items="categoryBreakdown" />
+          </div>
+        </div>
 
-        <!-- Fixed Charges Summary -->
-        <ion-card v-if="stats.fixed_charges">
-          <ion-card-header>
-            <ion-card-title>Charges fixes</ion-card-title>
-          </ion-card-header>
-          <ion-card-content>
-            <div class="charges-summary">
-              <div class="charge-stat">
-                <span class="charge-label">Total</span>
-                <span class="charge-value">{{ formatMoney(stats.fixed_charges.total) }}</span>
-              </div>
-              <div class="charge-stat">
-                <span class="charge-label">Payées</span>
-                <ion-badge color="success">{{ stats.fixed_charges.paid }}</ion-badge>
-              </div>
-              <div class="charge-stat">
-                <span class="charge-label">Impayées</span>
-                <ion-badge color="warning">{{ stats.fixed_charges.unpaid }}</ion-badge>
-              </div>
-            </div>
-          </ion-card-content>
-        </ion-card>
+        <!-- Budget comparison -->
+        <div class="section">
+          <div class="section-title">Prévu vs Réel</div>
+          <div class="card-container">
+            <BudgetComparison
+              :revenue="dashboardStore.currentMonth.revenue"
+              :actual-income="dashboardStore.currentMonth.revenue"
+              :actual-expense="(dashboardStore.currentMonth as any).total_expenses ?? 0"
+            />
+          </div>
+        </div>
 
-        <!-- Expense Breakdown -->
-        <ion-card v-if="stats.expense_breakdown?.length">
-          <ion-card-header>
-            <ion-card-title>Dépenses par catégorie</ion-card-title>
-          </ion-card-header>
-          <ion-card-content>
-            <ion-list>
-              <ion-item v-for="item in stats.expense_breakdown" :key="item.category">
-                <ion-label>{{ item.category }}</ion-label>
-                <ion-note slot="end">{{ formatMoney(item.total) }}</ion-note>
-              </ion-item>
-            </ion-list>
-          </ion-card-content>
-        </ion-card>
-      </template>
-
-      <!-- No Data -->
-      <div v-else class="empty-state">
-        <ion-icon :icon="calendarOutline" class="empty-icon"></ion-icon>
-        <h3>Aucun mois actif</h3>
-        <p>Créez un mois pour commencer à suivre vos dépenses</p>
-        <ion-button router-link="/tabs/months">
-          Voir les mois
-        </ion-button>
+        <!-- Recent transactions -->
+        <div class="section">
+          <div class="section-header">
+            <div class="section-title">Transactions récentes</div>
+            <router-link to="/tabs/transactions" class="section-link">Voir tout</router-link>
+          </div>
+          <div v-if="transactionsStore.recentTransactions.length === 0" class="empty-sub">
+            Aucune transaction ce mois
+          </div>
+          <div v-else class="card-container">
+            <TransactionItem
+              v-for="tx in transactionsStore.recentTransactions"
+              :key="tx.id"
+              :transaction="tx"
+              :show-date="true"
+            />
+          </div>
+        </div>
       </div>
     </ion-content>
   </ion-page>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { ref, computed, onMounted } from 'vue'
 import {
-  IonPage, IonHeader, IonToolbar, IonTitle, IonContent,
-  IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-  IonGrid, IonRow, IonCol, IonList, IonItem, IonLabel,
-  IonNote, IonBadge, IonButton, IonIcon, IonSpinner,
-  IonRefresher, IonRefresherContent,
-} from '@ionic/vue';
+  IonPage, IonHeader, IonToolbar, IonButtons, IonMenuButton, IonContent,
+  IonRefresher, IonRefresherContent, IonSpinner, IonIcon, IonBadge,
+} from '@ionic/vue'
 import {
-  trendingUpOutline, trendingDownOutline, walletOutline,
-  receiptOutline, calendarOutline,
-} from 'ionicons/icons';
-import { useDashboardStore } from '../../stores/dashboard';
+  chevronBackOutline, chevronForwardOutline, calendarOutline,
+  trendingUpOutline, trendingDownOutline, walletOutline, cardOutline,
+} from 'ionicons/icons'
+import { useDashboardStore } from '../../stores/dashboard'
+import { useTransactionsStore } from '../../stores/transactions'
+import { useFixedChargesStore } from '../../stores/fixedCharges'
+import { useFormatMoney } from '../../composables/useFormatMoney'
+import { useMonthNames } from '../../composables/useMonthNames'
+import StatCard from '../../components/dashboard/StatCard.vue'
+import CategoryProgressList from '../../components/dashboard/CategoryProgressList.vue'
+import BudgetComparison from '../../components/dashboard/BudgetComparison.vue'
+import TransactionItem from '../../components/transactions/TransactionItem.vue'
+import type { Month } from '../../services/months'
 
-const store = useDashboardStore();
-const stats = computed(() => store.currentMonth);
+const dashboardStore = useDashboardStore()
+const transactionsStore = useTransactionsStore()
+const fixedChargesStore = useFixedChargesStore()
+const { formatMoney } = useFormatMoney()
+const { getMonthLabel } = useMonthNames()
 
-const monthNames = [
-  'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin',
-  'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre',
-];
+const months = ref<Month[]>([])
+const monthIndex = ref(0)
 
-const monthName = computed(() => {
-  if (!stats.value?.month) return '';
-  return monthNames[stats.value.month.month - 1] || '';
-});
+const currentMonthData = computed(() => months.value[monthIndex.value] ?? null)
 
-function formatMoney(amount: number): string {
-  return new Intl.NumberFormat('fr-FR', {
-    style: 'currency',
-    currency: 'MGA',
-    minimumFractionDigits: 0,
-  }).format(amount);
+const currentMonthLabel = computed(() => {
+  const m = currentMonthData.value
+  if (!m) return '—'
+  return getMonthLabel(m.year, m.month)
+})
+
+const availableBalance = computed(() => {
+  const balance = dashboardStore.currentMonth?.balance ?? 0
+  return balance - fixedChargesStore.totalMonthly
+})
+
+const categoryBreakdown = computed(() => {
+  const stats = dashboardStore.currentMonth as Record<string, unknown>
+  const breakdown = stats?.expense_by_category as Array<{ category: string; total: number }> | undefined
+  if (!breakdown?.length) return []
+  const total = breakdown.reduce((s, c) => s + c.total, 0)
+  return breakdown.map(c => ({
+    category: c.category,
+    total: c.total,
+    percentage: total > 0 ? (c.total / total) * 100 : 0,
+  }))
+})
+
+async function loadMonths() {
+  await dashboardStore.fetchMonths()
+  months.value = dashboardStore.months
+  const activeIdx = months.value.findIndex(m => m.status === 'active')
+  monthIndex.value = activeIdx >= 0 ? activeIdx : Math.max(0, months.value.length - 1)
 }
 
-async function doRefresh(event: any) {
-  await store.fetchCurrentMonth();
-  event.target.complete();
+async function loadForCurrentMonth() {
+  const m = currentMonthData.value
+  if (!m) return
+  dashboardStore.selectMonth(m.id)
+  await transactionsStore.fetchForMonth(m.id)
 }
 
-onMounted(() => {
-  store.fetchCurrentMonth();
-});
+async function prevMonth() {
+  if (monthIndex.value > 0) {
+    monthIndex.value--
+    await loadForCurrentMonth()
+  }
+}
+
+async function nextMonth() {
+  if (monthIndex.value < months.value.length - 1) {
+    monthIndex.value++
+    await loadForCurrentMonth()
+  }
+}
+
+async function handleRefresh(event: CustomEvent) {
+  await Promise.all([loadMonths(), fixedChargesStore.fetchAll()])
+  await loadForCurrentMonth()
+  ;(event.target as HTMLIonRefresherElement).complete()
+}
+
+onMounted(async () => {
+  await Promise.all([
+    dashboardStore.fetchCurrentMonth(),
+    fixedChargesStore.fetchAll(),
+    loadMonths(),
+  ])
+  await loadForCurrentMonth()
+})
 </script>
 
 <style scoped>
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
+ion-toolbar { --padding-start: 8px; --padding-end: 8px; }
+
+.month-selector {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
 }
 
-.month-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1rem;
+.month-nav-btn {
+  width: 28px; height: 28px;
+  border: none; background: var(--pk-border);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--pk-text); font-size: 14px;
+}
+.month-nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+.month-label {
+  font-size: 15px; font-weight: 700; color: var(--pk-text);
+  min-width: 120px; text-align: center;
 }
 
-.month-header h2 {
-  margin: 0;
-  font-size: 1.4rem;
-  font-weight: 600;
-}
+.status-badge { font-size: 10px; }
 
-.stat-card {
-  margin: 4px;
-}
-
-.stat-card ion-card-content {
-  text-align: center;
-  padding: 12px 8px;
-}
-
-.stat-card ion-icon {
-  font-size: 1.5rem;
-}
-
-.stat-label {
-  font-size: 0.75rem;
-  color: var(--ion-color-medium);
-  margin: 4px 0;
-}
-
-.stat-value {
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin: 0;
-}
-
-.stat-value.success { color: var(--ion-color-success); }
-.stat-value.danger { color: var(--ion-color-danger); }
-.stat-value.primary { color: var(--ion-color-primary); }
-.stat-value.tertiary { color: var(--ion-color-tertiary); }
-
-.charges-summary {
-  display: flex;
-  justify-content: space-around;
-}
-
-.charge-stat {
-  text-align: center;
-}
-
-.charge-label {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--ion-color-medium);
-  margin-bottom: 4px;
-}
-
-.charge-value {
-  font-weight: 600;
+.loading-center {
+  display: flex; justify-content: center; align-items: center; height: 200px;
 }
 
 .empty-state {
-  text-align: center;
-  padding: 3rem 1rem;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; height: 300px; gap: 12px; color: var(--pk-muted);
+}
+.empty-icon { font-size: 48px; }
+
+.dashboard-content {
+  padding: 16px; padding-bottom: 80px;
+  display: flex; flex-direction: column; gap: 20px;
 }
 
-.empty-icon {
-  font-size: 4rem;
-  color: var(--ion-color-medium);
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
 }
 
-.empty-state h3 {
-  margin: 1rem 0 0.5rem;
+.section { display: flex; flex-direction: column; gap: 10px; }
+
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
 }
 
-.empty-state p {
-  color: var(--ion-color-medium);
+.section-title {
+  font-size: 13px; font-weight: 700; color: var(--pk-muted);
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+
+.section-link {
+  font-size: 13px; font-weight: 600; color: var(--pk-primary); text-decoration: none;
+}
+
+.card-container {
+  background: var(--pk-surface); border-radius: var(--pk-radius-2xl);
+  padding: 16px; box-shadow: var(--pk-shadow-sm);
+}
+
+.empty-sub {
+  font-size: 13px; color: var(--pk-muted); text-align: center;
+  padding: 20px; background: var(--pk-surface); border-radius: var(--pk-radius-xl);
 }
 </style>
