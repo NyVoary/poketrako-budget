@@ -61,6 +61,21 @@ export const monthsService = {
   },
 
   async deleteTransaction(monthId: number, transactionId: number): Promise<void> {
-    await api.delete(`/months/${monthId}/transactions/${transactionId}`);
+    await api.delete(`/months/${monthId}/transactions/${transactionId}`)
   },
-};
+
+  async updateTransaction(monthId: number, transactionId: number, payload: Partial<Transaction>): Promise<Transaction> {
+    const { data } = await api.put(`/months/${monthId}/transactions/${transactionId}`, payload)
+    return data.data || data
+  },
+
+  async ignoreTransaction(monthId: number, transactionId: number): Promise<Transaction> {
+    const { data } = await api.post(`/months/${monthId}/transactions/${transactionId}/ignore`)
+    return data.data || data
+  },
+
+  async update(id: number, payload: Partial<{ revenue: number }>): Promise<Month> {
+    const { data } = await api.put(`/months/${id}`, payload)
+    return data.data || data
+  },
+}
