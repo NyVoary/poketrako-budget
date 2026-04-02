@@ -1,7 +1,7 @@
-import { createRouter, createWebHistory } from '@ionic/vue-router';
-import { RouteRecordRaw } from 'vue-router';
-import { useAuthStore } from '../stores/auth';
-import TabsPage from '../views/TabsPage.vue';
+import { createRouter, createWebHistory } from '@ionic/vue-router'
+import { RouteRecordRaw } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
+import TabsPage from '../views/TabsPage.vue'
 
 const routes: Array<RouteRecordRaw> = [
   {
@@ -29,19 +29,46 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('../views/tabs/DashboardPage.vue'),
       },
       {
-        path: 'months',
-        name: 'Months',
-        component: () => import('../views/tabs/MonthsPage.vue'),
+        path: 'transactions',
+        name: 'Transactions',
+        component: () => import('../views/tabs/TransactionsPage.vue'),
       },
       {
-        path: 'months/:id',
-        name: 'MonthDetail',
-        component: () => import('../views/tabs/MonthDetailPage.vue'),
+        path: 'gestion',
+        name: 'Gestion',
+        component: () => import('../views/tabs/GestionPage.vue'),
+        children: [
+          {
+            path: '',
+            name: 'GestionOverview',
+            component: () => import('../views/tabs/gestion/GestionOverview.vue'),
+          },
+          {
+            path: 'categories',
+            name: 'GestionCategories',
+            component: () => import('../views/tabs/gestion/CategoriesSubPage.vue'),
+          },
+          {
+            path: 'fixed-charges',
+            name: 'GestionFixedCharges',
+            component: () => import('../views/tabs/gestion/FixedChargesSubPage.vue'),
+          },
+          {
+            path: 'goals',
+            name: 'GestionGoals',
+            component: () => import('../views/tabs/gestion/GoalsSubPage.vue'),
+          },
+          {
+            path: 'events',
+            name: 'GestionEvents',
+            component: () => import('../views/tabs/gestion/EventsSubPage.vue'),
+          },
+        ],
       },
       {
-        path: 'categories',
-        name: 'Categories',
-        component: () => import('../views/tabs/CategoriesPage.vue'),
+        path: 'mois',
+        name: 'Mois',
+        component: () => import('../views/tabs/MoisPage.vue'),
       },
       {
         path: 'settings',
@@ -50,23 +77,23 @@ const routes: Array<RouteRecordRaw> = [
       },
     ],
   },
-];
+]
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
-});
+})
 
 router.beforeEach((to, _from, next) => {
-  const authStore = useAuthStore();
+  const authStore = useAuthStore()
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
-    next('/login');
+    next('/login')
   } else if (to.meta.guest && authStore.isAuthenticated) {
-    next('/tabs/dashboard');
+    next('/tabs/dashboard')
   } else {
-    next();
+    next()
   }
-});
+})
 
-export default router;
+export default router
