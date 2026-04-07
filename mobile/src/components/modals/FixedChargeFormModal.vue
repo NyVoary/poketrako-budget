@@ -54,8 +54,7 @@ import {
   IonContent, IonInput, IonSelect, IonSelectOption, IonSpinner,
 } from '@ionic/vue'
 import { useFixedChargesStore } from '../../stores/fixedCharges'
-import categoriesService from '../../services/categories'
-import type { Category } from '../../services/categories'
+import { categoriesService, type Category } from '../../services/categories'
 import type { FixedCharge } from '../../services/fixedCharges'
 
 const props = defineProps<{ isOpen: boolean; editing?: FixedCharge | null }>()

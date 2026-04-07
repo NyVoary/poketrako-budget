@@ -39,7 +39,7 @@
 
         <div class="form-field">
           <label class="form-label">Description</label>
-          <ion-textarea v-model="form.description" placeholder="Description (optionnel)" class="form-input" rows="2" />
+          <ion-textarea v-model="form.description" placeholder="Description (optionnel)" class="form-input" :rows="2" />
         </div>
 
         <ion-button type="submit" expand="block" class="submit-btn" :disabled="loading">

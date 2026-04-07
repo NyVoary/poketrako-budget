@@ -46,8 +46,7 @@ import {
   IonModal, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton,
   IonContent, IonInput, IonSegment, IonSegmentButton, IonSpinner,
 } from '@ionic/vue'
-import categoriesService from '../../services/categories'
-import type { Category } from '../../services/categories'
+import { categoriesService, type Category } from '../../services/categories'
 
 const props = defineProps<{ isOpen: boolean; editing?: Category | null }>()
 const emit = defineEmits<{ 'update:isOpen': [v: boolean]; saved: [cat: Category] }>()
