@@ -215,7 +215,7 @@ import { useFormatMoney } from '../../composables/useFormatMoney'
 import { useMonthNames } from '../../composables/useMonthNames'
 
 const { formatMoney } = useFormatMoney()
-const { monthNames } = useMonthNames()
+const { MONTH_NAMES_FR: monthNames } = useMonthNames()
 
 const months = ref<Month[]>([])
 const loading = ref(true)
@@ -256,7 +256,7 @@ const closedMonths = computed(() =>
 )
 
 function formatMonthName(month: Month): string {
-  return `${monthNames.value[month.month - 1]} ${month.year}`
+  return `${monthNames[month.month - 1]} ${month.year}`
 }
 
 async function fetchMonths() {

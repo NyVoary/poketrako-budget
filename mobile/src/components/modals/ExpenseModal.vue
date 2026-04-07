@@ -81,8 +81,7 @@ import {
 import { useTransactionsStore } from '../../stores/transactions'
 import { useEventsStore } from '../../stores/events'
 import { useDashboardStore } from '../../stores/dashboard'
-import categoriesService from '../../services/categories'
-import type { Category } from '../../services/categories'
+import { categoriesService, type Category } from '../../services/categories'
 import type { Transaction } from '../../services/months'
 
 const props = defineProps<{
