@@ -40,7 +40,7 @@
             </div>
             <div class="mgmt-card-body">
               <div class="mgmt-card-title">Catégories</div>
-              <div class="mgmt-card-sub">{{ categoriesStore.items.length }} catégories</div>
+              <div class="mgmt-card-sub">{{ categoriesItems.length }} catégories</div>
             </div>
             <ion-icon :icon="chevronForwardOutline" class="mgmt-card-arrow" />
           </div>
@@ -108,14 +108,14 @@ const goalsStore = useGoalsStore()
 const eventsStore = useEventsStore()
 const { formatMoney } = useFormatMoney()
 
-const categoriesStore = { items: ref<Category[]>([]) }
+const categoriesItems = ref<Category[]>([])
 
 async function loadAll() {
   await Promise.all([
     fixedChargesStore.fetchAll(),
     goalsStore.fetchAll(),
     eventsStore.fetchAll(),
-    categoriesService.getAll().then(c => { categoriesStore.items.value = c }),
+    categoriesService.getAll().then(c => { categoriesItems.value = c }),
   ])
 }
 

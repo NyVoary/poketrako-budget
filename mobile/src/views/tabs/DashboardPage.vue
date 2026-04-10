@@ -18,8 +18,8 @@
         </div>
 
         <ion-buttons slot="end">
-          <ion-badge v-if="currentMonthData?.status === 'active'" color="success" class="status-badge">Actif</ion-badge>
-          <ion-badge v-else-if="currentMonthData" color="medium" class="status-badge">Clôturé</ion-badge>
+          <ion-badge v-if="dashboardStore.currentMonth?.month?.status === 'active'" color="success" class="status-badge">Actif</ion-badge>
+          <ion-badge v-else-if="dashboardStore.currentMonth" color="medium" class="status-badge">Clôturé</ion-badge>
         </ion-buttons>
       </ion-toolbar>
     </ion-header>
@@ -44,19 +44,19 @@
         <div class="stats-grid">
           <StatCard
             label="Revenus"
-            :value="formatMoney(dashboardStore.currentMonth.revenue)"
+            :value="formatMoney(dashboardStore.currentMonth.month?.revenue ?? dashboardStore.currentMonth.total_revenues ?? 0)"
             :icon="trendingUpOutline"
             variant="income"
           />
           <StatCard
             label="Dépenses"
-            :value="formatMoney((dashboardStore.currentMonth as any).total_expenses ?? 0)"
+            :value="formatMoney(dashboardStore.currentMonth.total_expenses ?? 0)"
             :icon="trendingDownOutline"
             variant="expense"
           />
           <StatCard
             label="Solde"
-            :value="formatMoney(dashboardStore.currentMonth.balance)"
+            :value="formatMoney(dashboardStore.currentMonth.balance ?? 0)"
             :icon="walletOutline"
             variant="balance"
           />
@@ -81,9 +81,9 @@
           <div class="section-title">Prévu vs Réel</div>
           <div class="card-container">
             <BudgetComparison
-              :revenue="dashboardStore.currentMonth.revenue"
-              :actual-income="dashboardStore.currentMonth.revenue"
-              :actual-expense="(dashboardStore.currentMonth as any).total_expenses ?? 0"
+              :revenue="dashboardStore.currentMonth.month?.revenue ?? dashboardStore.currentMonth.total_revenues ?? 0"
+              :actual-income="dashboardStore.currentMonth.total_revenues ?? 0"
+              :actual-expense="dashboardStore.currentMonth.total_expenses ?? 0"
             />
           </div>
         </div>
@@ -156,8 +156,7 @@ const availableBalance = computed(() => {
 })
 
 const categoryBreakdown = computed(() => {
-  const stats = dashboardStore.currentMonth as Record<string, unknown>
-  const breakdown = stats?.expense_by_category as Array<{ category: string; total: number }> | undefined
+  const breakdown = dashboardStore.currentMonth?.expense_breakdown
   if (!breakdown?.length) return []
   const total = breakdown.reduce((s, c) => s + c.total, 0)
   return breakdown.map(c => ({

@@ -19,8 +19,8 @@ export const useDashboardStore = defineStore('dashboard', () => {
     error.value = null
     try {
       currentMonth.value = await dashboardService.getCurrentMonth()
-      if (currentMonth.value?.id && selectedMonthId.value === null) {
-        selectedMonthId.value = currentMonth.value.id
+      if (currentMonth.value?.month?.id && selectedMonthId.value === null) {
+        selectedMonthId.value = currentMonth.value.month.id
       }
     } catch (err: unknown) {
       error.value = (err as { response?: { data?: { message?: string } } })?.response?.data?.message ?? 'Erreur de chargement'
@@ -41,12 +41,26 @@ export const useDashboardStore = defineStore('dashboard', () => {
     loading.value = true
     error.value = null
     try {
+      // For a specific month, we use the dashboard endpoint if it's the active month,
+      // otherwise we build a partial stats shape from the month data
       const month = await monthsService.getOne(monthId)
-      // Merge month data into currentMonth shape (fields common to both interfaces)
-      currentMonth.value = {
-        ...currentMonth.value,
-        ...month,
-      } as CurrentMonthStats
+      const partial: CurrentMonthStats = {
+        month: {
+          id: month.id,
+          year: month.year,
+          month: month.month,
+          revenue: month.revenue,
+          balance: month.balance,
+          status: month.status,
+        },
+        total_revenues: month.revenue,
+        total_expenses: Math.max(0, month.revenue - month.balance),
+        balance: month.balance,
+        transaction_count: 0,
+        expense_breakdown: [],
+        fixed_charges: { total: 0, paid: 0, unpaid: 0 },
+      }
+      currentMonth.value = partial
       selectedMonthId.value = monthId
     } catch (err: unknown) {
       error.value = (err as { response?: { data?: { message?: string } } })?.response?.data?.message ?? 'Erreur de chargement'

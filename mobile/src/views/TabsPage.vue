@@ -22,7 +22,7 @@
         </ion-tab-button>
 
         <ion-tab-button tab="gestion" href="/tabs/gestion">
-          <ion-icon :icon="slidersOutline" />
+          <ion-icon :icon="optionsOutline" />
           <ion-label>Gestion</ion-label>
         </ion-tab-button>
 
@@ -81,7 +81,7 @@ import {
 } from '@ionic/vue'
 import {
   trendingUpOutline, listOutline, addOutline, closeOutline,
-  slidersOutline, calendarOutline,
+  optionsOutline, calendarOutline,
 } from 'ionicons/icons'
 import FabMenu from '../components/layout/FabMenu.vue'
 import ExpenseModal from '../components/modals/ExpenseModal.vue'
