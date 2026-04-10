@@ -151,7 +151,8 @@ const currentMonthLabel = computed(() => {
 
 const availableBalance = computed(() => {
   const balance = dashboardStore.currentMonth?.balance ?? 0
-  return balance - fixedChargesStore.totalMonthly
+  const unpaidCharges = dashboardStore.currentMonth?.fixed_charges?.unpaid ?? 0
+  return balance - unpaidCharges
 })
 
 const categoryBreakdown = computed(() => {
