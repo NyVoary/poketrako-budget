@@ -5,9 +5,8 @@ const config: CapacitorConfig = {
   appName: 'Poketrako',
   webDir: 'dist',
   server: {
-    // For development: allow connection to local API
     cleartext: true,
-    androidScheme: 'https',
+    androidScheme: 'http',
   },
 };
 
