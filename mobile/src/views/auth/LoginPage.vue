@@ -1,40 +1,38 @@
 <template>
   <ion-page>
     <ion-content :fullscreen="true">
-      <div class="login-container">
-        <!-- Logo & branding -->
+      <div class="login-wrapper">
+        <!-- Logo -->
         <div class="login-header">
-          <div class="login-logo-container">
-            <ion-icon :icon="walletOutline" class="login-logo" />
-          </div>
-          <h1 class="login-title">Poketrako</h1>
-          <p class="login-subtitle">Gestion de budget personnel</p>
+          <img src="/logo-name.png" alt="Poketrako" class="login-logo" />
         </div>
 
-        <!-- Form card -->
+        <!-- Card formulaire -->
         <div class="login-card">
+          <h1 class="login-title">Connexion</h1>
+
           <form @submit.prevent="handleLogin">
-            <div class="form-group">
-              <ion-item lines="none" class="input-item">
+            <div class="field-group">
+              <label class="field-label">EMAIL</label>
+              <ion-item lines="none" class="field-item">
                 <ion-input
                   v-model="form.email"
                   type="email"
-                  label="Email"
-                  label-placement="floating"
-                  placeholder="votre@email.com"
+                  placeholder="ex. ash@poketrako.com"
+                  autocomplete="email"
                   required
                 />
               </ion-item>
             </div>
 
-            <div class="form-group">
-              <ion-item lines="none" class="input-item">
+            <div class="field-group">
+              <label class="field-label">MOT DE PASSE</label>
+              <ion-item lines="none" class="field-item">
                 <ion-input
                   v-model="form.password"
                   :type="showPassword ? 'text' : 'password'"
-                  label="Mot de passe"
-                  label-placement="floating"
-                  placeholder="********"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
                   required
                 >
                   <ion-button
@@ -42,7 +40,7 @@
                     fill="clear"
                     size="small"
                     @click="showPassword = !showPassword"
-                    class="toggle-password"
+                    class="toggle-btn"
                   >
                     <ion-icon :icon="showPassword ? eyeOffOutline : eyeOutline" />
                   </ion-button>
@@ -50,7 +48,7 @@
               </ion-item>
             </div>
 
-            <div v-if="authStore.error" class="error-message">
+            <div v-if="authStore.error" class="error-box">
               <ion-icon :icon="alertCircleOutline" />
               <span>{{ authStore.error }}</span>
             </div>
@@ -67,11 +65,11 @@
           </form>
         </div>
 
-        <!-- API status -->
-        <div class="api-status" @click="checkApi">
-          <div class="status-dot" :class="apiOnline ? 'online' : 'offline'" />
-          <span class="status-text">API {{ apiOnline ? 'connectée' : 'hors ligne' }}</span>
-        </div>
+        <!-- Statut API -->
+        <button class="api-status" @click="checkApi">
+          <span class="status-dot" :class="apiOnline ? 'online' : 'offline'" />
+          <span class="status-label">API {{ apiOnline ? 'connectée' : 'hors ligne' }}</span>
+        </button>
       </div>
     </ion-content>
   </ion-page>
@@ -84,9 +82,7 @@ import {
   IonPage, IonContent, IonItem, IonInput,
   IonButton, IonSpinner, IonIcon,
 } from '@ionic/vue'
-import {
-  walletOutline, eyeOutline, eyeOffOutline, alertCircleOutline,
-} from 'ionicons/icons'
+import { eyeOutline, eyeOffOutline, alertCircleOutline } from 'ionicons/icons'
 import { useAuthStore } from '../../stores/auth'
 import { authService } from '../../services/auth'
 
@@ -112,126 +108,131 @@ async function handleLogin() {
 
 onMounted(() => {
   checkApi()
+  authStore.error = null
 })
 </script>
 
 <style scoped>
-.login-container {
+.login-wrapper {
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   min-height: 100%;
-  padding: 32px 24px;
+  padding: 40px 24px 32px;
   background: var(--pk-bg);
 }
 
 .login-header {
-  text-align: center;
   margin-bottom: 32px;
-}
-
-.login-logo-container {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 16px;
-  background: linear-gradient(135deg, var(--pk-primary) 0%, #1B4332 100%);
-  border-radius: var(--pk-radius-2xl);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: var(--pk-shadow-md);
+  text-align: center;
 }
 
 .login-logo {
-  font-size: 36px;
-  color: white;
-}
-
-.login-title {
-  font-size: 28px;
-  font-weight: 800;
-  color: var(--pk-text);
-  margin: 0 0 4px;
-}
-
-.login-subtitle {
-  font-size: 14px;
-  color: var(--pk-muted);
-  margin: 0;
+  height: 96px;
+  width: auto;
+  object-fit: contain;
 }
 
 .login-card {
+  width: 100%;
+  max-width: 440px;
   background: var(--pk-surface);
   border-radius: var(--pk-radius-2xl);
-  padding: 24px;
+  padding: 28px 24px;
   box-shadow: var(--pk-shadow-md);
 }
 
-.form-group {
+.login-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--pk-text);
+  margin: 0 0 24px;
+  text-align: center;
+}
+
+.field-group {
   margin-bottom: 16px;
 }
 
-.input-item {
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--pk-muted);
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.field-item {
   --background: var(--pk-bg);
-  --border-radius: var(--pk-radius-md);
-  --padding-start: 16px;
-  --padding-end: 16px;
-  --inner-padding-end: 8px;
+  --border-radius: 12px;
+  --padding-start: 14px;
+  --padding-end: 8px;
+  --inner-padding-end: 0;
+  border-radius: 12px;
 }
 
-.toggle-password {
+.toggle-btn {
   --color: var(--pk-muted);
+  margin: 0;
 }
 
-.error-message {
+.error-box {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
-  background: var(--pk-danger-light);
-  color: var(--pk-danger);
-  border-radius: var(--pk-radius-md);
+  padding: 12px 14px;
+  background: rgba(194, 91, 63, 0.08);
+  color: var(--ion-color-danger);
+  border-radius: 12px;
   font-size: 13px;
   font-weight: 500;
   margin-bottom: 16px;
 }
 
 .login-btn {
-  --background: var(--pk-primary);
+  --background: var(--ion-color-primary);
   --background-activated: #1B4332;
-  --border-radius: var(--pk-radius-md);
+  --border-radius: 12px;
   height: 50px;
   font-weight: 600;
   font-size: 15px;
   margin-top: 8px;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .api-status {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-  margin-top: 32px;
+  margin-top: 28px;
+  background: none;
+  border: none;
   cursor: pointer;
+  padding: 8px 12px;
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .status-dot.online {
-  background: var(--pk-primary);
-  box-shadow: 0 0 8px var(--pk-primary);
+  background: var(--ion-color-primary);
+  box-shadow: 0 0 6px var(--ion-color-primary);
 }
 
 .status-dot.offline {
-  background: var(--pk-danger);
-  box-shadow: 0 0 8px var(--pk-danger);
+  background: var(--ion-color-danger);
+  box-shadow: 0 0 6px var(--ion-color-danger);
 }
 
-.status-text {
+.status-label {
   font-size: 12px;
   color: var(--pk-muted);
   font-weight: 500;
