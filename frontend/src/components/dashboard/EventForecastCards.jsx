@@ -39,7 +39,7 @@ export default function EventForecastCards({ forecasts, onSetAside, onDefer, def
                 </Link>
                 <span className="forecast-card-date">
                   {formatDate(forecast.start_date)}
-                  {forecast.end_date && ` — ${formatDate(forecast.end_date)}`}
+                  {forecast.end_date && ` - ${formatDate(forecast.end_date)}`}
                 </span>
               </div>
 

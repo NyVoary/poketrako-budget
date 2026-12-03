@@ -43,7 +43,7 @@ En résumé :
 |---|---|---|
 | **Ionic** | Framework UI mobile | Composants natifs (boutons, listes, tabs...) qui ressemblent à une vraie app mobile |
 | **Vue 3** | Framework JavaScript | Gère la logique de l'interface (réactivité, composants) |
-| **TypeScript** | Langage | JavaScript avec des types — aide à éviter les bugs |
+| **TypeScript** | Langage | JavaScript avec des types - aide à éviter les bugs |
 | **Pinia** | Gestion d'état | Stocke les données globales (user connecté, stats du dashboard) |
 | **Axios** | Client HTTP | Envoie les requêtes à notre API Laravel (GET, POST, PUT, DELETE) |
 | **Vue Router** | Navigation | Gère les pages et la navigation dans l'app |
@@ -83,7 +83,7 @@ mobile/
 └── capacitor.config.ts   # Configuration Capacitor (mobile natif)
 ```
 
-### Concept clé — Le template "tabs" :
+### Concept clé - Le template "tabs" :
 Ionic a généré une app avec 3 onglets en bas (Tab1, Tab2, Tab3). On les a remplacés par nos propres pages : Dashboard, Mois, Catégories, Réglages.
 
 ---
@@ -98,7 +98,7 @@ npm install axios pinia pinia-plugin-persistedstate
 
 ### Ce que chaque package fait :
 
-**Axios** — Client HTTP pour communiquer avec l'API :
+**Axios** - Client HTTP pour communiquer avec l'API :
 ```typescript
 // Au lieu de faire ça à chaque fois :
 fetch('http://localhost:8000/api/months', {
@@ -109,14 +109,14 @@ fetch('http://localhost:8000/api/months', {
 api.get('/months')  // Les headers sont ajoutés automatiquement !
 ```
 
-**Pinia** — Gestion d'état global :
+**Pinia** - Gestion d'état global :
 ```
 Imagine un "coffre-fort" partagé entre toutes les pages.
 Quand tu te connectes sur la page Login, Pinia stocke ton token.
 Quand tu vas sur Dashboard, Pinia fournit ce token à Axios.
 ```
 
-**pinia-plugin-persistedstate** — Persistence des données :
+**pinia-plugin-persistedstate** - Persistence des données :
 ```
 Sans ce plugin : Si tu rafraîchis la page, tu es déconnecté (les données Pinia disparaissent)
 Avec ce plugin : Les données sont sauvegardées dans localStorage et restaurées au rechargement
@@ -146,7 +146,7 @@ const api = axios.create({
 Un intercepteur est un "garde" qui inspecte chaque requête AVANT qu'elle parte et chaque réponse AVANT qu'elle arrive.
 
 ```typescript
-// INTERCEPTEUR DE REQUÊTE — s'exécute AVANT chaque appel API
+// INTERCEPTEUR DE REQUÊTE - s'exécute AVANT chaque appel API
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('auth_token');
   if (token) {
@@ -160,7 +160,7 @@ api.interceptors.request.use((config) => {
 **Pourquoi c'est utile ?** Sans ça, on devrait ajouter manuellement le token à CHAQUE appel API. Avec l'intercepteur, c'est automatique.
 
 ```typescript
-// INTERCEPTEUR DE RÉPONSE — s'exécute à chaque réponse de l'API
+// INTERCEPTEUR DE RÉPONSE - s'exécute à chaque réponse de l'API
 api.interceptors.response.use(
   (response) => response,  // Si tout va bien, on laisse passer
   (error) => {
@@ -181,10 +181,10 @@ api.interceptors.response.use(
 VITE_API_URL=http://localhost:8000/api
 ```
 
-- Le préfixe `VITE_` est **obligatoire** — Vite n'expose que les variables qui commencent par `VITE_`
+- Le préfixe `VITE_` est **obligatoire** - Vite n'expose que les variables qui commencent par `VITE_`
 - On y accède avec `import.meta.env.VITE_API_URL`
 - Le fichier `.env` n'est **pas commité** dans git (il contient des infos spécifiques à chaque machine)
-- Le fichier `.env.example` EST commité — c'est un modèle pour les autres développeurs
+- Le fichier `.env.example` EST commité - c'est un modèle pour les autres développeurs
 
 ---
 
@@ -223,7 +223,7 @@ export const authService = {
     return data;
   },
 
-  // GET /api/health — vérifie si l'API est accessible
+  // GET /api/health - vérifie si l'API est accessible
   async healthCheck(): Promise<boolean> {
     try {
       const { data } = await api.get('/health');
@@ -437,34 +437,34 @@ Chaque page Ionic suit ce pattern :
 
 ### Pages créées :
 
-**LoginPage** — Connexion :
+**LoginPage** - Connexion :
 - Formulaire email/password
 - Bouton toggle pour voir le mot de passe
 - Indicateur de statut API (connectée/hors ligne)
 - Spinner pendant le chargement
 
-**DashboardPage** — Tableau de bord :
+**DashboardPage** - Tableau de bord :
 - 4 cartes statistiques (revenus, dépenses, solde, transactions)
 - Résumé des charges fixes (total, payées, impayées)
 - Détail des dépenses par catégorie
 - Pull-to-refresh pour actualiser
 
-**MonthsPage** — Liste des mois :
+**MonthsPage** - Liste des mois :
 - Liste avec icône, nom du mois, revenus/solde
 - Badge de statut (Actif/Clôturé)
 - Clic pour voir le détail
 
-**MonthDetailPage** — Détail d'un mois :
+**MonthDetailPage** - Détail d'un mois :
 - Résumé (revenu, solde, statut)
 - Liste des transactions avec icône revenus/dépense
 - Swipe gauche pour supprimer une transaction
 - Confirmation avant suppression (alertController)
 
-**CategoriesPage** — Catégories :
+**CategoriesPage** - Catégories :
 - Liste avec badges Fixe/Variable
 - Swipe gauche pour supprimer
 
-**SettingsPage** — Réglages :
+**SettingsPage** - Réglages :
 - Avatar avec initiale du nom
 - Test de connexion API
 - Bouton déconnexion
@@ -598,7 +598,7 @@ Notre app web tourne dans une **WebView** (un navigateur intégré). Capacitor f
 mobile/
 ├── android/                          # Projet Android Studio (gitignored)
 ├── src/
-│   ├── main.ts                       # Point d'entrée — initialise Ionic, Pinia, Router
+│   ├── main.ts                       # Point d'entrée - initialise Ionic, Pinia, Router
 │   ├── App.vue                       # Composant racine
 │   │
 │   ├── services/                     # Couche communication API

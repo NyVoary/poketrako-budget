@@ -38,7 +38,7 @@ export default function TransactionList({ transactions, onEdit, onDelete, onSett
               <td>
                 {t.is_unexpected && !t.is_settled && (
                   <span className="badge badge-warning">
-                    Imprévu — {formatMoney(t.remaining_amount)} Ar
+                    Imprévu - {formatMoney(t.remaining_amount)} Ar
                   </span>
                 )}
                 {t.is_unexpected && t.is_settled && (

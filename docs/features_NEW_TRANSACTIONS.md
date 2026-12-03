@@ -3,9 +3,9 @@
 ## Vue d'ensemble
 Trois nouvelles fonctionnalités ont été ajoutées pour améliorer la gestion des dépenses et des mois :
 
-1. **Fiche de détail des transactions** — Voir tous les détails d'une dépense/revenu
-2. **Report du solde positif** — Le solde restant du mois précédent est automatiquement reporté
-3. **Notification des dettes non réglées** — Les charges imprevues non payées s'affichent comme notifications
+1. **Fiche de détail des transactions** - Voir tous les détails d'une dépense/revenu
+2. **Report du solde positif** - Le solde restant du mois précédent est automatiquement reporté
+3. **Notification des dettes non réglées** - Les charges imprevues non payées s'affichent comme notifications
 
 ---
 
@@ -70,7 +70,7 @@ Après cette fonctionnalité :
 5. Le solde calculé inclut automatiquement ce report
 
 ### Important
-- Le report se fait **automatiquement** — vous n'avez rien à faire
+- Le report se fait **automatiquement** - vous n'avez rien à faire
 - Le report n'apparaît que si le mois précédent avait un **solde positif**
 - Si le mois précédent était en déficit, rien n'est reporté
 
@@ -98,7 +98,7 @@ Avant :
 Après :
   Une section "Dettes à régler" apparaît en haut du mois d'Avril
   avec une carte rouge affichant :
-    "Réparation urgente (Mars 2025) — 50 000Ar"
+    "Réparation urgente (Mars 2025) - 50 000Ar"
   Vous cliquez "Régler maintenant" quand vous le désirez ✅
 ```
 
@@ -162,7 +162,7 @@ Type: Revenu
 ### Q: Comment distinguer une dépense normale d'une imprevue ?
 **R:**
 - **Dépense normale** → statut "Normal" (aucun badge spécial)
-- **Dépense imprevue non réglée** → statut "Imprévu — X Ar" (badge rouge)
+- **Dépense imprevue non réglée** → statut "Imprévu - X Ar" (badge rouge)
 - **Dépense imprevue réglée** → statut "Réglé" (badge vert)
 
 ### Q: Je veux voir le détail d'une transaction, mais je ne la vois pas dans la liste ?

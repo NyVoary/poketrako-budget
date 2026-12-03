@@ -46,7 +46,7 @@ export default function EventReservationsSection({ forecasts, monthTransactions,
                   </Link>
                   <span className="event-reservation-date">
                     {formatDate(forecast.start_date)}
-                    {forecast.end_date && ` — ${formatDate(forecast.end_date)}`}
+                    {forecast.end_date && ` - ${formatDate(forecast.end_date)}`}
                   </span>
                 </div>
                 <div className="event-reservation-progress">

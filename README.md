@@ -24,34 +24,34 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 
 ## Sprints realises
 
-### Sprint 0 — Infrastructure Docker
+### Sprint 0 - Infrastructure Docker
 
 - Docker Compose avec 4 services : `postgres`, `backend` (PHP-FPM), `nginx`, `frontend` (Vite)
 - Entrypoint automatise : `composer install`, generation de cle, migrations, seeder
 - Volumes persistants pour PostgreSQL et node_modules
 
-### Sprint 1 — Authentification
+### Sprint 1 - Authentification
 
 - Authentification par token via Laravel Sanctum
 - Endpoints : `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
 - Seeder avec deux utilisateurs de test (Ash / Misty)
 - Frontend : page de login, `AuthContext`, `ProtectedRoute`
 
-### Sprint 2 — Categories
+### Sprint 2 - Categories
 
 - CRUD des categories de depenses (ex: Loyer, Alimentation, Transport)
 - Chaque categorie a un `type` : `fixe` ou `variable` (comportement budgetaire)
 - Scope par utilisateur (isolation des donnees)
 - Frontend : page de gestion avec formulaire et liste
 
-### Sprint 3 — Gestion des mois
+### Sprint 3 - Gestion des mois
 
 - CRUD des mois budgetaires avec `year`, `month`, `revenue`, `balance`, `status`
 - Contrainte d'unicite `(user_id, year, month)`
 - A la creation d'un nouveau mois, le precedent mois actif est automatiquement cloture
 - Frontend : liste des mois, formulaire de creation, page de detail
 
-### Sprint 4 — Transactions
+### Sprint 4 - Transactions
 
 - Transactions liees a un mois : `expense` (depense) ou `income` (revenu)
 - Les depenses requierent une categorie, les revenus non
@@ -59,14 +59,14 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 - Recalcul automatique du solde du mois a chaque operation
 - Frontend : deux formulaires distincts (depense / revenu), liste coloree
 
-### Sprint 5 — Charges fixes
+### Sprint 5 - Charges fixes
 
 - Charges fixes recurrentes avec `name`, `amount`, `category_id` (type fixe obligatoire), `is_active`
 - Plusieurs charges peuvent partager la meme categorie (ex: Loyer maison + Loyer studio)
 - A la creation d'un mois, les charges fixes actives sont automatiquement ajoutees comme transactions de depense
 - Frontend : page de gestion avec total mensuel actif
 
-### Sprint 6 — Objectifs d'epargne
+### Sprint 6 - Objectifs d'epargne
 
 - Objectifs avec `name`, `target_amount`, `current_amount`, `deadline`, `status`
 - Attributs calcules : `progress` (%) et `monthly_recommendation` (montant/mois)
@@ -74,7 +74,7 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 - Passage automatique au statut `completed` quand le montant cible est atteint
 - Frontend : barres de progression, formulaire d'alimentation, separation actifs/atteints
 
-### Sprint 7 — Imprevus
+### Sprint 7 - Imprevus
 
 - Les depenses peuvent etre marquees comme "imprevues" (`is_unexpected`) et "non reglees" (`is_settled`)
 - Champs ajoutes aux transactions : `is_unexpected`, `is_settled`, `remaining_amount`
@@ -83,7 +83,7 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 - A la creation d'un nouveau mois, les imprevus non regles du mois precedent sont automatiquement reportes
 - Frontend : checkbox "Imprevu" dans le formulaire de depense, badges visuels, formulaire de reglement
 
-### Sprint 8 — Evenements
+### Sprint 8 - Evenements
 
 - Evenements de prevision budgetaire : vacances, fetes, projets
 - Chaque evenement a un `estimated_budget`, une periode (`start_date`/`end_date`), et peut etre lie a un objectif d'epargne et/ou une categorie
@@ -94,7 +94,7 @@ Au premier lancement, attendre que `composer install` et les migrations se termi
 - Vue calendrier avec @fullcalendar/react (navigation mensuelle, clic pour editer)
 - Frontend : calendrier + liste avec barres de progression + formulaire avec selects objectifs et categories
 
-### Sprint 9 — Dashboard & Statistiques
+### Sprint 9 - Dashboard & Statistiques
 
 - Dashboard global avec stats du mois actif : revenus, depenses, solde, nombre de transactions
 - Repartition des depenses par categorie (graphique en barres horizontales)

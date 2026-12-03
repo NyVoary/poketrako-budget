@@ -66,7 +66,7 @@ export default function GoalsPage() {
 
       <div className="goals-summary">
         <p>Total épargné : <strong>{totalSaved.toLocaleString('fr-FR', { minimumFractionDigits: 2 })} Ar</strong></p>
-        <p>{activeGoals.length} objectif(s) actif(s) — {completedGoals.length} atteint(s)</p>
+        <p>{activeGoals.length} objectif(s) actif(s) - {completedGoals.length} atteint(s)</p>
       </div>
 
       {funding && (

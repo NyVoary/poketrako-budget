@@ -136,7 +136,7 @@
         @endif
 
         <div class="footer">
-            <div class="footer-left">Poketrako &mdash; État de caisse {{ $monthName }} {{ $year }}</div>
+            <div class="footer-left">Poketrako - État de caisse {{ $monthName }} {{ $year }}</div>
             <div class="footer-right">Généré le {{ $generatedAt }}</div>
         </div>
     </div>

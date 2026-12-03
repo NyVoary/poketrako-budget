@@ -111,7 +111,7 @@
         @endif
 
         <div class="footer">
-            <div class="footer-left">Poketrako &mdash; Rapport des charges fixes</div>
+            <div class="footer-left">Poketrako - Rapport des charges fixes</div>
             <div class="footer-right">Généré le {{ $generatedAt }}</div>
         </div>
     </div>

@@ -174,7 +174,7 @@ export default function EventDetailPage() {
       {/* Progress bar */}
       {budget > 0 && (
         <div className="event-detail-progress">
-          <h3>Progression du budget — {percentage}%</h3>
+          <h3>Progression du budget - {percentage}%</h3>
           <div className="progress-bar-track">
             <div
               className={`progress-bar-fill ${percentage >= 100 ? 'over-budget' : ''}`}
