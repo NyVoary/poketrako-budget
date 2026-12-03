@@ -676,7 +676,7 @@ export default function MonthDetailPage() {
                 <span className="detail-value">
                   {viewingTransaction.is_unexpected && !viewingTransaction.is_settled ? (
                     <span className="badge badge-warning">
-                      Imprévu — {formatMoney(viewingTransaction.remaining_amount)} Ar
+                      Imprévu - {formatMoney(viewingTransaction.remaining_amount)} Ar
                     </span>
                   ) : viewingTransaction.is_unexpected && viewingTransaction.is_settled ? (
                     <span className="badge badge-active">Réglé</span>

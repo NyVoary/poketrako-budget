@@ -132,7 +132,7 @@
           "response": []
         },
         {
-          "name": "Login — identifiants invalides",
+          "name": "Login - identifiants invalides",
           "id": "953feba2-ba8e-4cb5-9c35-21cc9659a040",
           "request": {
             "method": "POST",
@@ -297,7 +297,7 @@
           "response": []
         },
         {
-          "name": "Créer — Alimentation (variable)",
+          "name": "Créer - Alimentation (variable)",
           "event": [
             {
               "listen": "test",
@@ -348,7 +348,7 @@
           "response": []
         },
         {
-          "name": "Créer — Loyer (fixe)",
+          "name": "Créer - Loyer (fixe)",
           "id": "4c8c0b0d-68b9-4834-b47a-ff36377c39c4",
           "request": {
             "method": "POST",
@@ -516,7 +516,7 @@
           "response": []
         },
         {
-          "name": "Créer — Février 2026",
+          "name": "Créer - Février 2026",
           "event": [
             {
               "listen": "test",
@@ -567,7 +567,7 @@
           "response": []
         },
         {
-          "name": "Créer — Mars 2026 (ferme le précédent)",
+          "name": "Créer - Mars 2026 (ferme le précédent)",
           "event": [
             {
               "listen": "test",

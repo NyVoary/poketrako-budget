@@ -1,5 +1,5 @@
 ================================================================================
-  POKETRAKO — FLUX COMPLET FRONTEND → BACKEND
+  POKETRAKO - FLUX COMPLET FRONTEND → BACKEND
   Guide d'apprentissage : comment chaque fichier appelle le suivant
 ================================================================================
 
@@ -57,7 +57,7 @@ FICHIER : ProtectedRoute.jsx
 
 
 ================================================================================
-  1. LE LOGIN — FLUX COMPLET
+  1. LE LOGIN - FLUX COMPLET
 ================================================================================
 
 ---- CÔTÉ FRONTEND ----
@@ -155,7 +155,7 @@ FICHIER : ProtectedRoute.jsx
 
 
 ================================================================================
-  2. LA LISTE DES CATÉGORIES — FLUX COMPLET
+  2. LA LISTE DES CATÉGORIES - FLUX COMPLET
 ================================================================================
 
 ---- FRONTEND ----
@@ -479,9 +479,9 @@ entre eux, et les pièges à prévoir.
         user_id       (FK → users)
         year          (integer, ex: 2026)
         month         (integer, 1-12)
-        revenue       (decimal 10,2 — le revenu du mois)
-        balance       (decimal 10,2 — le solde calculé)
-        status        (enum: 'active', 'closed' — pour Sprint 10)
+        revenue       (decimal 10,2 - le revenu du mois)
+        balance       (decimal 10,2 - le solde calculé)
+        status        (enum: 'active', 'closed' - pour Sprint 10)
         timestamps
       Contrainte unique : (user_id, year, month)
         → un utilisateur ne peut pas avoir deux fois "février 2026"
@@ -581,9 +581,9 @@ entre eux, et les pièges à prévoir.
         month_id      (FK → months)
         category_id   (FK → categories, nullable pour revenus)
         type          (enum: 'expense', 'income')
-        amount        (decimal 10,2 — TOUJOURS positif)
+        amount        (decimal 10,2 - TOUJOURS positif)
         description   (string, nullable)
-        date          (date — jour de la transaction)
+        date          (date - jour de la transaction)
         timestamps
       Pas de user_id ici : la sécurité passe par month → user
 
@@ -672,7 +672,7 @@ entre eux, et les pièges à prévoir.
         id
         user_id       (FK → users)
         category_id   (FK → categories)
-        name          (string — ex: "Loyer", "Abonnement Netflix")
+        name          (string - ex: "Loyer", "Abonnement Netflix")
         amount        (decimal 10,2)
         is_active     (boolean, default true)
         timestamps
@@ -736,8 +736,8 @@ entre eux, et les pièges à prévoir.
       Colonnes :
         id
         user_id        (FK → users)
-        name           (string — ex: "Voyage Japon")
-        target_amount  (decimal 10,2 — montant cible)
+        name           (string - ex: "Voyage Japon")
+        target_amount  (decimal 10,2 - montant cible)
         current_amount (decimal 10,2, default 0)
         deadline       (date, nullable)
         status         (enum: 'active', 'completed')
@@ -796,7 +796,7 @@ entre eux, et les pièges à prévoir.
   SPRINT 7 : IMPRÉVUS
 ================================================================================
 
----- PAS DE NOUVELLE TABLE — modification de transactions ----
+---- PAS DE NOUVELLE TABLE - modification de transactions ----
 
   database/migrations/xxxx_add_unexpected_fields_to_transactions.php
       Ajouter à la table transactions :
@@ -902,14 +902,14 @@ entre eux, et les pièges à prévoir.
 ---- FICHIERS BACKEND ----
 
   app/Http/Controllers/Api/DashboardController.php
-      ⚠ Pas de model ici — c'est un controller d'AGRÉGATION
+      ⚠ Pas de model ici - c'est un controller d'AGRÉGATION
 
       currentMonth()
           → revenu, total dépenses, total revenus extra, solde
           → dépenses par catégorie (GROUP BY category_id)
           → charges fixes vs variables
 
-      multiMonth(Request $request)  — query params: ?from=2026-01&to=2026-06
+      multiMonth(Request $request)  - query params: ?from=2026-01&to=2026-06
           → évolution du solde mois par mois
           → comparaison revenu vs dépenses par mois
 
@@ -970,7 +970,7 @@ entre eux, et les pièges à prévoir.
   SPRINT 10 : RÈGLES MÉTIER AVANCÉES & OPTIMISATIONS
 ================================================================================
 
----- PAS DE NOUVEAUX FICHIERS — modification des existants ----
+---- PAS DE NOUVEAUX FICHIERS - modification des existants ----
 
   MonthController :
       close($id) → passe status à 'closed', vérifie qu'il n'y a pas
@@ -1098,5 +1098,5 @@ entre eux, et les pièges à prévoir.
     4. Route dans App.jsx   → navigation
 
   Le seul sprint qui CASSE ce pattern est le Sprint 9 (Dashboard)
-  car il n'a pas de model — c'est un controller d'agrégation qui
+  car il n'a pas de model - c'est un controller d'agrégation qui
   lit les données des autres tables.

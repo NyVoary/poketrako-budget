@@ -33,7 +33,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     try {
       months.value = await monthsService.getAll()
     } catch {
-      // silently fail — months list is non-critical
+      // silently fail - months list is non-critical
     }
   }
 

@@ -84,7 +84,7 @@ export default function FixedChargeForm({ onSave, isLoading, editing, onCancelEd
         <div className="form-field">
           <label>Catégorie</label>
           <select value={categoryId} onChange={e => setCategoryId(e.target.value)} required>
-            <option value="">— Choisir —</option>
+            <option value="">- Choisir -</option>
             {categories.map(c => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}

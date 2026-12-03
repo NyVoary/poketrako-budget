@@ -121,7 +121,7 @@
         </div>
 
         <div class="footer">
-            <div class="footer-left">Poketrako &mdash; Dépenses {{ $monthName }} {{ $year }}</div>
+            <div class="footer-left">Poketrako - Dépenses {{ $monthName }} {{ $year }}</div>
             <div class="footer-right">Généré le {{ $generatedAt }}</div>
         </div>
     </div>

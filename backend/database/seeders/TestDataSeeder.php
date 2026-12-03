@@ -19,7 +19,7 @@ class TestDataSeeder extends Seeder
         $user = User::where('email', 'ash@poketrako.com')->firstOrFail();
 
         // ══════════════════════════════════════════════════════════════
-        // CATÉGORIES DE DÉPENSES — contexte malgache
+        // CATÉGORIES DE DÉPENSES - contexte malgache
         // ══════════════════════════════════════════════════════════════
 
         // Charges fixes
@@ -171,7 +171,7 @@ class TestDataSeeder extends Seeder
         ]);
 
         // ══════════════════════════════════════════════════════════════
-        // MOIS & TRANSACTIONS — Année complète (Avr 2025 → Mar 2026)
+        // MOIS & TRANSACTIONS - Année complète (Avr 2025 → Mar 2026)
         // ══════════════════════════════════════════════════════════════
 
         // Revenu mensuel moyen : 1 500 000 Ar (salaire)
@@ -517,7 +517,7 @@ class TestDataSeeder extends Seeder
         ]);
         $m->recalculateBalance();
 
-        // ── MARS 2026 (active — mois courant) ───────────────────────
+        // ── MARS 2026 (active - mois courant) ───────────────────────
         $m = Month::create(['user_id' => $user->id, 'year' => 2026, 'month' => 3, 'revenue' => 1500000, 'balance' => 0, 'status' => 'active']);
         $this->tx($m, [
             ['income',  1500000, 'Salaire mars',               '2026-03-02', $catSalaire->id],
@@ -565,7 +565,7 @@ class TestDataSeeder extends Seeder
                 'is_paid'         => $tx !== null,
             ]);
         }
-        // Unpaid charges (Forfait Telma, Mutuelle, Dîme) — no transaction yet
+        // Unpaid charges (Forfait Telma, Mutuelle, Dîme) - no transaction yet
         foreach ([$fcTelma->id, $fcMutuelle->id, $fcDime->id] as $fcId) {
             MonthFixedCharge::create([
                 'month_id'        => $m->id,
