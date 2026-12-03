@@ -29,7 +29,7 @@ WORKDIR /var/www/html
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
-# Copy composer files — layer caching: only re-run install if these change
+# Copy composer files - layer caching: only re-run install if these change
 COPY composer.json composer.lock ./
 
 # Pre-install dependencies in the image layer for faster container startup.

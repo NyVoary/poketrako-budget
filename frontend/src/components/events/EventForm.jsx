@@ -114,7 +114,7 @@ export default function EventForm({ onSave, isLoading, editing, onCancelEdit, go
         <div className="form-field">
           <label>Objectif lié</label>
           <select value={goalId} onChange={e => setGoalId(e.target.value)}>
-            <option value="">— Aucun —</option>
+            <option value="">- Aucun -</option>
             {goals.map(g => (
               <option key={g.id} value={g.id}>{g.name}</option>
             ))}
@@ -124,7 +124,7 @@ export default function EventForm({ onSave, isLoading, editing, onCancelEdit, go
         <div className="form-field">
           <label>Catégorie</label>
           <select value={categoryId} onChange={e => setCategoryId(e.target.value)}>
-            <option value="">— Aucune —</option>
+            <option value="">- Aucune -</option>
             {categories.map(c => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}

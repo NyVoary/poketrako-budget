@@ -120,7 +120,7 @@
           }
         },
         {
-          "name": "Login — identifiants invalides",
+          "name": "Login - identifiants invalides",
           "request": {
             "method": "POST",
             "header": [
@@ -196,7 +196,7 @@
           }
         },
         {
-          "name": "Créer — Alimentation (variable)",
+          "name": "Créer - Alimentation (variable)",
           "event": [
             {
               "listen": "test",
@@ -225,7 +225,7 @@
           }
         },
         {
-          "name": "Créer — Loyer (fixe)",
+          "name": "Créer - Loyer (fixe)",
           "request": {
             "method": "POST",
             "header": [
@@ -299,7 +299,7 @@
           }
         },
         {
-          "name": "Créer — Février 2026",
+          "name": "Créer - Février 2026",
           "event": [
             {
               "listen": "test",
@@ -328,7 +328,7 @@
           }
         },
         {
-          "name": "Créer — Mars 2026 (ferme le précédent)",
+          "name": "Créer - Mars 2026 (ferme le précédent)",
           "event": [
             {
               "listen": "test",
@@ -591,7 +591,7 @@
           }
         },
         {
-          "name": "Créer — Loyer",
+          "name": "Créer - Loyer",
           "event": [
             {
               "listen": "test",
@@ -620,7 +620,7 @@
           }
         },
         {
-          "name": "Créer — Abonnement Internet",
+          "name": "Créer - Abonnement Internet",
           "request": {
             "method": "POST",
             "header": [
@@ -708,7 +708,7 @@
           }
         },
         {
-          "name": "Créer — Voyage Japon",
+          "name": "Créer - Voyage Japon",
           "event": [
             {
               "listen": "test",
@@ -737,7 +737,7 @@
           }
         },
         {
-          "name": "Créer — Fonds d'urgence (sans deadline)",
+          "name": "Créer - Fonds d'urgence (sans deadline)",
           "request": {
             "method": "POST",
             "header": [
@@ -838,7 +838,7 @@
           }
         },
         {
-          "name": "Créer — Vacances (avec goal + category)",
+          "name": "Créer - Vacances (avec goal + category)",
           "event": [
             {
               "listen": "test",
@@ -867,7 +867,7 @@
           }
         },
         {
-          "name": "Créer — Anniversaire (sans goal ni category)",
+          "name": "Créer - Anniversaire (sans goal ni category)",
           "request": {
             "method": "POST",
             "header": [

@@ -86,7 +86,7 @@ export default function EventsPage() {
       {error && <p className="error-message">{error}</p>}
 
       {!activeMonth && (
-        <p className="warning-message">Aucun mois actif — créez un mois pour pouvoir ajouter des dépenses aux événements.</p>
+        <p className="warning-message">Aucun mois actif - créez un mois pour pouvoir ajouter des dépenses aux événements.</p>
       )}
 
       <section className="events-calendar-section">

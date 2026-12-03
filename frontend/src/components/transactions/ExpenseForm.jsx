@@ -86,7 +86,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit, 
         <div className="form-field">
           <label>Catégorie</label>
           <select value={categoryId} onChange={e => setCategoryId(e.target.value)} required>
-            <option value="">— Choisir —</option>
+            <option value="">- Choisir -</option>
             {categories.map(c => (
               <option key={c.id} value={c.id}>{c.name}</option>
             ))}
@@ -133,7 +133,7 @@ export default function ExpenseForm({ onSave, isLoading, editing, onCancelEdit, 
           <div className="form-field">
             <label>Événement (optionnel)</label>
             <select value={eventId} onChange={e => setEventId(e.target.value)}>
-              <option value="">— Aucun —</option>
+              <option value="">- Aucun -</option>
               {events.map(evt => (
                 <option key={evt.id} value={evt.id}>{evt.name}</option>
               ))}
