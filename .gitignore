@@ -1,1 +1,5 @@
-test-mobile/
+test-mobile/# Variables locales et réglages d'assistant
+.env
+.env.*
+!.env.example
+.claude/
